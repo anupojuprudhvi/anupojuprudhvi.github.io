@@ -594,7 +594,7 @@ export function libraryPage(items, { toolbox = [], toolsByUrl = new Map() } = {}
   return `<!doctype html>
 <html lang="en" data-theme="light">
 ${head({
-  title: "Case studies",
+  title: "Case studies", ogTitle: "Case studies — Prudhvi Raj Anupoju",
   summary: "A searchable collection of cloud architecture case studies — governance, networking, resilience, integration and cost, drawn from enterprise AWS delivery.",
   canonical, up: "../", css: ["site", "library", "assistant"],
   ld: [collection, breadcrumbLd([["Home", `${SITE}/`], ["Case studies", canonical]])],
