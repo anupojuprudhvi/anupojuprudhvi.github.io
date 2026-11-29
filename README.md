@@ -130,7 +130,7 @@ npm run build
 npm run preview
 ```
 
-Open http://127.0.0.1:4173. The site defaults to dark mode and remembers the
+Open http://127.0.0.1:4173. The site defaults to light mode and remembers the
 visitor's theme across pages. Core content and case-study navigation remain
 available without JavaScript.
 

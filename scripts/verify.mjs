@@ -230,15 +230,8 @@ try {
   );
   const context = await browser.newContext({ colorScheme: "dark" });
   const page = await context.newPage();
-  // Reset saved theme so the test starts from OS-driven initial render.
-  try { localStorage.removeItem("theme"); } catch {}
   await page.goto(base);
-  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
-  await page.emulateMedia({ colorScheme: "light" });
-  // The browser delivers prefers-color-scheme change events on its next frame, so wait for it.
-  await page.waitForFunction(() => document.documentElement.dataset.theme === "light", null, { timeout: 5000 })
-    .catch(() => {});
-  assert.equal(await page.locator("html").getAttribute("data-theme"), "light", "an unsaved choice follows OS changes");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "light", "light is the default, even on a dark OS");
   await page.locator("#themeToggle").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.emulateMedia({ colorScheme: "dark" });

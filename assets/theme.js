@@ -1,7 +1,4 @@
 (() => {
-  const systemTheme = typeof matchMedia === "function"
-    ? matchMedia("(prefers-color-scheme: dark)")
-    : { matches: false };
   let savedTheme = null;
   try {
     const stored = localStorage.getItem("theme");
@@ -18,10 +15,8 @@
     toggle.title = label;
     toggle.textContent = dark ? "☼" : "☾";
   };
-  applyTheme(savedTheme || (systemTheme.matches ? "dark" : "light"));
-  systemTheme.addEventListener?.("change", (event) => {
-    if (!savedTheme) applyTheme(event.matches ? "dark" : "light");
-  });
+  // Light unless the visitor has picked dark with the toggle.
+  applyTheme(savedTheme || "light");
   // Lets CSS collapse the mobile menu only when this script can reopen it.
   document.documentElement.classList.add("js");
   // Remembered "Pause animations" choice (WCAG 2.2.2), applied before first paint.
