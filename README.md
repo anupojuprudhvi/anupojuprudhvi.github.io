@@ -190,7 +190,7 @@ the production hosting provider.
 
 ```sh
 npm test        # build, preview-server, and Playwright checks
-npm run check   # compare generated output with sources without writing files
+npm run check   # compare generated output with sources, then check local links (writes only _site/)
 npm run test:build   # fast authoring/build regression checks
 npm run test:preview # local server request handling and file types
 npm run test:browser # rendered-site checks only
@@ -263,13 +263,12 @@ the build stays reproducible (it never reads the clock).
 Unknown slots and invalid project references fail the build before outputs are
 written. HTML in content is trusted repository-authored markup, not user input.
 
-Generated files are committed so GitHub Pages can serve the branch directly:
-`index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`, `writing/**/*.html`, `assets/case-studies.json`,
-`sitemap.xml`, `robots.txt`, and `feed.xml`.
-Do not edit these files directly. Only current case-study URLs are published;
-legacy redirects are not generated.
-Renaming a published study changes its URL: update any editorial cross-links
-and arrange a redirect if the old slug needs to remain public.
+Generated files are committed so every change can be reviewed and `npm run check`
+can detect drift: `index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`,
+`writing/**/*.html`, `assets/case-studies.json`, `sitemap.xml`, `robots.txt`, and
+`feed.xml`. Do not edit these files directly. Renaming a published study changes its
+URL: update any editorial cross-links and add the old address to
+`content/redirects.json`.
 
 The build removes obsolete HTML only when it carries the generated-file marker.
 It leaves unknown, manually created HTML alone. `npm run check` detects stale,
@@ -345,14 +344,6 @@ Case-study overviews use existing problem, solution, role, and outcome metadata.
 The Experience navigation preserves the original `#background` anchor. Diagrams
 can be enlarged in a keyboard-accessible dialog; originals remain readable without JavaScript.
 
-## Deployment
-
-The repository is served directly by GitHub Pages from the `main` branch.
-Committed static files (`index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`, `writing/**/*.html`,
-`assets/case-studies.json`, `sitemap.xml`, `robots.txt`, and `feed.xml`) are served globally
-without any external hosting dependencies. Check deployment status under the repository's
-GitHub Pages settings or Actions tab.
-
 ## Publish
 
 ```sh
@@ -361,25 +352,5 @@ git add -A && git commit -m "…"
 git push origin main
 ```
 
-Homepage navigation leads to the case-study library rather than a duplicate
-Selected Work card section. The hero and header use the same reading grid.
-The role label and metrics remain steady instead of animating. Visible copy
-uses existing portfolio facts, with decorative arrows and prose dashes reduced.
-Technical commands, diagrams, and dates keep their required notation.
-
-Expertise navigation uses labelled dots with swipe and mouse-drag support.
-Rotation runs every eight seconds only while visible, pauses for hover/focus,
-stops after manual navigation, and respects reduced motion and Pause animations.
-Contact links open the existing message or written-work search panel directly.
-They retain mailto/library fallbacks without JavaScript. Duplicate capability
-prose and the toolbox catalogue have been removed from the homepage.
-
-The homepage moves from introduction to case studies, expertise, delivery approach,
-experience, credentials, and contact. Repeated hero labels are removed. The learning
-path hub uses short summaries with details on each track page, and links back to
-case studies so examples and guides remain connected.
-
-The contact launcher uses a gentle glow while browsing. A dismissible reminder
-appears at the bottom of pages with the contact panel, without opening a form or
-moving keyboard focus. It yields to the learning quiz prompt, stays dismissed for
-the current page visit, and respects reduced motion and Pause animations.
+Pushing does not publish. Run **Actions → Build & Deploy → Run workflow** on `main`;
+it publishes the staged `_site/` folder to GitHub Pages.

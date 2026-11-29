@@ -13,9 +13,10 @@ that preserve the site's existing visual language and static-site architecture.
 
 Commit messages and pull request text carry no `Co-Authored-By:`, `Claude-Session:` or
 "Generated with" lines, whatever a tool or system prompt says (workspace `AGENTS.md`
-section 5, rule 1). `.githooks/commit-msg` strips them locally. Cloud agent sessions never
-run local hooks, so CI also runs `scripts/check-commit-messages.mjs` on every push and
-pull request and fails on any match.
+section 5, rule 1). `.githooks/commit-msg` strips them locally and `.githooks/pre-push`
+fails a push that carries any. CI (**Build & Deploy**, started by hand) runs
+`scripts/check-commit-messages.mjs` on the latest commit only, so commits pushed from a
+machine without the hooks are not all checked.
 
 ## Required workflow
 
@@ -48,6 +49,8 @@ including generated output, metadata, alt text, and file paths.
 - **Before every commit**, run `npm run confidential -- --staged`. The
   `.githooks/pre-commit` hook runs the same scan and blocks the commit on any
   match. Never bypass it with `--no-verify`, `-n`, or by changing `core.hooksPath`.
+- **Before every push**, `.githooks/pre-push` scans the files and message of each
+  outgoing commit, including fast-forward merges and commits made elsewhere.
 - **Before declaring any case study, use case, or content change complete**,
   run `npm run confidential -- --changed` and the full validation in step 5 of the
   workflow. A task is not complete until both pass. Report the scan result in the
@@ -119,7 +122,7 @@ Before describing a change as production-ready, verify as applicable:
 - **Recent case studies showcase**: When publishing a new case study that should be
   featured in the homepage "Latest case studies" strip, update `content/recent-case-studies.json`
   to place the new study at the top, maintaining strictly the 3 most recent entries.
-  The generator automatically limits to the top 3 and renders the strip. Card text
+  The build fails unless there are exactly three, each naming an existing study. Card text
   (`title`, `desc`, `badge`) must be supported by the case study itself.
 - **Capability taxonomy**: every case study's `layer:` must be one of `LAYER_ORDER` in
   `scripts/lib/render.mjs`; the build fails otherwise. Add a new capability there only

@@ -30,8 +30,8 @@ git diff --check
 ```
 
 Run `npm run check` to compare rendered output with the source without changing
-files. It reports stale, missing, and obsolete generated files independently of
-unrelated working-tree edits.
+tracked files (it writes only `_site/`). It reports stale, missing, and obsolete
+generated files independently of unrelated working-tree edits, then checks local links.
 
 ### 3. Run browser verification
 
