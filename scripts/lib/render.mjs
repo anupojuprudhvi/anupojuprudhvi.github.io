@@ -1,12 +1,15 @@
 import { esc, inline, para, jsonLd } from "./html.mjs";
-import { motifFor, motifSvg } from "./motifs.mjs";
+import { motifFor, motifSvg, motifThumb } from "./motifs.mjs";
 
 export const SITE = "https://anupojuprudhvi.github.io";
 
 /** The footer's copyright year. scripts/build.mjs sets it to the year of the
  *  newest content date, so the output never depends on the clock (a rebuild
  *  in January doesn't change every page) yet still moves on with the site. */
-export const SITE_META = { year: "2026" };
+export const SITE_META = { year: "2026", writing: false };
+// `writing` is true when content/writing/ has at least one published article;
+// build.mjs sets it before any page is rendered, so the Writing link appears in
+// the navigation and footer only once there is something to read.
 
 /** <title>: search results show about 60 characters, so the name is added
  *  only when it fits; a long title stands alone rather than being cut off. */
@@ -40,105 +43,9 @@ export const HEAD_SECURITY = `<meta http-equiv="Content-Security-Policy" content
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "2026-09-16" → <time datetime="2026-09-16">16 Sep 2026</time>; fixed format, never locale-dependent. */
-function timeTag(iso) {
+export function timeTag(iso) {
   const [y, m, d] = iso.split("-");
   return `<time datetime="${esc(iso)}">${Number(d)} ${MONTHS[Number(m) - 1]} ${y}</time>`;
-}
-
-/* ------------------------------------------------- "Case studies" nav dropdown */
-/**
- * Used by siteTopNav, so every page shows the same menu. Counts and sector
- * names come straight from the
- * case-study data — never typed by hand — so a new case study or a renamed
- * sector can never leave the nav showing a stale number.
- *
- * `items` is any array of case-study-like objects carrying `.project` (id)
- * and `.projectName` (display name) — the parsed docs in build.mjs, or the
- * search-index entries `libraryPage` already has. `prefix` is the relative
- * path to case-studies/ from the calling page ("" from inside it,
- * "case-studies/" from the home page, "../case-studies/" from one level
- * down). `current: true` marks the trigger as the active nav item, for use
- * on the case-studies page itself.
- */
-function caseStudiesNavDropdown(items = [], { prefix = "", current = false } = {}) {
-  const sectors = [];
-  const bySector = new Map();
-  for (const item of (items || [])) {
-    let sector = bySector.get(item.project);
-    if (!sector) {
-      sector = { id: item.project, name: item.projectName, count: 0 };
-      bySector.set(item.project, sector);
-      sectors.push(sector);
-    }
-    sector.count++;
-  }
-
-  const allHref = `${prefix}index.html`;
-  const sectorLinks = sectors
-    .map(
-      (s) => `
-              <a href="${prefix}index.html?filter=${encodeURIComponent(
-                "project:" + s.id,
-              )}" role="menuitem" class="nav-dropdown-item">
-                <strong>${esc(s.name)}</strong>
-                <small>${s.count} case ${s.count === 1 ? "study" : "studies"}</small>
-              </a>`,
-    )
-    .join("");
-
-  return `<div class="nav-dropdown">
-            <a href="${allHref}" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false"${
-              current ? ` aria-current="page"` : ""
-            }
-              >Case studies <span class="nav-arrow" aria-hidden="true">▾</span></a
-            >
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="${allHref}" role="menuitem" class="nav-dropdown-item">
-                <strong>All Case Studies</strong>
-                <small>${(items || []).length} case studies · full library &amp; filters</small>
-              </a>
-              <div class="nav-dropdown-divider" role="separator"></div>${sectorLinks}
-            </div>
-          </div>`;
-}
-
-/* ------------------------------------------------- "Learning paths" nav dropdown */
-function learningPathsNavDropdown({ prefix = "", current = false } = {}) {
-  const allHref = `${prefix}index.html`;
-  return `<div class="nav-dropdown">
-            <a href="${allHref}" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false"${
-              current ? ` aria-current="page"` : ""
-            }
-              >Learning paths <span class="nav-arrow" aria-hidden="true">▾</span></a
-            >
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="${allHref}" role="menuitem" class="nav-dropdown-item">
-                <strong>All Learning Paths</strong>
-                <small>Curriculum overview &amp; tracks</small>
-              </a>
-              <div class="nav-dropdown-divider" role="separator"></div>
-              <a href="${prefix}terraform/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Terraform for Enterprise</strong>
-                <small>11 Modules · Modules, State &amp; Delivery</small>
-              </a>
-              <a href="${prefix}migration-journey/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Cloud Migration Journey</strong>
-                <small>6 Modules · Assess, Mobilize &amp; Modernize</small>
-              </a>
-              <a href="${prefix}kubernetes-operations/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Kubernetes on Amazon EKS</strong>
-                <small>20 Modules · Zero to Production</small>
-              </a>
-              <a href="${prefix}linux-for-devops/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Linux for DevOps</strong>
-                <small>25 Modules · Labs &amp; Incident Reviews</small>
-              </a>
-              <a href="${prefix}my-ai-journey/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>My AI Journey</strong>
-                <small>11 Chapters · Copy-Paste to Agentic Workflows</small>
-              </a>
-            </div>
-          </div>`;
 }
 
 /* --------------------------------------------------------------- Site footer */
@@ -154,10 +61,10 @@ export function siteFooter({ up = "", home = false } = {}) {
   return `    <footer>
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
-          <a href="${a("case-studies/index.html")}">Case studies</a>
+          <a href="${a("case-studies/index.html")}">Case studies</a>${SITE_META.writing ? `
+          <a href="${a("writing/index.html")}">Writing</a>` : ""}
           <a href="${a("learning-paths/index.html")}">Learning paths</a>
-          <a href="${a("forward-deployed/index.html")}">Forward-deployed</a>
-          <a href="${page}#approach">Approach</a>
+          <a href="${a("forward-deployed/index.html")}">How I work</a>
           <a href="${page}#background">Experience</a>
           <a href="${page}#contact">Contact</a>
         </nav>
@@ -174,32 +81,32 @@ export function siteFooter({ up = "", home = false } = {}) {
 
 /* ------------------------------------------------- Unified Site Top Navigation */
 /**
- * One navigation bar for every page, with the same links everywhere. On the
- * homepage (`home: true`) they're in-page anchors; elsewhere they point back
- * to the homepage sections. On small screens the links collapse
- * behind a Menu button (wired in assets/theme.js); without JavaScript the
- * links simply stay visible, so navigation never depends on scripts.
+ * One navigation bar for every page, with the same five links everywhere (six
+ * once there is writing; see SITE_META): no dropdowns, since the library and
+ * learning-path pages carry their own filters and track lists. On the homepage (`home: true`) the section links
+ * are in-page anchors; elsewhere they point back to the homepage sections.
+ * On small screens the links collapse behind a Menu button (wired in
+ * assets/theme.js); without JavaScript the links simply stay visible, so
+ * navigation never depends on scripts.
  */
 export function siteTopNav({
-  docs = [],
   up = "",
-  active = "", // "case-studies" | "learning-paths" | "forward-deployed" | "work"
+  active = "", // "case-studies" | "writing" | "learning-paths" | "forward-deployed"
   home = false,
 } = {}) {
   const a = (p) => `${up}${p}`;
   const page = home ? "" : a("index.html");
-  const fdeActive = active === "forward-deployed" ? ' class="is-current" aria-current="page"' : "";
-  const homeAnchors = `
-          <a href="${a("forward-deployed/index.html")}"${fdeActive}>Forward-deployed</a>
-          <a href="${page}#approach">Approach</a>
-          <a href="${page}#background">Experience</a>`;
+  const current = (name) => (active === name ? ' class="is-current" aria-current="page"' : "");
   return `    <nav class="topnav" aria-label="Main navigation">
       <div class="wrap nav-inner">
         <a class="brand" href="${home ? "#top" : a("index.html")}">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
-          ${caseStudiesNavDropdown(docs, { prefix: a("case-studies/"), current: active === "case-studies" })}
-          ${learningPathsNavDropdown({ prefix: a("learning-paths/"), current: active === "learning-paths" })}${homeAnchors}
-          <a href="${page}#contact" class="nav-cta">Let's connect</a>
+          <a href="${a("case-studies/index.html")}"${current("case-studies")}>Case studies</a>${SITE_META.writing ? `
+          <a href="${a("writing/index.html")}"${current("writing")}>Writing</a>` : ""}
+          <a href="${a("learning-paths/index.html")}"${current("learning-paths")}>Learning paths</a>
+          <a href="${a("forward-deployed/index.html")}"${current("forward-deployed")}>How I work</a>
+          <a href="${page}#background">Experience</a>
+          <a href="${page}#contact" class="nav-cta">Contact</a>
         </div>
         <a class="nav-icon" href="https://www.linkedin.com/in/prudhvi-raj-anupoju/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span><span class="sr-only">LinkedIn profile (opens in a new tab)</span></a>
         <button id="themeToggle" type="button" aria-label="Switch to dark theme">☾</button>
@@ -208,6 +115,25 @@ export function siteTopNav({
         </button>
       </div>
     </nav>`;
+}
+
+/* ---------------------------------------------------------------- Share row */
+/**
+ * "Share on LinkedIn" (LinkedIn's share-offsite URL, which reads the page's
+ * og: tags for the preview) and "Copy link". Both work from the canonical URL.
+ * The copy button starts hidden and theme.js shows it only where the
+ * Clipboard API is available, so nothing on the page depends on JavaScript.
+ * `discussion` is an optional LinkedIn post URL where the piece was shared.
+ */
+export function shareLinks(canonical, { label = "Share", discussion = "" } = {}) {
+  const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`;
+  return `<div class="share-links">
+          <span class="share-label">${esc(label)}</span>
+          <a href="${esc(linkedin)}" target="_blank" rel="noopener noreferrer">Share on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <button type="button" class="share-copy" data-copy-link="${esc(canonical)}" hidden>Copy link</button>${discussion ? `
+          <a href="${esc(discussion)}" target="_blank" rel="noopener noreferrer">Join the discussion<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a>` : ""}
+          <span class="share-status" role="status"></span>
+        </div>`;
 }
 
 /* ------------------------------------------------------------ Homepage toolbox */
@@ -268,9 +194,9 @@ ${layers}
 
 /* ------------------------------------------------- "Latest case studies" strip */
 /**
- * The three most recent case studies, shown inline on the homepage right
- * under the hero stats, in the page flow so it is always visible, never
- * overlaps other content, and needs no JavaScript.
+ * The three most recent case studies, shown as the featured cards at the top
+ * of the homepage "Selected work" section, each with a still copy of its
+ * header motif. In the page flow, so it needs no JavaScript.
  * Source of truth: content/recent-case-studies.json (see build.mjs).
  */
 export function latestCaseStudies(recentItems, { prefix = "" } = {}) {
@@ -280,28 +206,44 @@ export function latestCaseStudies(recentItems, { prefix = "" } = {}) {
     .map(
       (item) => `            <li class="recent-card-item">
               <a href="${prefix}${esc(item.url)}" class="recent-card-link">
+                <span class="recent-card-visual">${motifThumb(motifFor(item))}</span>
                 <span class="recent-card-meta">
                   <span class="recent-card-tag">${esc(item.tag || item.layer || item.projectName || "Case study")}</span>
                   <span class="recent-card-badge">${esc(item.badge || "Latest")}</span>
                 </span>
                 <strong class="recent-card-title">${esc(item.title)}</strong>
                 <span class="recent-card-desc">${esc(item.desc || item.summary || "")}</span>
-                <span class="recent-card-cta">Read the case study </span>
+                <span class="recent-card-cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
             </li>`,
     )
     .join("\n");
-  return `      <section class="latest" aria-labelledby="latestTitle">
-        <div class="wrap">
-          <div class="latest-head">
-            <h2 id="latestTitle">Latest case studies</h2>
-            <a href="${prefix}case-studies/index.html" class="recent-all-link">Browse all case studies</a>
-          </div>
-          <ul class="recent-list">
+  return `          <div class="latest">
+            <h3 class="index-title" id="latestTitle">Latest case studies</h3>
+            <ul class="recent-list">
 ${cards}
-          </ul>
-        </div>
-      </section>`;
+            </ul>
+          </div>`;
+}
+
+/* ------------------------------------------------- Homepage learning paths */
+/**
+ * One row per track from content/learning-paths/tracks.json: title, level,
+ * and length, linking to the track overview. Kept data-driven so a new track
+ * or a changed module count shows up on the homepage without a hand edit.
+ */
+export function learningPathRows(tracks, { prefix = "" } = {}) {
+  return (tracks || [])
+    .map(
+      (t) => `            <li class="path-row">
+              <a href="${prefix}learning-paths/${esc(t.id)}/index.html">
+                <span class="path-eyebrow">${esc(t.eyebrow || "")}</span>
+                <strong>${esc(t.title)}</strong>
+                <span class="path-meta">${esc(t.duration || "")}<span aria-hidden="true"> · </span><span class="sr-only">, </span>${esc(t.level || "")}</span>
+              </a>
+            </li>`,
+    )
+    .join("\n");
 }
 
 /* ------------------------------------------------------- scaffold sections */
@@ -395,7 +337,7 @@ export function readingMinutes(...html) {
 }
 
 /** schema.org BreadcrumbList for search results ("Home › Case studies › …"). */
-function breadcrumbLd(crumbs) {
+export function breadcrumbLd(crumbs) {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -419,7 +361,7 @@ function articleDates(d) {
  * leads to its counterpart: the concept on one side, the real engagement on
  * the other. `items` are { href, eyebrow, title, summary }.
  */
-function relatedLinks(heading, items) {
+export function relatedLinks(heading, items) {
   return `<section class="related-links" aria-label="${esc(heading)}">
           <h2>${esc(heading)}</h2>
           <ul>
@@ -570,7 +512,7 @@ ${enables}
   </head>
   <body class="deepdive">
     <a class="skip-link" href="#main">Skip to content</a>
-${siteTopNav({ docs, up, active: "case-studies" })}
+${siteTopNav({ up, active: "case-studies" })}
     <main id="main">
       <nav class="breadcrumb-bar" aria-label="Breadcrumb">
         <div class="wrap">
@@ -604,7 +546,10 @@ ${sectionsHtml}
       <div class="wrap">
         ${relatedLinks("Learn the concepts behind this", learning.map((m) => ({ href: a(m.url), eyebrow: `${m.trackTitle} · Module ${String(m.module).padStart(2, "0")}`, title: m.title, summary: m.summary })))}
       </div>` : ""}
-      <aside class="next-study wrap">
+${isStudy ? `      <div class="wrap">
+        ${shareLinks(canonical, { label: "Share this case study" })}
+      </div>
+` : ""}      <aside class="next-study wrap">
         ${nav}
       </aside>
       <div class="closing">
@@ -718,7 +663,7 @@ export function libraryPage(items, { toolbox = [], toolsByUrl = new Map() } = {}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-${siteTopNav({ docs: items, up: "../", active: "case-studies" })}
+${siteTopNav({ up: "../", active: "case-studies" })}
     <main id="main">
       <section class="uc-head">
         <div class="wrap">
@@ -973,7 +918,7 @@ export function learningPathPage(d, bodyHtml, { up, url, prev, next, track, docs
   </head>
   <body class="deepdive${withSidebar ? " lp-with-sidebar" : ""}">
     <a class="skip-link" href="#main">Skip to content</a>
-${siteTopNav({ docs, up, active: "learning-paths" })}
+${siteTopNav({ up, active: "learning-paths" })}
     <main id="main">
       <nav class="breadcrumb-bar" aria-label="Breadcrumb">
         <div class="wrap">

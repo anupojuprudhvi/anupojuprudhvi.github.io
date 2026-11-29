@@ -36,7 +36,8 @@ const files = ["index.html", "404.html", "privacy.html"].map((f) =>
   .concat(
     pages(join(ROOT, "case-studies")),
     pages(join(ROOT, "learning-paths")),
-    existsSync(join(ROOT, "forward-deployed")) ? pages(join(ROOT, "forward-deployed")) : []
+    existsSync(join(ROOT, "forward-deployed")) ? pages(join(ROOT, "forward-deployed")) : [],
+    existsSync(join(ROOT, "writing")) ? pages(join(ROOT, "writing")) : []
   );
 
 // href/src attribute values. Absolute URLs (https://, //) are handled by

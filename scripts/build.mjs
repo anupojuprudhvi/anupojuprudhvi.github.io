@@ -9,6 +9,8 @@
  * no install step, nothing to audit on a public repo.
  *
  * Authoring format is a small, documented subset (see README):
+ *   content/writing/<slug>.md                 →  writing/<slug>.html, writing/index.html
+ *
  *   front matter  — key: value | key: [a, b] | key: | block | key: - list
  *   body          — "## Eyebrow · Title" starts a section
  *                   "### Heading" + list  becomes a collapsible notes block
@@ -26,9 +28,10 @@ import {
 import { join, relative, dirname, basename } from "node:path";
 
 import { esc } from "./lib/html.mjs";
-import { parseFrontMatter, renderBody } from "./lib/markdown.mjs";
+import { parseFrontMatter, renderBody, renderArticle } from "./lib/markdown.mjs";
 import { MOTIF_NAMES, LAYER_MOTIF, motifSvg } from "./lib/motifs.mjs";
-import { SITE, SITE_META, HEAD_SECURITY, readingMinutes, siteFooter, page, libraryPage, learningPathPage, redirectPage, siteTopNav, latestCaseStudies, toolboxSection, LAYER_ORDER } from "./lib/render.mjs";
+import { writingPostPage, writingIndexPage, writingHomeSection, postWords } from "./lib/writing.mjs";
+import { SITE, SITE_META, HEAD_SECURITY, readingMinutes, siteFooter, page, libraryPage, learningPathPage, redirectPage, siteTopNav, latestCaseStudies, learningPathRows, toolboxSection, LAYER_ORDER } from "./lib/render.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = join(ROOT, "content/case-studies");
@@ -163,6 +166,46 @@ docs.sort(
     Number(a.order || 0) - Number(b.order || 0) || a.slug.localeCompare(b.slug),
 );
 
+// Writing: content/writing/<slug>.md. Files starting with "_" (the template)
+// and articles marked `draft: true` are skipped. Loaded before any page is
+// rendered, because the navigation shows "Writing" only once one is published.
+const WRITING_DIR = join(ROOT, "content/writing");
+const posts = (existsSync(WRITING_DIR) ? readdirSync(WRITING_DIR) : [])
+  .filter((name) => name.endsWith(".md") && !name.startsWith("_"))
+  .sort()
+  .map((name) => {
+    const file = join(WRITING_DIR, name);
+    const where = relative(ROOT, file);
+    const { data, body } = parseFrontMatter(readFileSync(file, "utf8").replaceAll("\r\n", "\n"), where);
+    for (const req of ["title", "summary", "date"])
+      if (!data[req]) throw new Error(`${where}: front matter missing "${req}"`);
+    checkDates(data, where);
+    const slug = basename(name, ".md");
+    if (!/^[a-z0-9-]+$/.test(slug) || slug === "index") throw new Error(`${where}: file name must be lowercase-words-with-dashes`);
+    if (data.draft !== undefined && !["true", "false"].includes(data.draft)) throw new Error(`${where}: draft must be true or false`);
+    for (const key of ["tags", "related"])
+      if (data[key] !== undefined && !Array.isArray(data[key])) throw new Error(`${where}: ${key} must be a list`);
+    if (data.linkedin !== undefined && !/^https:\/\/(www\.)?linkedin\.com\//.test(data.linkedin))
+      throw new Error(`${where}: linkedin must be the https://www.linkedin.com/... URL of the post`);
+    // `related: [project/slug]` names case studies; an unknown one would be a broken link.
+    const related = (data.related || []).map((ref) => {
+      const doc = docs.find((d) => `${d.project}/${d.slug}` === ref);
+      if (!doc) throw new Error(`${where}: related case study "${ref}" not found (use project/slug)`);
+      return doc;
+    });
+    const bodyHtml = renderArticle(body);
+    if (!bodyHtml.trim()) throw new Error(`${where}: the article has no body`);
+    const url = `writing/${slug}.html`;
+    return { ...data, slug, url, related, bodyHtml, words: postWords(bodyHtml), minutes: readingMinutes(bodyHtml), ogImage: "" };
+  })
+  .filter((post) => post.draft !== "true")
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+for (const post of posts) {
+  post.ogImage = socialImage("writing", post.slug);
+  noteLastModified(post.url, post);
+}
+SITE_META.writing = posts.length > 0;
+
 let written = 0;
 // Case-study pages are emitted after the learning paths, which add links back to them.
 const learningByStudy = new Map(); // case-study url → modules that list it under `related`
@@ -229,7 +272,7 @@ const selectedWork = projects.map((project, projectIndex) => {
       caseStudyCount: studies.length,
       ogImage: socialImage(project.id, "index"),
       headSecurity: HEAD_SECURITY,
-      siteNav: siteTopNav({ docs, up: "../../", active: "case-studies" }),
+      siteNav: siteTopNav({ up: "../../", active: "case-studies" }),
       siteFooter: siteFooter({ up: "../../" }),
       motif: motifSvg(project.motif),
     };
@@ -291,22 +334,25 @@ emit(
   template(readFileSync(join(ROOT, "content/home.html"), "utf8"), {
     selectedWork,
     engagementCount: projects.length,
-    siteNav: siteTopNav({ docs, home: true }),
+    caseStudyCount: docs.length,
+    learningPaths: learningPathRows(JSON.parse(readFileSync(join(ROOT, "content/learning-paths/tracks.json"), "utf8"))),
+    siteNav: siteTopNav({ home: true }),
     siteFooter: siteFooter({ home: true }),
     headSecurity: HEAD_SECURITY,
     latestCaseStudies: latestCaseStudies(recentDocs),
+    writing: writingHomeSection(posts),
     toolbox: toolboxSection(toolbox),
   }),
 );
 
 // Branded 404 page (GitHub Pages serves /404.html for any missing URL).
 emit("404.html", template(readFileSync(join(ROOT, "content/404.html"), "utf8"), {
-  siteNav: siteTopNav({ docs, up: "/" }),
+  siteNav: siteTopNav({ up: "/" }),
   siteFooter: siteFooter({ up: "/" }),
   headSecurity: HEAD_SECURITY,
 }));
 emit("privacy.html", template(readFileSync(join(ROOT, "content/privacy.html"), "utf8"), {
-  siteNav: siteTopNav({ docs }),
+  siteNav: siteTopNav(),
   siteFooter: siteFooter(),
   headSecurity: HEAD_SECURITY,
 }));
@@ -317,7 +363,7 @@ if (existsSync(fdeSourcePath)) {
   emit(
     "forward-deployed/index.html",
     template(readFileSync(fdeSourcePath, "utf8"), {
-      siteNav: siteTopNav({ docs, up: "../", active: "forward-deployed" }),
+      siteNav: siteTopNav({ up: "../", active: "forward-deployed" }),
       siteFooter: siteFooter({ up: "../" }),
       headSecurity: HEAD_SECURITY,
     }),
@@ -335,7 +381,7 @@ if (existsSync(join(LEARNING_PATHS_DIR, "tracks.json"))) {
     emit(
       "learning-paths/index.html",
       template(readFileSync(hubSourcePath, "utf8"), {
-        siteNav: siteTopNav({ docs, up: "../", active: "learning-paths" }),
+        siteNav: siteTopNav({ up: "../", active: "learning-paths" }),
         siteFooter: siteFooter({ up: "../" }),
         headSecurity: HEAD_SECURITY,
       }),
@@ -430,6 +476,15 @@ if (existsSync(join(LEARNING_PATHS_DIR, "tracks.json"))) {
   }
 }
 
+if (posts.length) {
+  emit("writing/index.html", writingIndexPage(posts));
+  posts.forEach((post, idx) => {
+    emit(post.url, writingPostPage(post, { newer: posts[idx - 1], older: posts[idx + 1] }));
+    written++;
+    console.log("  article ", post.url);
+  });
+}
+
 docs.forEach((d, idx) => {
   const prev = docs[idx - 1]?.project === d.project ? docs[idx - 1] : null;
   const next = docs[idx + 1]?.project === d.project ? docs[idx + 1] : null;
@@ -461,7 +516,7 @@ ${[...canonicalUrls.keys()].sort().map((canonical) => {
 </urlset>
 `);
 // Newest first; ties keep the library order so output stays deterministic.
-const feedDocs = [...docs, ...feedModules.filter((m) => m.date)].map((d, i) => ({ d, i })).sort((a, b) => b.d.date.localeCompare(a.d.date) || a.i - b.i).map(({ d }) => d);
+const feedDocs = [...posts.map((p) => ({ ...p, category: "Writing" })), ...docs, ...feedModules.filter((m) => m.date)].map((d, i) => ({ d, i })).sort((a, b) => b.d.date.localeCompare(a.d.date) || a.i - b.i).map(({ d }) => d);
 const rfc822 = (date) => new Date(`${date}T00:00:00Z`).toUTCString();
 emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 emit("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -506,7 +561,7 @@ for (const [url, source] of outputs) {
     writeFileSync(file, output);
   }
 }
-for (const dir of ["case-studies", "learning-paths"]) {
+for (const dir of ["case-studies", "learning-paths", "writing"]) {
   for (const file of walkHtml(join(ROOT, dir))) {
     const url = relative(ROOT, file).replaceAll("\\", "/");
     if (!outputs.has(url) && readFileSync(file, "utf8").includes(GENERATED.trim())) {

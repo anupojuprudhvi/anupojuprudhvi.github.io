@@ -1,51 +1,9 @@
-          <article class="case" data-tags="resilience finops migration">
-            <div class="case-grid">
-              <div>
-                <div class="tag">{{projectNumber}} / {{projectName}}</div>
-                <h3>Modernizing telecom.<br />Working with legacy constraints.</h3>
-                <p class="ctx">
-                  A secure communications platform with an aging database,
-                  hardware-bound licenses, and no room for an extended outage.
-                  Led the database migration and designed its automated recovery
-                  path.
-                </p>
-                <p class="case-stack">
-                  Aurora PostgreSQL · AWS DMS · Lambda · Terraform
-                </p>
+            <li class="case" data-tags="resilience finops migration">
+              <span class="case-num" aria-hidden="true">{{projectNumber}}</span>
+              <div class="case-main">
+                <h3><a href="{{engagementUrl}}">{{projectName}}</a></h3>
+                <p class="ctx">A secure communications platform with an aging database and hardware-bound licenses: a controlled cutover to Aurora PostgreSQL and an automated failover path.</p>
               </div>
-              <div class="case-result">
-                <strong>Automated</strong>
-                <p>Failover recovery in one automated workflow</p>
-                <small>Recovery, service validation and licensed service identity handled together</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Led the database modernization:</b> a phased migration with a controlled cutover to Aurora
-                  PostgreSQL, planned around a legacy platform with no room for
-                  extended downtime.
-                </li>
-                <li>
-                  <b>Designed the failover architecture:</b> replaced a manual,
-                  hardware-dependent recovery process with an automated,
-                  serverless failover path.
-                </li>
-                <li>
-                  <b>Preserved licensing continuity:</b> designed a networking
-                  approach that kept hardware-bound software licenses valid
-                  through the cloud transition.
-                </li>
-                <li>
-                  <b>Implemented data protection:</b> migrated the existing key-management integration
-                  to AWS KMS while preserving application compatibility.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="{{engagementUrl}}"
-                >View {{caseStudyLabel}} <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
+              <p class="case-result"><strong>Manual → automated</strong> <span>failover recovery</span></p>
+              <span class="case-count">{{caseStudyLabel}} <span aria-hidden="true">→</span></span>
+            </li>

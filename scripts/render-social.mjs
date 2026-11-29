@@ -5,6 +5,7 @@
  *   assets/og/<project>/<slug>.jpg        ← assets/og-page.html, one per case study
  *   assets/og/<project>/index.jpg         ← assets/og-page.html, one per project overview
  *   assets/og/learning-paths/<track>.jpg  ← assets/og-page.html, one per learning path
+ *   assets/og/writing/<slug>.jpg          ← assets/og-page.html, one per published article
  *
  * `--only <prefix>` renders just the images whose path starts with the
  * prefix, e.g. `npm run social -- --only assets/og/learning-paths/`.
@@ -73,6 +74,24 @@ for (const track of tracks) {
     stat: String(modules),
     statLabel: modules === 1 ? "module" : "modules",
     kind: "Learning path",
+  });
+}
+
+// Articles (content/writing): the same card, labelled with the first tag.
+const writingDir = path.join(root, "content/writing");
+const articles = fs.existsSync(writingDir)
+  ? fs.readdirSync(writingDir).filter((f) => f.endsWith(".md") && !f.startsWith("_")).sort()
+  : [];
+for (const file of articles) {
+  const { data } = parseFrontMatter(fs.readFileSync(path.join(writingDir, file), "utf8").replaceAll("\r\n", "\n"), file);
+  if (data.draft === "true") continue;
+  cards.push({
+    out: `assets/og/writing/${file.replace(/\.md$/, ".jpg")}`,
+    eyebrow: (Array.isArray(data.tags) && data.tags[0]) || "Writing",
+    title: data.title,
+    stat: "",
+    statLabel: "",
+    kind: "Writing",
   });
 }
 

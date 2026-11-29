@@ -1,59 +1,9 @@
-          <article class="case" data-tags="migration finops platform">
-            <div class="case-grid">
-              <div>
-                <div class="tag">{{projectNumber}} / {{projectName}}</div>
-                <h3>
-                  Cloud migration acceleration.<br />From discovery to business case.
-                </h3>
-                <p class="ctx">
-                  Enterprise cloud discovery, migration readiness assessments (MRA),
-                  and directional business cases across AWS Partner Network (APN)
-                  consulting engagements, plus a business email move to Microsoft 365. Led infrastructure profiling, TCO modeling,
-                  and target architecture blueprints.
-                </p>
-                <p class="case-stack">
-                  AWS Transform · Application Discovery Service · VMware vCenter · RVTools · AWS CAF
-                </p>
+            <li class="case" data-tags="migration">
+              <span class="case-num" aria-hidden="true">{{projectNumber}}</span>
+              <div class="case-main">
+                <h3><a href="{{engagementUrl}}">{{projectName}}</a></h3>
+                <p class="ctx">Discovery, migration readiness assessments, and directional business cases for enterprise moves to AWS under the AWS Migration Acceleration Program.</p>
               </div>
-              <div class="case-result">
-                <strong>600+</strong>
-                <p>Servers analyzed in a single migration assessment</p>
-                <small>Savings are projected in each assessment's business case, not realized</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Automated enterprise inventory discovery:</b> deployed agentless collectors
- in VMware vCenter and loaded RVTools exports to capture real CPU, RAM, disk, and
- network-dependency data without installing agents on every server.
-                </li>
-                <li>
-                  <b>Led Kubernetes &amp; VMware modernization:</b> evaluated on-premises VMware
-                  Tanzu and Dell VxRail estates, and designed target Amazon EKS platforms with
- Karpenter autoscaling and Graviton compute to remove hypervisor licensing costs.
-                </li>
-                <li>
-                  <b>Generated executive Directional Business Cases:</b> used AWS Transform to
-                  model 3–5 year TCO comparisons, right-sized EC2 compute, and optimized licensing
-                  (BYOL vs. License Included) to qualify for AWS MAP funding.
-                </li>
-                <li>
-                  <b>Assessed Migration Readiness (MRA):</b> evaluated organizations across all 6
-                  AWS Cloud Adoption Framework (CAF) pillars to identify operational, security,
-                  and governance gaps prior to migration mobilization.
-                </li>
-                <li>
-                  <b>Designed target cloud environments:</b> mapped legacy monolithic services to
- managed AWS services (EKS, Aurora, IoT Core) and designed cloud marketplace
- onboarding.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="{{engagementUrl}}"
-                >View {{caseStudyLabel}} <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
+              <p class="case-result"><strong>600+</strong> <span>servers analyzed in one assessment</span></p>
+              <span class="case-count">{{caseStudyLabel}} <span aria-hidden="true">→</span></span>
+            </li>

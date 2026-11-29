@@ -37,6 +37,12 @@ try {
       .readdirSync(path.join(root, "case-studies"), { recursive: true })
       .filter((p) => p.endsWith(".html"))
       .map((p) => "case-studies/" + p.replaceAll("\\", "/")),
+    ...(fs.existsSync(path.join(root, "writing"))
+      ? fs
+          .readdirSync(path.join(root, "writing"))
+          .filter((p) => p.endsWith(".html"))
+          .map((p) => "writing/" + p)
+      : []),
     ...(fs.existsSync(path.join(root, "learning-paths"))
       ? fs
           .readdirSync(path.join(root, "learning-paths"), { recursive: true })

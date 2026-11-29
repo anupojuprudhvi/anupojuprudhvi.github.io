@@ -1,56 +1,9 @@
-          <article class="case" data-tags="database resilience hybrid-cloud">
-            <div class="case-grid">
-              <div>
-                <div class="tag">{{projectNumber}} / {{projectName}}</div>
-                <h3>
-                  21 nodes, no shared SAN,<br />zero downtime at peak load.
-                </h3>
-                <p class="ctx">
-                  Designed a 21+ node active-active Oracle RAC cluster on AWS using
-                  software-defined clustered storage to work around AWS's lack of native
-                  shared-SAN block storage, plus a hybrid object storage platform and
-                  automated disaster recovery spanning AWS, on-prem VMware, and OpenStack.
-                </p>
-                <p class="case-stack">
-                  Oracle RAC · FlashGrid · AWS EC2/EBS · MinIO · Zimbra
-                </p>
+            <li class="case" data-tags="resilience storage">
+              <span class="case-num" aria-hidden="true">{{projectNumber}}</span>
+              <div class="case-main">
+                <h3><a href="{{engagementUrl}}">{{projectName}}</a></h3>
+                <p class="ctx">A 21+ node Oracle RAC cluster on AWS without native shared-SAN storage, plus hybrid object storage and automated mail disaster recovery.</p>
               </div>
-              <div class="case-result">
-                <strong>21+</strong>
-                <p>Active Oracle RAC nodes on AWS, without native shared-SAN storage</p>
-                <small>Mail failover cut from 4+ hours of manual recovery to under 3 minutes</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Built a 21+ node Oracle RAC cluster on AWS:</b> used
-                  software-defined clustered storage to emulate shared-SAN semantics
-                  across independently-attached EBS volumes, tuning ASM diskgroups and
-                  kernel I/O settings for sub-2ms latency under peak concurrency.
-                </li>
-                <li>
-                  <b>Automated end-to-end disaster recovery for enterprise mail:</b> built
-                  a single script handling elastic IP reassociation, EBS volume
-                  reattachment, and service recovery, cutting RTO from 4+ hours to under
-                  3 minutes.
-                </li>
-                <li>
-                  <b>Unified storage across three infrastructure environments:</b>
-                  deployed a distributed S3-compatible object storage platform reachable
-                  from AWS, an on-prem VMware data center, and OpenStack behind one API.
-                </li>
-                <li>
-                  <b>Cut recurring storage costs by 40%:</b> automated lifecycle tiering
-                  from hot object storage to AWS S3 Glacier while meeting multi-year
-                  audit retention requirements.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="{{engagementUrl}}"
-                >View {{caseStudyLabel}} <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
+              <p class="case-result"><strong>4h+ → &lt;3 min</strong> <span>mail failover time</span></p>
+              <span class="case-count">{{caseStudyLabel}} <span aria-hidden="true">→</span></span>
+            </li>

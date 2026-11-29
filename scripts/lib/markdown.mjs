@@ -106,6 +106,40 @@ export function renderBody(body) {
   return sections.map(renderSection).join("\n");
 }
 
+/**
+ * Article body (content/writing/*.md): plain prose, not the case-study
+ * section layout. "## Heading" becomes an <h2> with an id (for links and the
+ * table of contents) and "### Heading" an <h3>; everything else uses the
+ * shared block renderer, without the collapsible-notes shortcut.
+ */
+export function renderArticle(body) {
+  const used = new Set();
+  const chunks = [];
+  let buf = [];
+  const flush = () => {
+    const html = renderBlocks(buf.join("\n"), { notes: false });
+    if (html.trim()) chunks.push(html);
+    buf = [];
+  };
+  let inFence = false;
+  for (const line of body.split("\n")) {
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    const h2 = !inFence && line.match(/^##\s+(.*)$/);
+    if (h2) {
+      flush();
+      const text = h2[1].trim();
+      let id = text.toLowerCase().replace(/<[^>]+>|[`*]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+      for (let n = 2; used.has(id); n++) id = `${id.replace(/-\d+$/, "")}-${n}`;
+      used.add(id);
+      chunks.push(`<h2 id="${id}">${inline(text)}</h2>`);
+    } else {
+      buf.push(line);
+    }
+  }
+  flush();
+  return chunks.join("\n");
+}
+
 function renderSection(sec) {
   const inner = renderBlocks(sec.lines.join("\n"));
   const head =
@@ -284,7 +318,7 @@ ${items}
 }
 
 /** Block-level markdown inside a section. */
-function renderBlocks(text) {
+function renderBlocks(text, { notes = true } = {}) {
   const out = [];
   const lines = text.split("\n");
   let i = 0;
@@ -388,12 +422,35 @@ function renderBlocks(text) {
       continue;
     }
 
+    // A line that is only an image: ![alt](path "optional caption") → figure.
+    // Images must live in this repository (the CSP allows img-src 'self').
+    const image = line.match(/^\s*!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
+    if (image) {
+      const [, alt, src, caption] = image;
+      if (/^(?:[a-z]+:)?\/\//i.test(src)) throw new Error(`Image ${src}: keep images in the repository (assets/...), not on another site`);
+      out.push(`<figure class="post-figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" />${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`);
+      i++;
+      continue;
+    }
+
+    // "> " lines → blockquote (its text is rendered as paragraphs).
+    if (/^\s*>\s?/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        buf.push(lines[i].replace(/^\s*>\s?/, ""));
+        i++;
+      }
+      out.push(`<blockquote>\n${renderBlocks(buf.join("\n"), { notes })}\n</blockquote>`);
+      continue;
+    }
+
     // "### Heading" immediately followed by a list → collapsible notes
+    // (case studies and learning paths; articles keep a plain heading).
     const h3 = line.match(/^###\s+(.*)$/);
     if (h3) {
       let j = i + 1;
       while (j < lines.length && !lines[j].trim()) j++;
-      if (j < lines.length && isList(lines[j])) {
+      if (notes && j < lines.length && isList(lines[j])) {
         const items = [];
         while (j < lines.length && (isList(lines[j]) || !lines[j].trim())) {
           if (isList(lines[j]))
@@ -463,7 +520,7 @@ function renderBlocks(text) {
       !isOrderedList(lines[i]) &&
       !isTableRow(lines[i]) &&
       !/^#{2,3}\s/.test(lines[i]) &&
-      !/^\s*</.test(lines[i])
+      !/^\s*[<>]/.test(lines[i])
     ) {
       buf.push(lines[i].trim());
       i++;

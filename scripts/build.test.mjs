@@ -217,6 +217,74 @@ test("one source updates pages, project lists, filters, search, and cleanup", ()
   }
 });
 
+test("articles in content/writing publish pages, navigation, previews, and feed items", () => {
+  const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-build-"));
+  const file = (name) => path.join(sandbox, name);
+  const read = (name) => fs.readFileSync(file(name), "utf8");
+  const run = () => spawnSync(process.execPath, ["scripts/build.mjs"], { cwd: sandbox, encoding: "utf8" });
+  const succeeds = () => {
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+  };
+  const article = (fields, body = "Opening paragraph.\n\n## First point\n\nDetail.\n") =>
+    `---\n${Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n")}\n---\n\n${body}`;
+  try {
+    for (const dir of ["scripts", "content"]) fs.cpSync(dir, file(dir), { recursive: true });
+    for (const name of fs.readdirSync(file("content/writing")))
+      if (!name.startsWith("_")) fs.unlinkSync(file(`content/writing/${name}`));
+
+    // No articles: no Writing link, no section, no pages.
+    succeeds();
+    assert.doesNotMatch(read("index.html"), /writing\/index\.html/);
+    assert(!fs.existsSync(file("writing/index.html")));
+
+    fs.writeFileSync(file("content/writing/test-article.md"), article({
+      title: "Test article title",
+      summary: "Test article summary.",
+      date: "2026-03-04",
+      tags: "[Cloud migration, AWS]",
+      related: "[telecom/serverless-ha-failover-engine]",
+      linkedin: "https://www.linkedin.com/posts/test",
+    }));
+    fs.writeFileSync(file("content/writing/unfinished.md"), article({ title: "Unfinished", summary: "Not yet.", date: "2026-03-05", draft: "true" }));
+    succeeds();
+    const post = read("writing/test-article.html");
+    assert.match(post, /<h1>Test article title<\/h1>/);
+    assert.match(post, /<h2 id="first-point">First point<\/h2>/);
+    assert.match(post, /<link rel="canonical" href="https:\/\/anupojuprudhvi.github.io\/writing\/test-article.html" \/>/);
+    assert.match(post, /<meta property="og:type" content="article" \/>/);
+    assert.match(post, /"@type":"BlogPosting"/);
+    assert.match(post, /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Fanupojuprudhvi.github.io%2Fwriting%2Ftest-article.html/);
+    assert.match(post, /href="https:\/\/www.linkedin.com\/posts\/test"/);
+    assert.match(post, /href="\.\.\/case-studies\/telecom\/serverless-ha-failover-engine.html"/);
+    assert(!fs.existsSync(file("writing/unfinished.html")), "drafts must not publish");
+    assert.match(read("writing/index.html"), /Test article title/);
+    assert.match(read("index.html"), /<section id="writing">[\s\S]*Test article title/);
+    assert.match(read("case-studies/index.html"), /<a href="\.\.\/writing\/index.html">Writing<\/a>/);
+    assert.match(read("feed.xml"), /<link>https:\/\/anupojuprudhvi.github.io\/writing\/test-article.html<\/link>/);
+    assert.match(read("sitemap.xml"), /<loc>https:\/\/anupojuprudhvi.github.io\/writing\/test-article.html<\/loc><lastmod>2026-03-04<\/lastmod>/);
+    assert.match(read("sitemap.xml"), /<loc>https:\/\/anupojuprudhvi.github.io\/writing\/<\/loc>/);
+
+    fs.writeFileSync(file("content/writing/test-article.md"), article({ title: "T", summary: "S", date: "2026-03-04", related: "[telecom/missing]" }));
+    assert.match(run().stderr, /related case study "telecom\/missing" not found/);
+    fs.writeFileSync(file("content/writing/test-article.md"), article({ title: "T", summary: "S", date: "2026-03-04", linkedin: "https://example.com/post" }));
+    assert.match(run().stderr, /linkedin must be/);
+    fs.writeFileSync(file("content/writing/test-article.md"), article({ title: "T", summary: "S", date: "2026-03-04" }, "![x](https://example.com/a.png)\n"));
+    assert.match(run().stderr, /keep images in the repository/);
+
+    // Removing the last article removes its pages and the Writing link again.
+    fs.unlinkSync(file("content/writing/test-article.md"));
+    succeeds();
+    assert(!fs.existsSync(file("writing/test-article.html")));
+    assert(!fs.existsSync(file("writing/index.html")));
+    assert.doesNotMatch(read("index.html"), /writing\/index\.html/);
+  } finally {
+    assert.equal(path.dirname(sandbox), path.resolve(os.tmpdir()));
+    assert(path.basename(sandbox).startsWith("portfolio-build-"));
+    fs.rmSync(sandbox, { recursive: true, force: true });
+  }
+});
+
 // The Docker test image ships its own browser, pinned through an ARG that Dependabot
 // can't see. If it drifts from the installed playwright package, the container job
 // fails only after merge, so catch the mismatch here in the normal build job.

@@ -87,6 +87,7 @@
     </script>
     <script src="assets/theme.js"></script>
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/assistant.css" />
     <script src="assets/site.js" defer></script>
@@ -99,82 +100,11 @@
       <div class="wrap nav-inner">
         <a class="brand" href="#top">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
-          <div class="nav-dropdown">
-            <a href="case-studies/index.html" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false"
-              >Case studies <span class="nav-arrow" aria-hidden="true">▾</span></a
-            >
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="case-studies/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>All Case Studies</strong>
-                <small>34 case studies · full library &amp; filters</small>
-              </a>
-              <div class="nav-dropdown-divider" role="separator"></div>
-              <a href="case-studies/index.html?filter=project%3Atelecom" role="menuitem" class="nav-dropdown-item">
-                <strong>Telecom &amp; Secure Communications</strong>
-                <small>5 case studies</small>
-              </a>
-              <a href="case-studies/index.html?filter=project%3Atolling" role="menuitem" class="nav-dropdown-item">
-                <strong>Tolling Infrastructure</strong>
-                <small>11 case studies</small>
-              </a>
-              <a href="case-studies/index.html?filter=project%3Ahealthcare" role="menuitem" class="nav-dropdown-item">
-                <strong>Healthcare &amp; Cost Architecture</strong>
-                <small>5 case studies</small>
-              </a>
-              <a href="case-studies/index.html?filter=project%3Apartner-engagements" role="menuitem" class="nav-dropdown-item">
-                <strong>Cloud Migration Engagements</strong>
-                <small>6 case studies</small>
-              </a>
-              <a href="case-studies/index.html?filter=project%3Aenterprise-infrastructure" role="menuitem" class="nav-dropdown-item">
-                <strong>Enterprise Hybrid Cloud Infrastructure</strong>
-                <small>3 case studies</small>
-              </a>
-              <a href="case-studies/index.html?filter=project%3Adata-platform" role="menuitem" class="nav-dropdown-item">
-                <strong>Enterprise Data Lakehouse &amp; Analytics Platform</strong>
-                <small>2 case studies</small>
-              </a>
-              <a href="case-studies/index.html?filter=project%3Aindependent-products" role="menuitem" class="nav-dropdown-item">
-                <strong>Independent Products &amp; AI-Assisted Engineering</strong>
-                <small>2 case studies</small>
-              </a>
-            </div>
-          </div>
-          <div class="nav-dropdown">
-            <a href="learning-paths/index.html" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false"
-              >Learning paths <span class="nav-arrow" aria-hidden="true">▾</span></a
-            >
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="learning-paths/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>All Learning Paths</strong>
-                <small>Curriculum overview &amp; tracks</small>
-              </a>
-              <div class="nav-dropdown-divider" role="separator"></div>
-              <a href="learning-paths/terraform/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Terraform for Enterprise</strong>
-                <small>11 Modules · Modules, State &amp; Delivery</small>
-              </a>
-              <a href="learning-paths/migration-journey/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Cloud Migration Journey</strong>
-                <small>6 Modules · Assess, Mobilize &amp; Modernize</small>
-              </a>
-              <a href="learning-paths/kubernetes-operations/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Kubernetes on Amazon EKS</strong>
-                <small>20 Modules · Zero to Production</small>
-              </a>
-              <a href="learning-paths/linux-for-devops/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>Linux for DevOps</strong>
-                <small>25 Modules · Labs &amp; Incident Reviews</small>
-              </a>
-              <a href="learning-paths/my-ai-journey/index.html" role="menuitem" class="nav-dropdown-item">
-                <strong>My AI Journey</strong>
-                <small>11 Chapters · Copy-Paste to Agentic Workflows</small>
-              </a>
-            </div>
-          </div>
-          <a href="forward-deployed/index.html">Forward-deployed</a>
-          <a href="#approach">Approach</a>
+          <a href="case-studies/index.html">Case studies</a>
+          <a href="learning-paths/index.html">Learning paths</a>
+          <a href="forward-deployed/index.html">How I work</a>
           <a href="#background">Experience</a>
-          <a href="#contact" class="nav-cta">Let's connect</a>
+          <a href="#contact" class="nav-cta">Contact</a>
         </div>
         <a class="nav-icon" href="https://www.linkedin.com/in/prudhvi-raj-anupoju/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span><span class="sr-only">LinkedIn profile (opens in a new tab)</span></a>
         <button id="themeToggle" type="button" aria-label="Switch to dark theme">☾</button>
@@ -188,629 +118,317 @@
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="type-eyebrow" id="typeLine" aria-label="Cloud platform architect"><span class="type-word" id="typeWord">Cloud</span><span> platform architect</span></p>
-              <h1>Cloud platforms.<br /><span>Built to stay reliable.</span></h1>
+              <p class="eyebrow">Lead Cloud Platform Architect · AWS</p>
+              <h1>Cloud platforms for systems that <em>can’t go down.</em></h1>
               <p class="lede">
-                I build cloud platforms, including serverless data lakehouses, that hold up under real production
-                load, with reliability, security, and cost control designed
-                in from the start. I also work directly with customers, in
-                their environments, and build and run my own products end to end.
-              </p>
-              <p class="hero-intro">
-                <img
-                  src="assets/images/headshot-avatar.jpg"
-                  alt="Prudhvi Raj Anupoju"
-                  class="hero-avatar"
-                  width="44"
-                  height="44"
-                  loading="eager"
-                />
-                <span class="hero-intro-text"
-                  ><a
-                    class="hero-name-link"
-                    href="https://www.linkedin.com/in/prudhvi-raj-anupoju/"
-                    target="_blank"
-                    rel="noopener"
-                    >Prudhvi Raj Anupoju</a
-                  >
-</span
-                >
+                For a decade I’ve designed, migrated, and run AWS
+                infrastructure where downtime is expensive, mainly in telecom,
+                tolling, and healthcare. Each result below links to the work
+                behind it.
               </p>
               <div class="actions">
-                <a class="button" href="case-studies/index.html"
-                  >Explore case studies </a
-                ><a class="text-link" href="#background"
-                  >View experience </a
-                >
+                <a class="button" href="case-studies/index.html">Explore case studies</a
+                ><a class="text-link" href="#background">View experience <span aria-hidden="true">→</span></a>
               </div>
-
             </div>
-            <nav class="hero-panel" aria-label="Platform layers">
-              <p>Platform layers</p>
-              <a href="case-studies/tolling/cloud-foundation.html"><strong>Cloud foundation</strong><span>Accounts, guardrails, networking</span></a>
-              <a href="case-studies/data-platform/index.html"><strong>Data lakehouse</strong><span>Iceberg, Glue, serverless ETL</span></a>
-              <a href="case-studies/healthcare/ci-cd-delivery-pipeline-for-regulated-healthcare.html"><strong>Delivery</strong><span>Gated CI/CD pipelines</span></a>
-              <a href="case-studies/tolling/aurora-multi-region-dr-parity.html"><strong>Resilience</strong><span>Multi-region recovery</span></a>
-              <a href="case-studies/partner-engagements/index.html"><strong>Migration</strong><span>Assessment through cutover</span></a>
-            </nav>
+            <figure class="hero-portrait">
+              <img
+                src="assets/images/headshot.jpg"
+                alt="Prudhvi Raj Anupoju"
+                width="400"
+                height="400"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </figure>
           </div>
-          <div class="stats" id="statsRow">
-            <div class="stat">
-              <strong data-target="10" data-suffix="+ years">10+ years</strong>
-              <span>Enterprise cloud &amp; platform architecture · <a href="#background">experience</a></span>
-            </div>
-            <div class="stat">
-              <strong data-target="40" data-suffix="+">40+</strong>
-              <span>AWS accounts under one governance model · <a href="case-studies/tolling/cloud-foundation.html">evidence</a></span>
-            </div>
-            <div class="stat">
-              <strong data-prefix="$" data-target="300" data-suffix="K+">$300K+</strong>
-              <span>Annual infrastructure savings identified · <a href="case-studies/healthcare/clinical-platform-modernization-and-cost-optimization.html">evidence</a></span>
-            </div>
-            <div class="stat">
-              <strong data-target="600" data-suffix="+">600+</strong>
-              <span>Servers analyzed in one migration assessment · <a href="case-studies/partner-engagements/media-cross-region-map-migration.html">evidence</a></span>
-            </div>
-          </div>
+          <ul class="stats" id="statsRow" aria-label="At a glance">
+            <li class="stat"><a href="#background"><strong>10+ years</strong><span>Enterprise cloud and platform architecture</span></a></li>
+            <li class="stat"><a href="case-studies/index.html"><strong>34</strong><span>Written case studies across 7 areas of work</span></a></li>
+            <li class="stat"><a href="case-studies/tolling/cloud-foundation.html"><strong>40+</strong><span>AWS accounts under one governance model</span></a></li>
+            <li class="stat"><a href="case-studies/healthcare/clinical-platform-modernization-and-cost-optimization.html"><strong>$300K+</strong><span>Annual infrastructure savings identified</span></a></li>
+          </ul>
         </div>
       </header>
-      <section class="latest" aria-labelledby="latestTitle">
+
+      <section id="expertise" class="expertise-deck" aria-labelledby="expertiseTitle">
         <div class="wrap">
-          <div class="latest-head">
-            <h2 id="latestTitle">Latest case studies</h2>
-            <a href="case-studies/index.html" class="recent-all-link">Browse all case studies</a>
+          <div class="section-head expertise-heading">
+            <div>
+              <p class="eyebrow">What I do</p>
+              <h2 id="expertiseTitle">What I design, build, and run.</h2>
+            </div>
+            <p>Each one comes with a result from real work and the tools it was done with. Select a tool to see every case study that used it.</p>
           </div>
-          <ul class="recent-list">
+          <ol class="expertise-grid" id="expertiseCards">
+            <li class="capability-card">
+              <h3>AWS foundations</h3>
+              <p>Multi-account landing zones with guardrails, hub-and-spoke networking, and automated provisioning.</p>
+              <a class="capability-proof" href="case-studies/tolling/cloud-foundation.html"><strong>Weeks → hours</strong><span>to provision a new environment</span></a>
+              <ul class="capability-tools" aria-label="Tools">
+                <li><a href="case-studies/index.html?tool=aws-organizations">AWS Organizations</a></li>
+                <li><a href="case-studies/index.html?tool=transit-gateway">Transit Gateway</a></li>
+                <li><a href="case-studies/index.html?tool=terraform">Terraform</a></li>
+              </ul>
+            </li>
+            <li class="capability-card">
+              <h3>Cloud migration and MAP assessments</h3>
+              <p>Discovery, migration readiness, TCO, and directional business cases, through to wave planning and cutover.</p>
+              <a class="capability-proof" href="case-studies/partner-engagements/media-cross-region-map-migration.html"><strong>600+ servers</strong><span>analyzed in one migration assessment</span></a>
+              <ul class="capability-tools" aria-label="Tools">
+                <li><a href="case-studies/index.html?tool=aws-map">AWS MAP</a></li>
+                <li><a href="case-studies/index.html?tool=aws-transform">AWS Transform</a></li>
+                <li><a href="case-studies/index.html?tool=rvtools">RVTools</a></li>
+              </ul>
+            </li>
+            <li class="capability-card">
+              <h3>CI/CD and DevOps</h3>
+              <p>Gated delivery pipelines and reusable infrastructure code, with approvals and rollback designed in.</p>
+              <a class="capability-proof" href="case-studies/healthcare/ci-cd-delivery-pipeline-for-regulated-healthcare.html"><strong>Hours → minutes</strong><span>deployment lead time on a regulated platform</span></a>
+              <ul class="capability-tools" aria-label="Tools">
+                <li><a href="case-studies/index.html?tool=github-actions">GitHub Actions</a></li>
+                <li><a href="case-studies/index.html?tool=jenkins">Jenkins</a></li>
+                <li><a href="case-studies/index.html?tool=terraform">Terraform</a></li>
+              </ul>
+            </li>
+            <li class="capability-card">
+              <h3>Application hosting on Kubernetes</h3>
+              <p>Containerized platforms on Amazon EKS and managed AWS services, sized for load and for cost.</p>
+              <a class="capability-proof" href="case-studies/healthcare/clinical-platform-modernization-and-cost-optimization.html"><strong>~50%</strong><span>less direct database read load after re-architecture</span></a>
+              <ul class="capability-tools" aria-label="Tools">
+                <li><a href="case-studies/index.html?tool=amazon-eks">Amazon EKS</a></li>
+                <li><a href="case-studies/index.html?tool=karpenter">Karpenter</a></li>
+                <li><a href="case-studies/index.html?tool=elasticache">ElastiCache</a></li>
+              </ul>
+            </li>
+            <li class="capability-card">
+              <h3>Resilience and operations support</h3>
+              <p>Multi-region recovery, automated failover, and root-cause analysis of live incidents.</p>
+              <a class="capability-proof" href="case-studies/enterprise-infrastructure/mail-disaster-recovery-automation.html"><strong>4 hours → 3 minutes</strong><span>mail platform recovery, now automated</span></a>
+              <ul class="capability-tools" aria-label="Tools">
+                <li><a href="case-studies/index.html?tool=aurora">Aurora</a></li>
+                <li><a href="case-studies/index.html?tool=aws-lambda">AWS Lambda</a></li>
+                <li><a href="case-studies/index.html?tool=cloudwatch">CloudWatch</a></li>
+              </ul>
+            </li>
+            <li class="capability-card">
+              <h3>Data platforms</h3>
+              <p>Serverless lakehouses on Apache Iceberg, with per-domain encryption and automated orchestration.</p>
+              <a class="capability-proof" href="case-studies/data-platform/apache-iceberg-medallion-lakehouse-architecture.html"><strong>Raw → Gold</strong><span>a four-tier Medallion lakehouse on AWS</span></a>
+              <ul class="capability-tools" aria-label="Tools">
+                <li><a href="case-studies/index.html?tool=apache-iceberg">Apache Iceberg</a></li>
+                <li><a href="case-studies/index.html?tool=aws-glue">AWS Glue</a></li>
+                <li><a href="case-studies/index.html?tool=amazon-athena">Amazon Athena</a></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Selected work</p>
+              <h2>How the difficult parts were solved.</h2>
+            </div>
+            <p>Customer names are withheld. Each engagement opens to its architecture, constraints, and trade-offs.</p>
+          </div>
+          <div class="latest">
+            <h3 class="index-title" id="latestTitle">Latest case studies</h3>
+            <ul class="recent-list">
             <li class="recent-card-item">
               <a href="case-studies/data-platform/apache-iceberg-medallion-lakehouse-architecture.html" class="recent-card-link">
+                <span class="recent-card-visual"><svg class="motif-thumb motif-thumb-replication" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+    <text class="m-muted" x="52" y="30">us-east-1</text><text class="m-muted" x="188" y="30">us-west-2</text>
+    <path class="m-node m-hub" d="M20 50 V120 A32 9 0 0 0 84 120 V50" /><ellipse class="m-node m-hub" cx="52" cy="50" rx="32" ry="9" />
+    <path class="m-node" d="M156 50 V120 A32 9 0 0 0 220 120 V50" /><ellipse class="m-node" cx="188" cy="50" rx="32" ry="9" />
+    <path class="m-row mr-1" d="M162 76 H214" /><path class="m-row mr-2" d="M162 90 H214" /><path class="m-row mr-3" d="M162 104 H214" />
+    <path class="m-line m-dash" d="M86 85 H154" />
+    <text class="m-muted" x="120" y="74">lag &lt; 1s</text>
+    <text class="m-hot" x="52" y="150">PRIMARY</text><text x="188" y="150">REPLICA</text></svg></span>
                 <span class="recent-card-meta">
                   <span class="recent-card-tag">Data engineering</span>
                   <span class="recent-card-badge">Latest</span>
                 </span>
                 <strong class="recent-card-title">A multi-domain Apache Iceberg lakehouse on AWS</strong>
                 <span class="recent-card-desc">A serverless Medallion pipeline on Iceberg, with per-domain encryption keys and Step Functions orchestration.</span>
-                <span class="recent-card-cta">Read the case study </span>
+                <span class="recent-card-cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
             </li>
             <li class="recent-card-item">
               <a href="case-studies/independent-products/ai-assisted-hrms-tool.html" class="recent-card-link">
+                <span class="recent-card-visual"><svg class="motif-thumb motif-thumb-pipeline" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+    <text class="m-start m-muted" x="4" y="40">git push → main</text>
+    <path class="m-line" d="M52 88 H66 M114 88 H128 M176 88 H190" />
+    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text x="28" y="91">COMMIT</text>
+    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text x="90" y="91">PLAN</text>
+    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text x="152" y="91">TEST</text>
+    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text x="214" y="91">DEPLOY</text>
+    <rect class="m-track" x="4" y="128" width="234" height="3" rx="1.5" />
+    <rect class="m-bar" x="4" y="128" width="234" height="3" rx="1.5" />
+    <text class="m-state mp-done" x="214" y="150">✓ LIVE</text></svg></span>
                 <span class="recent-card-meta">
                   <span class="recent-card-tag">AI-assisted product</span>
                   <span class="recent-card-badge">Recent</span>
                 </span>
                 <strong class="recent-card-title">An AI-assisted HRMS tool</strong>
                 <span class="recent-card-desc">Leave, attendance, shifts, timesheets, and policy documents in one simple tool, with an assistant that quotes the handbook and the page.</span>
-                <span class="recent-card-cta">Read the case study </span>
+                <span class="recent-card-cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
             </li>
             <li class="recent-card-item">
               <a href="case-studies/tolling/s3-large-scale-bucket-migration.html" class="recent-card-link">
+                <span class="recent-card-visual"><svg class="motif-thumb motif-thumb-migration" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+    <text x="45" y="30">ON-PREM</text><text class="m-hot" x="195" y="30">AWS</text>
+    <rect class="m-node" x="6" y="40" width="78" height="100" rx="5" />
+    <rect class="m-node m-dashed" x="156" y="40" width="78" height="100" rx="5" />
+    <rect class="m-node mm-src1" x="16" y="58" width="58" height="16" rx="2" />
+    <rect class="m-node mm-src2" x="16" y="82" width="58" height="16" rx="2" />
+    <rect class="m-node mm-src3" x="16" y="106" width="58" height="16" rx="2" />
+    <rect class="m-node mm-dst1" x="166" y="58" width="58" height="16" rx="2" />
+    <rect class="m-node mm-dst2" x="166" y="82" width="58" height="16" rx="2" />
+    <rect class="m-node mm-dst3" x="166" y="106" width="58" height="16" rx="2" />
+    <path class="m-line m-dash" d="M84 90 C 108 44, 132 44, 156 90" />
+    <text class="m-muted" x="120" y="162">wave-by-wave cutover</text></svg></span>
                 <span class="recent-card-meta">
                   <span class="recent-card-tag">AWS infrastructure</span>
                   <span class="recent-card-badge">8h → 54m</span>
                 </span>
                 <strong class="recent-card-title">Tolling S3 Migration: 1.48M Objects</strong>
                 <span class="recent-card-desc">Moving 225 GB spread across 1.48M small objects with s5cmd on an existing in-region EC2 instance, at no extra compute cost.</span>
-                <span class="recent-card-cta">Read the case study </span>
+                <span class="recent-card-cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
             </li>
-          </ul>
-        </div>
-      </section>
-      <section id="work">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Selected work</p>
-              <h2>7 engagements, in depth.</h2>
-            </div>
-            <p>
-              Each engagement opens to its architecture, constraints, and written
-              case studies. Customer names are withheld.
-            </p>
+            </ul>
           </div>
-          <div class="case-list">
-          <article class="case" data-tags="resilience finops migration">
-            <div class="case-grid">
-              <div>
-                <div class="tag">01 / Telecom &amp; Secure Communications</div>
-                <h3>Modernizing telecom.<br />Working with legacy constraints.</h3>
-                <p class="ctx">
-                  A secure communications platform with an aging database,
-                  hardware-bound licenses, and no room for an extended outage.
-                  Led the database migration and designed its automated recovery
-                  path.
-                </p>
-                <p class="case-stack">
-                  Aurora PostgreSQL · AWS DMS · Lambda · Terraform
-                </p>
+          <h3 class="index-title" id="engagementsTitle">Work by area</h3>
+          <ol class="case-list" aria-labelledby="engagementsTitle">
+            <li class="case" data-tags="resilience finops migration">
+              <span class="case-num" aria-hidden="true">01</span>
+              <div class="case-main">
+                <h3><a href="case-studies/telecom/index.html">Telecom &amp; Secure Communications</a></h3>
+                <p class="ctx">A secure communications platform with an aging database and hardware-bound licenses: a controlled cutover to Aurora PostgreSQL and an automated failover path.</p>
               </div>
-              <div class="case-result">
-                <strong>Automated</strong>
-                <p>Failover recovery in one automated workflow</p>
-                <small>Recovery, service validation and licensed service identity handled together</small>
+              <p class="case-result"><strong>Manual → automated</strong> <span>failover recovery</span></p>
+              <span class="case-count">5 case studies <span aria-hidden="true">→</span></span>
+            </li>
+            <li class="case" data-tags="governance networking">
+              <span class="case-num" aria-hidden="true">02</span>
+              <div class="case-main">
+                <h3><a href="case-studies/tolling/index.html">Tolling Infrastructure</a></h3>
+                <p class="ctx">One shared landing zone for several tolling projects: consistent networking, security guardrails, and automated provisioning.</p>
               </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Led the database modernization:</b> a phased migration with a controlled cutover to Aurora
-                  PostgreSQL, planned around a legacy platform with no room for
-                  extended downtime.
-                </li>
-                <li>
-                  <b>Designed the failover architecture:</b> replaced a manual,
-                  hardware-dependent recovery process with an automated,
-                  serverless failover path.
-                </li>
-                <li>
-                  <b>Preserved licensing continuity:</b> designed a networking
-                  approach that kept hardware-bound software licenses valid
-                  through the cloud transition.
-                </li>
-                <li>
-                  <b>Implemented data protection:</b> migrated the existing key-management integration
-                  to AWS KMS while preserving application compatibility.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/telecom/index.html"
-                >View 5 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article class="case" data-tags="governance platform">
-            <div class="case-grid">
-              <div>
-                <div class="tag">02 / Tolling Infrastructure</div>
-                <h3>
-                  <a href="case-studies/tolling/index.html"
-                    >Tolling platforms.<br />One cloud foundation.</a
-                  >
-                </h3>
-                <p class="ctx">
-                  Several tolling projects each had their own AWS setup for toll
-                  collection and roadside systems. I designed one shared landing zone
-                  with consistent networking, security guardrails, and automated
-                  provisioning, plus a JSM webhook integration and private S3 image APIs.
-                </p>
-                <p class="case-stack">
-                  AWS Organizations · Transit Gateway · API Gateway · S3 ·
-                  Route 53 · Terraform
-                </p>
+              <p class="case-result"><strong>Weeks → hours</strong> <span>new environment provisioning</span></p>
+              <span class="case-count">11 case studies <span aria-hidden="true">→</span></span>
+            </li>
+            <li class="case" data-tags="modernization finops">
+              <span class="case-num" aria-hidden="true">03</span>
+              <div class="case-main">
+                <h3><a href="case-studies/healthcare/index.html">Healthcare &amp; Cost Architecture</a></h3>
+                <p class="ctx">A legacy clinical monolith decomposed into containerized services on managed AWS infrastructure, with caching to relieve the database.</p>
               </div>
-              <div class="case-result">
-                <strong>Weeks → hours</strong>
-                <p>New environment provisioning</p>
-                <small>40+ AWS accounts under one governance model</small>
+              <p class="case-result"><strong>~50%</strong> <span>less direct database read load</span></p>
+              <span class="case-count">5 case studies <span aria-hidden="true">→</span></span>
+            </li>
+            <li class="case" data-tags="migration">
+              <span class="case-num" aria-hidden="true">04</span>
+              <div class="case-main">
+                <h3><a href="case-studies/partner-engagements/index.html">Cloud Migration Engagements</a></h3>
+                <p class="ctx">Discovery, migration readiness assessments, and directional business cases for enterprise moves to AWS under the AWS Migration Acceleration Program.</p>
               </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Designed the landing zone:</b> a modular, tiered
-                  Terraform structure separating foundation, networking, shared
-                  services, and applications.
-                </li>
-                <li>
-                  <b>Centralized the network design:</b> a hub-and-spoke model
-                  that replaced fragmented, per-account networking with one
-                  consistent pattern.
-                </li>
-                <li>
-                  <b>Reduced provisioning time:</b> automated environment setup
-                  that previously took weeks of manual configuration.
-                </li>
-                <li>
-                  <b>Simplified security oversight:</b> centralized logging and
-                  monitoring across all accounts for a single, consistent audit
-                  trail.
-                </li>
-                <li>
-                  <b>Centralized DNS across accounts:</b> shared public and
-                  private Route 53 zones with Resolver forwarding, using an
-                  explicit authorization-then-association workflow for consumer
-                  VPCs.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/tolling/index.html"
-                >View 11 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article class="case" data-tags="finops resilience governance">
-            <div class="case-grid">
-              <div>
-                <div class="tag">03 / Healthcare &amp; Cost Architecture</div>
-                <h3>
-                  A clinical platform,<br />built to grow beyond its hardware.
-                </h3>
-                <p class="ctx">
-                  Decomposed a legacy clinical monolith into managed,
-                  containerized services and reduced database pressure with
-                  caching. Related cost optimization and FinOps architecture extended
-                  across several client engagements.
-                </p>
-                <p class="case-stack">
-                  Amazon EKS · RDS · ElastiCache · CloudFront
-                </p>
+              <p class="case-result"><strong>600+</strong> <span>servers analyzed in one assessment</span></p>
+              <span class="case-count">6 case studies <span aria-hidden="true">→</span></span>
+            </li>
+            <li class="case" data-tags="resilience storage">
+              <span class="case-num" aria-hidden="true">05</span>
+              <div class="case-main">
+                <h3><a href="case-studies/enterprise-infrastructure/index.html">Enterprise Hybrid Cloud Infrastructure</a></h3>
+                <p class="ctx">A 21+ node Oracle RAC cluster on AWS without native shared-SAN storage, plus hybrid object storage and automated mail disaster recovery.</p>
               </div>
-              <div class="case-result">
-                <strong>~50%</strong>
-                <p>Less direct database read load</p>
-                <small
-                  >$300K+ annual savings identified across engagements</small
-                >
+              <p class="case-result"><strong>4h+ → &lt;3 min</strong> <span>mail failover time</span></p>
+              <span class="case-count">3 case studies <span aria-hidden="true">→</span></span>
+            </li>
+            <li class="case" data-tags="data">
+              <span class="case-num" aria-hidden="true">06</span>
+              <div class="case-main">
+                <h3><a href="case-studies/data-platform/index.html">Enterprise Data Lakehouse &amp; Analytics Platform</a></h3>
+                <p class="ctx">A multi-domain Medallion lakehouse on Apache Iceberg with serverless AWS Glue transformations and per-domain encryption keys.</p>
               </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Re-architected a legacy monolith:</b> decomposed an
-                  on-premise clinical application into containerized services
-                  running on managed infrastructure, removing the on-prem
-                  hardware dependency.
-                </li>
-                <li>
-                  <b>Reduced database load:</b> added an in-memory cache that
- cut direct database reads by about half.
-                </li>
-                <li>
-                  <b>Applied cost-aware compute design:</b> moved static server
-                  fleets to dynamic, right-sized compute across several
-                  engagements.
-                </li>
-                <li>
-                  <b>Standardized delivery pipelines:</b> automated deployment
-                  and disaster-recovery processes to reduce manual operational
-                  overhead.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/healthcare/index.html"
-                >View 5 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article class="case" data-tags="migration finops platform">
-            <div class="case-grid">
-              <div>
-                <div class="tag">04 / Cloud Migration Engagements</div>
-                <h3>
-                  Cloud migration acceleration.<br />From discovery to business case.
-                </h3>
-                <p class="ctx">
-                  Enterprise cloud discovery, migration readiness assessments (MRA),
-                  and directional business cases across AWS Partner Network (APN)
-                  consulting engagements, plus a business email move to Microsoft 365. Led infrastructure profiling, TCO modeling,
-                  and target architecture blueprints.
-                </p>
-                <p class="case-stack">
-                  AWS Transform · Application Discovery Service · VMware vCenter · RVTools · AWS CAF
-                </p>
+              <p class="case-result"><strong>Raw → Gold</strong> <span>four-tier ACID lakehouse</span></p>
+              <span class="case-count">2 case studies <span aria-hidden="true">→</span></span>
+            </li>
+            <li class="case" data-tags="product">
+              <span class="case-num" aria-hidden="true">07</span>
+              <div class="case-main">
+                <h3><a href="case-studies/independent-products/index.html">Independent Products &amp; AI-Assisted Engineering</a></h3>
+                <p class="ctx">An AI-assisted HR management tool and a PDF product taken from a broken deployment to a self-audited WebAssembly engine, both built alone.</p>
               </div>
-              <div class="case-result">
-                <strong>600+</strong>
-                <p>Servers analyzed in a single migration assessment</p>
-                <small>Savings are projected in each assessment's business case, not realized</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Automated enterprise inventory discovery:</b> deployed agentless collectors
- in VMware vCenter and loaded RVTools exports to capture real CPU, RAM, disk, and
- network-dependency data without installing agents on every server.
-                </li>
-                <li>
-                  <b>Led Kubernetes &amp; VMware modernization:</b> evaluated on-premises VMware
-                  Tanzu and Dell VxRail estates, and designed target Amazon EKS platforms with
- Karpenter autoscaling and Graviton compute to remove hypervisor licensing costs.
-                </li>
-                <li>
-                  <b>Generated executive Directional Business Cases:</b> used AWS Transform to
-                  model 3–5 year TCO comparisons, right-sized EC2 compute, and optimized licensing
-                  (BYOL vs. License Included) to qualify for AWS MAP funding.
-                </li>
-                <li>
-                  <b>Assessed Migration Readiness (MRA):</b> evaluated organizations across all 6
-                  AWS Cloud Adoption Framework (CAF) pillars to identify operational, security,
-                  and governance gaps prior to migration mobilization.
-                </li>
-                <li>
-                  <b>Designed target cloud environments:</b> mapped legacy monolithic services to
- managed AWS services (EKS, Aurora, IoT Core) and designed cloud marketplace
- onboarding.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/partner-engagements/index.html"
-                >View 6 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article class="case" data-tags="database resilience hybrid-cloud">
-            <div class="case-grid">
-              <div>
-                <div class="tag">05 / Enterprise Hybrid Cloud Infrastructure</div>
-                <h3>
-                  21 nodes, no shared SAN,<br />zero downtime at peak load.
-                </h3>
-                <p class="ctx">
-                  Designed a 21+ node active-active Oracle RAC cluster on AWS using
-                  software-defined clustered storage to work around AWS's lack of native
-                  shared-SAN block storage, plus a hybrid object storage platform and
-                  automated disaster recovery spanning AWS, on-prem VMware, and OpenStack.
-                </p>
-                <p class="case-stack">
-                  Oracle RAC · FlashGrid · AWS EC2/EBS · MinIO · Zimbra
-                </p>
-              </div>
-              <div class="case-result">
-                <strong>21+</strong>
-                <p>Active Oracle RAC nodes on AWS, without native shared-SAN storage</p>
-                <small>Mail failover cut from 4+ hours of manual recovery to under 3 minutes</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Built a 21+ node Oracle RAC cluster on AWS:</b> used
-                  software-defined clustered storage to emulate shared-SAN semantics
-                  across independently-attached EBS volumes, tuning ASM diskgroups and
-                  kernel I/O settings for sub-2ms latency under peak concurrency.
-                </li>
-                <li>
-                  <b>Automated end-to-end disaster recovery for enterprise mail:</b> built
-                  a single script handling elastic IP reassociation, EBS volume
-                  reattachment, and service recovery, cutting RTO from 4+ hours to under
-                  3 minutes.
-                </li>
-                <li>
-                  <b>Unified storage across three infrastructure environments:</b>
-                  deployed a distributed S3-compatible object storage platform reachable
-                  from AWS, an on-prem VMware data center, and OpenStack behind one API.
-                </li>
-                <li>
-                  <b>Cut recurring storage costs by 40%:</b> automated lifecycle tiering
-                  from hot object storage to AWS S3 Glacier while meeting multi-year
-                  audit retention requirements.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/enterprise-infrastructure/index.html"
-                >View 3 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article class="case" data-tags="data platform finops">
-            <div class="case-grid">
-              <div>
-                <div class="tag">06 / Enterprise Data Lakehouse &amp; Analytics Platform</div>
-                <h3>
-                  <a href="case-studies/data-platform/index.html"
-                    >Enterprise Data Lakehouse.<br />Apache Iceberg on AWS.</a
-                  >
-                </h3>
-                <p class="ctx">
-                  Architected a multi-domain Medallion lakehouse platform for a utility
-                  infrastructure provider. Replaced rigid data pipelines with Apache
-                  Iceberg ACID tables, serverless AWS Glue PySpark transformations, and
-                  automated Step Functions orchestration with domain-isolated encryption.
-                </p>
-                <p class="case-stack">
-                  Apache Iceberg · AWS Glue · Amazon S3 · Step Functions · Athena · KMS · Terraform
-                </p>
-              </div>
-              <div class="case-result">
-                <strong>ACID Lakehouse</strong>
-                <p>Multi-domain data platform</p>
-                <small>Serverless compute with domain-isolated KMS keys and S3 Bucket Keys</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Medallion architecture on Apache Iceberg:</b> designed a 4-tier lakehouse
-                  (Raw &rarr; Bronze append &rarr; Silver conformed &rarr; Gold marts) with ACID
-                  guarantees, schema evolution, and min/max metadata pruning.
-                </li>
-                <li>
-                  <b>Domain-isolated security model:</b> designed dedicated KMS customer-managed
-                  keys, scoped IAM execution roles, and 5 standardized S3 buckets per domain
-                  preventing cross-domain blast radius.
-                </li>
-                <li>
-                  <b>Serverless FinOps engineering:</b> cut operational costs via S3 Gateway
-                  VPC Endpoints, S3 Bucket Keys (up to 99% fewer KMS requests), and dynamic Glue DPU allocation.
-                </li>
-                <li>
-                  <b>Automated audit and quarantine framework:</b> captured corrupted records and
-                  schema mismatches into dedicated audit tables with deterministic error codes.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/data-platform/index.html"
-                >View 2 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article class="case" data-tags="platform governance ai-assisted-engineering">
-            <div class="case-grid">
-              <div>
-                <div class="tag">07 / Independent Products &amp; AI-Assisted Engineering</div>
-                <h3>
-                  <a href="case-studies/independent-products/index.html"
-                    >An AI-assisted HRMS tool and a hardened PDF product.<br />Two products built alone, with AI under written rules.</a
-                  >
-                </h3>
-                <p class="ctx">
-                  A simple HR management tool for leave, attendance, shifts, timesheets,
-                  assets, and policy documents, with an assistant that takes plain-language
-                  requests and quotes the handbook with the page. And a PDF product taken
-                  from a broken serverless deployment to a self-audited WebAssembly
-                  engine. Both built with AI coding tools under written working rules.
-                </p>
-                <p class="case-stack">
-                  Next.js · FastAPI · PostgreSQL · WebAssembly · Self-hosted Supabase
-                </p>
-              </div>
-              <div class="case-result">
-                <strong>~93%</strong>
-                <p>Smaller first load on the PDF product (1.47 MB to 106 KB)</p>
-                <small>Nine security findings fixed · policy answers cite document and page</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Built a simple HRMS:</b>
-                  leave with balances and approvals, attendance and shifts, timesheets,
-                  an org chart that refuses reporting loops, assets, and policy documents.
-                </li>
-                <li>
-                  <b>Built an assistant that shows its sources:</b>
-                  plain-language requests run through the API as the signed-in user, and
-                  policy answers quote the company's own documents with the page, without
-                  sending data to an outside AI service.
-                </li>
-                <li>
-                  <b>Kept each company's data separate:</b>
-                  every record is tagged with its company, and tests check that one company
-                  can't read or change another's data.
-                </li>
-                <li>
-                  <b>Put AI-assisted development on a short leash:</b>
-                  an AGENTS.md in each repository, a written handover for every HRMS task,
-                  and security checks that are never switched off to get a change through.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="case-studies/independent-products/index.html"
-                >View 2 case studies <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          </div>
-        </div>
-      </section>
-      <section id="forward-deployed" class="band">
-        <div class="wrap fde-section">
-          <div class="fde-glimpse-card">
-            <div class="fde-glimpse-content">
-              <h3>Working inside customer environments</h3>
-              <p>How these engagements ran: embedded with the customer's team, against live systems, with each claim linked to its written case study.</p>
-              <div class="fde-glimpse-tags">
-                <span>Landing zones</span>
-                <span>Database migration</span>
-                <span>Migration assessments</span>
-                <span>Products I run myself</span>
-              </div>
-            </div>
-            <div class="fde-glimpse-action">
-              <a class="button" href="forward-deployed/index.html">See how I work</a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="expertise-deck" aria-labelledby="expertiseTitle">
-        <div class="wrap">
-          <div class="expertise-heading"><h2 id="expertiseTitle">Expertise</h2></div>
-          <div class="expertise-grid" id="expertiseCards">
-            <a href="case-studies/tolling/cloud-foundation.html"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16V9l6-5 6 5v7M9 16v4m6-4v4"/></svg></span><strong>Cloud architecture</strong><small>Multi-account AWS foundations</small></a>
-            <a href="case-studies/index.html?tool=amazon-eks"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 5v8l-8 5-8-5V8zM8 10l4-2 4 2v4l-4 2-4-2z"/></svg></span><strong>Kubernetes</strong><small>Container platforms and operations</small></a>
-            <a href="case-studies/index.html?tool=terraform"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4l7 4v8l-7-4zM13 9l7 4v8l-7-4z"/></svg></span><strong>Infrastructure as code</strong><small>Reusable Terraform modules</small></a>
-            <a href="case-studies/tolling/aurora-multi-region-dr-parity.html"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-8 9-8 9S4 17 4 12V6zM8 12l3 3 5-6"/></svg></span><strong>Resilience and security</strong><small>Recovery planning and access controls</small></a>
-            <a href="case-studies/healthcare/ci-cd-delivery-pipeline-for-regulated-healthcare.html"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M12 5v14M18 8v8"/></svg></span><strong>CI/CD and automation</strong><small>Release pipelines and platform automation</small></a>
-            <a href="case-studies/healthcare/clinical-platform-modernization-and-cost-optimization.html"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12m7 8V7m7 13V3M3 20h18"/></svg></span><strong>FinOps</strong><small>Cost analysis and infrastructure choices</small></a>
-            <a href="case-studies/data-platform/apache-iceberg-medallion-lakehouse-architecture.html"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><strong>Data engineering</strong><small>Iceberg lakehouses and serverless ETL</small></a>
-            <a href="case-studies/partner-engagements/fintech-map-assess-business-case.html"><span class="expertise-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h12l4 5-4 5H4M13 8l4 4-4 4"/></svg></span><strong>Cloud migrations</strong><small>Assessment, sequencing, and cutover</small></a>
-          </div>
+              <p class="case-result"><strong>~93%</strong> <span>smaller first load (1.47 MB to 106 KB)</span></p>
+              <span class="case-count">2 case studies <span aria-hidden="true">→</span></span>
+            </li>
+          </ol>
+          <p class="section-more"><a class="text-link" href="case-studies/index.html">All 34 case studies, with search and filters <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
-      <section id="approach" class="band">
+      <section id="approach">
         <div class="wrap">
           <div class="section-head">
             <div>
               <p class="eyebrow">How I work</p>
-              <h2>From architecture to delivery.</h2>
+              <h2>Inside the customer’s systems, through to production.</h2>
             </div>
-            <p>
-              The work connects architecture with delivery:
-              setting up the foundation, moving workloads onto it, keeping
-              costs in check, and making sure it stays healthy after launch.
-              <a href="learning-paths/index.html">The learning paths explain these practices step by step.</a>
-            </p>
+            <p><a class="text-link" href="forward-deployed/index.html">More on how these engagements ran <span aria-hidden="true">→</span></a></p>
           </div>
+          <ol class="habits">
+            <li>
+              <h3>Work with the operators</h3>
+              <p>Sitting with the people who run the systems surfaces the legacy behavior and compliance constraints that requirements leave out.</p>
+            </li>
+            <li>
+              <h3>Build against real environments</h3>
+              <p>Designs and code are tested against the real systems and security rules, not a diagram of them.</p>
+            </li>
+            <li>
+              <h3>Leave evidence behind</h3>
+              <p>Every engagement ends with something the team can run and check: tested infrastructure code, runbooks, and recorded decisions.</p>
+            </li>
+          </ol>
           <div class="change-flow" aria-labelledby="changeFlowTitle">
             <div class="change-flow-head">
-              <p class="change-flow-eyebrow">Delivery process</p>
               <h3 id="changeFlowTitle">How a change reaches production</h3>
-              <p>
-                Every change leaves a record of what changed, who approved it,
-                and how to undo it.
-              </p>
+              <p>Every change leaves a record of what changed, who approved it, and how to undo it.</p>
             </div>
             <ol class="change-steps">
               <li class="change-step">
                 <span class="change-num" aria-hidden="true">01</span>
                 <h4>Scope it</h4>
-                <p>
-                  A work breakdown structure: work packages, owners,
-                  dependencies, and the order they land in.
-                </p>
+                <p>Work packages, owners, dependencies, and the order they land in.</p>
                 <a href="case-studies/partner-engagements/fintech-map-assess-business-case.html">Sequenced wave roadmap</a>
               </li>
               <li class="change-step">
                 <span class="change-num" aria-hidden="true">02</span>
                 <h4>Raise the change</h4>
-                <p>
-                  A change request with the risk, the rollback plan, and CAB
-                  approval before anything is scheduled.
-                </p>
+                <p>The risk, the rollback plan, and CAB approval before anything is scheduled.</p>
                 <a href="case-studies/healthcare/ci-cd-delivery-pipeline-for-regulated-healthcare.html">Regulated CI/CD delivery</a>
               </li>
               <li class="change-step">
                 <span class="change-num" aria-hidden="true">03</span>
                 <h4>Prove it</h4>
-                <p>
-                  Review the plan output and rehearse outside production, so
-                  the real run holds no surprises.
-                </p>
+                <p>Review the plan and rehearse outside production, so the real run holds no surprises.</p>
                 <a href="case-studies/tolling/aurora-multi-region-dr-parity.html">Keep Aurora DR in parity</a>
               </li>
               <li class="change-step">
                 <span class="change-num" aria-hidden="true">04</span>
                 <h4>Ship it</h4>
-                <p>
-                  Roll out in stages inside the agreed window, with the
-                  rollback ready rather than improvised.
-                </p>
+                <p>Roll out in stages inside the agreed window, with the rollback ready.</p>
                 <a href="case-studies/enterprise-infrastructure/oracle-rac-cluster-on-aws.html">Rolling patches on Oracle RAC</a>
               </li>
               <li class="change-step">
                 <span class="change-num" aria-hidden="true">05</span>
                 <h4>Verify and review</h4>
-                <p>
-                  Check the outcome, not just that the deploy finished, then
-                  close it with a post-implementation review.
-                </p>
+                <p>Check the outcome, not just the deploy, then close with a post-implementation review.</p>
                 <a href="case-studies/telecom/cdr-ingestion-pipeline-incident-rca.html">Silent CDR ingestion failure</a>
               </li>
             </ol>
@@ -818,128 +436,116 @@
         </div>
       </section>
 
-      <section id="background" class="band">
+      <section id="background">
         <div class="wrap background-grid">
           <div>
             <p class="eyebrow">Experience</p>
-            <h2>A decade of delivery.<br />From systems to architecture.</h2>
+            <h2>A decade of delivery, from systems to architecture.</h2>
             <p class="intro">
-              I started in Linux systems engineering, moved into automation, and
-              now lead cloud platform architecture across multi-account AWS
+              I started in Linux systems engineering, moved into automation,
+              and now lead cloud platform architecture across multi-account AWS
               environments.
             </p>
-            <p class="experience-links"><a href="case-studies/tolling/cloud-foundation.html">Platform architecture in practice</a><a href="case-studies/enterprise-infrastructure/hybrid-object-storage-platform.html">Distributed storage engineering</a></p>
           </div>
           <div>
-            <div class="role">
-              <div class="period">2021 to Present</div>
-              <div>
-                <h3>Cloud Destinations · Lead Cloud Platform Architect</h3>
-                <p>
-                  Lead architect for multi-account AWS governance, landing zones,
-                  database modernization, and cloud cost work for enterprise clients.
-                </p>
-              </div>
-            </div>
-            <div class="role">
-              <div class="period">2020 to 2021</div>
-              <div>
-                <h3>Spectromax Solutions · Senior Cloud Engineer</h3>
-                <p>
-                  Worked on large database clusters and distributed storage
-                  behind ERP systems for manufacturing clients.
-                </p>
-              </div>
-            </div>
-            <div class="role">
-              <div class="period">2016 to 2020</div>
-              <div>
-                <h3>Vortex Technologies · Cloud/DevOps Engineer</h3>
-                <p>
-                  Built the foundations: CI/CD automation, Linux
-                  administration, and early container work for Java apps
-                  on AWS.
-                </p>
-              </div>
+            <ol class="timeline">
+              <li class="role">
+                <div class="period">2021 to present</div>
+                <h3>Lead Cloud Platform Architect <span>· Cloud Destinations</span></h3>
+                <p>Multi-account AWS governance, landing zones, database modernization, and cloud cost work for enterprise clients.</p>
+              </li>
+              <li class="role">
+                <div class="period">2020 to 2021</div>
+                <h3>Senior Cloud Engineer <span>· Spectromax Solutions</span></h3>
+                <p>Large database clusters and distributed storage behind ERP systems for manufacturing clients.</p>
+              </li>
+              <li class="role">
+                <div class="period">2016 to 2020</div>
+                <h3>Cloud/DevOps Engineer <span>· Vortex Technologies</span></h3>
+                <p>CI/CD automation, Linux administration, and early container work for Java apps on AWS.</p>
+              </li>
+            </ol>
+            <div id="credentials" class="credentials-block">
+              <h3 class="index-title">Certifications and education</h3>
+              <ul class="cred-list">
+                <li class="cred-item"><strong>AWS Certified Solutions Architect, Associate</strong><span>Amazon Web Services</span></li>
+                <li class="cred-item"><strong>HashiCorp Certified: Terraform Associate</strong><span>HashiCorp</span></li>
+                <li class="cred-item"><strong>AWS Migration Acceleration Program (MAP), Accredited Practitioner</strong><span>AWS Partner Program</span></li>
+                <li class="cred-item"><strong>B.E., Mechanical Engineering</strong><span><a href="https://www.kluniversity.in/" target="_blank" rel="noopener noreferrer">KL University</a>, 2010 to 2014</span></li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
-      <section id="credentials">
+
+      <section id="learning">
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Background &amp; credentials</p>
-              <h2>Certifications and education.</h2>
+              <p class="eyebrow">Learning paths</p>
+              <h2>The practices, written down step by step.</h2>
             </div>
+            <p><a class="text-link" href="learning-paths/index.html">All learning paths <span aria-hidden="true">→</span></a></p>
           </div>
-          <div class="credentials">
-            <div class="cred">
-              <span class="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.6 13.9 7.5 22l4.5-2.6 4.5 2.6-1.1-8.1" /></svg></span>
-              <div>
-                <h3>AWS Certified Solutions Architect, Associate</h3>
-                <p>Amazon Web Services</p>
-              </div>
-            </div>
-            <div class="cred">
-              <span class="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.6 13.9 7.5 22l4.5-2.6 4.5 2.6-1.1-8.1" /></svg></span>
-              <div>
-                <h3>HashiCorp Certified: Terraform Associate</h3>
-                <p>HashiCorp</p>
-              </div>
-            </div>
-            <div class="cred">
-              <span class="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.6 13.9 7.5 22l4.5-2.6 4.5 2.6-1.1-8.1" /></svg></span>
-              <div>
-                <h3>
-                  AWS Migration Acceleration Program (MAP), Accredited
-                  Practitioner
-                </h3>
-                <p>AWS Partner Program</p>
-              </div>
-            </div>
-            <div class="cred">
-              <span class="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" /><path d="M6 11.3v4.4c1.6 1.5 3.6 2.3 6 2.3s4.4-.8 6-2.3v-4.4" /><path d="M22 9.5V15" /></svg></span>
-              <div>
-                <h3>B.E., Mechanical Engineering</h3>
-                <p>
-                  <a href="https://www.kluniversity.in/" target="_blank" rel="noopener noreferrer">KL University</a>, 2010 to 2014
-                </p>
-              </div>
-            </div>
-          </div>
+          <ol class="path-list">
+            <li class="path-row">
+              <a href="learning-paths/terraform/index.html">
+                <span class="path-eyebrow">Infrastructure as Code</span>
+                <strong>Terraform for Enterprise Production</strong>
+                <span class="path-meta">11 Modules · 110 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>Intermediate to Advanced</span>
+              </a>
+            </li>
+            <li class="path-row">
+              <a href="learning-paths/migration-journey/index.html">
+                <span class="path-eyebrow">Migration Acceleration Program (MAP)</span>
+                <strong>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</strong>
+                <span class="path-meta">6 Modules · 47 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>Intermediate to Executive</span>
+              </a>
+            </li>
+            <li class="path-row">
+              <a href="learning-paths/kubernetes-operations/index.html">
+                <span class="path-eyebrow">Container Platform Engineering</span>
+                <strong>Kubernetes from Zero to Production on Amazon EKS</strong>
+                <span class="path-meta">20 Modules · 217 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>Beginner to Advanced</span>
+              </a>
+            </li>
+            <li class="path-row">
+              <a href="learning-paths/linux-for-devops/index.html">
+                <span class="path-eyebrow">Linux Systems Engineering</span>
+                <strong>Linux for DevOps: From First Terminal to On-Call Troubleshooting</strong>
+                <span class="path-meta">25 Modules · 337 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>Beginner to Intermediate</span>
+              </a>
+            </li>
+            <li class="path-row">
+              <a href="learning-paths/my-ai-journey/index.html">
+                <span class="path-eyebrow">AI in DevOps Practice</span>
+                <strong>My AI Journey: From Copy-Paste to Agentic Workflows</strong>
+                <span class="path-meta">11 Chapters · 67 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>All levels</span>
+              </a>
+            </li>
+          </ol>
         </div>
       </section>
+
       <section class="closing" id="contact">
         <div class="wrap">
-          <div>
+          <div class="closing-copy">
             <p class="eyebrow">Get in touch</p>
-            <h2>Questions about any<br />of this work?</h2>
+            <h2>Questions about any of this work?</h2>
             <p>
-              I'm happy to talk through any case study or learning path: the
+              I’m happy to talk through any case study or learning path: the
               architecture, the trade-offs, or why I made a particular call.
-              Send a message here, or use email or LinkedIn.
             </p>
           </div>
-          <div class="contact-card">
-            <p class="contact-card-label">Contact</p>
-            <div class="contact-actions">
-              <a class="button" href="mailto:anupojuprudhvi@gmail.com" data-ask-mode="message"
-                >Send a message</a
-              ><a class="email" href="mailto:anupojuprudhvi@gmail.com"
-                >anupojuprudhvi@gmail.com</a
-              ><a
-                class="email"
-                href="https://www.linkedin.com/in/prudhvi-raj-anupoju/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn </a
-              ><button class="copy-email" id="copyEmail">
-                Copy email address
-              </button>
+          <div class="contact-actions">
+            <a class="button" href="mailto:anupojuprudhvi@gmail.com" data-ask-mode="message">Send a message</a>
+            <a class="email" href="mailto:anupojuprudhvi@gmail.com">anupojuprudhvi@gmail.com</a>
+            <div class="contact-secondary">
+              <button class="copy-email" id="copyEmail" type="button">Copy email address</button>
+              <a class="text-link" href="https://www.linkedin.com/in/prudhvi-raj-anupoju/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
               <a class="text-link" href="case-studies/index.html" data-ask-mode="search">Search my written work</a>
-              <p id="copyStatus" role="status"></p>
             </div>
+            <p id="copyStatus" role="status"></p>
           </div>
         </div>
       </section>
@@ -949,8 +555,7 @@
         <nav aria-label="Footer">
           <a href="case-studies/index.html">Case studies</a>
           <a href="learning-paths/index.html">Learning paths</a>
-          <a href="forward-deployed/index.html">Forward-deployed</a>
-          <a href="#approach">Approach</a>
+          <a href="forward-deployed/index.html">How I work</a>
           <a href="#background">Experience</a>
           <a href="#contact">Contact</a>
         </nav>

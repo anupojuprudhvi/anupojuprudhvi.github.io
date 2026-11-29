@@ -1,62 +1,9 @@
-          <article class="case" data-tags="governance platform">
-            <div class="case-grid">
-              <div>
-                <div class="tag">{{projectNumber}} / {{projectName}}</div>
-                <h3>
-                  <a href="{{engagementUrl}}"
-                    >Tolling platforms.<br />One cloud foundation.</a
-                  >
-                </h3>
-                <p class="ctx">
-                  Several tolling projects each had their own AWS setup for toll
-                  collection and roadside systems. I designed one shared landing zone
-                  with consistent networking, security guardrails, and automated
-                  provisioning, plus a JSM webhook integration and private S3 image APIs.
-                </p>
-                <p class="case-stack">
-                  AWS Organizations · Transit Gateway · API Gateway · S3 ·
-                  Route 53 · Terraform
-                </p>
+            <li class="case" data-tags="governance networking">
+              <span class="case-num" aria-hidden="true">{{projectNumber}}</span>
+              <div class="case-main">
+                <h3><a href="{{engagementUrl}}">{{projectName}}</a></h3>
+                <p class="ctx">One shared landing zone for several tolling projects: consistent networking, security guardrails, and automated provisioning.</p>
               </div>
-              <div class="case-result">
-                <strong>Weeks → hours</strong>
-                <p>New environment provisioning</p>
-                <small>40+ AWS accounts under one governance model</small>
-              </div>
-            </div>
-            <details>
-              <summary>Architectural contribution</summary>
-              <ul>
-                <li>
-                  <b>Designed the landing zone:</b> a modular, tiered
-                  Terraform structure separating foundation, networking, shared
-                  services, and applications.
-                </li>
-                <li>
-                  <b>Centralized the network design:</b> a hub-and-spoke model
-                  that replaced fragmented, per-account networking with one
-                  consistent pattern.
-                </li>
-                <li>
-                  <b>Reduced provisioning time:</b> automated environment setup
-                  that previously took weeks of manual configuration.
-                </li>
-                <li>
-                  <b>Simplified security oversight:</b> centralized logging and
-                  monitoring across all accounts for a single, consistent audit
-                  trail.
-                </li>
-                <li>
-                  <b>Centralized DNS across accounts:</b> shared public and
-                  private Route 53 zones with Resolver forwarding, using an
-                  explicit authorization-then-association workflow for consumer
-                  VPCs.
-                </li>
-              </ul>
-            </details>
-            <div class="case-bottom">
-              <a href="{{engagementUrl}}"
-                >View {{caseStudyLabel}} <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
+              <p class="case-result"><strong>Weeks → hours</strong> <span>new environment provisioning</span></p>
+              <span class="case-count">{{caseStudyLabel}} <span aria-hidden="true">→</span></span>
+            </li>

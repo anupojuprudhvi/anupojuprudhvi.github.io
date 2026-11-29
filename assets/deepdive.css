@@ -136,8 +136,9 @@
   }
 }
 .cs-toc-title {
-  font: 600 var(--font-xs)/1.6 ui-monospace, monospace;
-  letter-spacing: 0.14em;
+  font: 600 0.75rem/1.5 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 10px;
 }
@@ -366,16 +367,18 @@ pre.code {
   margin: 22px 0;
 }
 .outcome {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  background: var(--bg-raised);
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 18px 0 0;
+  background: transparent;
 }
 .outcome .num {
-  font-family: inherit;
-  font-size: var(--font-lg);
-  font-weight: 700;
-  color: var(--accent2);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--accent);
 }
 .outcome .txt {
   font-size: var(--font-xs);
@@ -457,11 +460,12 @@ pre.code {
   border-bottom: 1px solid var(--border);
 }
 .deepdive .hero h1 {
-  font-size: var(--font-hero);
-  max-width: 800px;
-  line-height: 1.12;
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+  font-weight: 400;
+  max-width: 820px;
+  line-height: 1.04;
   margin: 16px 0 22px;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
 }
 .deepdive .hero .sub {
   max-width: 760px;
@@ -568,8 +572,9 @@ pre.code {
   padding-bottom: 36px;
 }
 .deepdive .key-results h2.section-eyebrow {
-  font: 600 var(--font-xs)/1.6 ui-monospace, monospace;
-  letter-spacing: 0.14em;
+  font: 600 0.75rem/1.5 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   margin: 0;
 }
 .key-results .outcomes {
@@ -1123,8 +1128,9 @@ pre.code {
   border-color: var(--accent);
 }
 .deepdive .related-eyebrow {
-  font: var(--font-xs) ui-monospace, monospace;
-  letter-spacing: 0.08em;
+  font: 600 0.75rem/1.5 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .deepdive .related-links strong {

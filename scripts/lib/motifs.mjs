@@ -147,3 +147,40 @@ export function motifSvg(name) {
   return `<svg class="motif motif-${name}" viewBox="0 0 240 180" width="240" height="180" aria-hidden="true" focusable="false">${MOTIFS[name]}
     </svg>`;
 }
+
+/**
+ * A still, smaller copy of a motif for cards (the homepage "Latest case
+ * studies"). Packets and their path <defs> are dropped, so several thumbnails
+ * can share a page without duplicate ids, and nothing loops; site.css draws
+ * each motif's resting state (.motif-thumb).
+ */
+export function motifThumb(name) {
+  if (!name) return "";
+  if (!MOTIFS[name]) throw new Error(`Unknown motif: ${name}`);
+  const still = withoutPackets(MOTIFS[name].replace(/<defs>[\s\S]*?<\/defs>/g, ""))
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{2,}/g, "\n");
+  if (/animateMotion|id="/.test(still)) throw new Error(`motifThumb(${name}): packets left behind`);
+  return `<svg class="motif-thumb motif-thumb-${name}" viewBox="0 0 240 180" aria-hidden="true" focusable="false">${still}</svg>`;
+}
+
+/** Removes each <g class="m-packets"> group, nested groups included. */
+function withoutPackets(svg) {
+  const open = '<g class="m-packets">';
+  let out = svg;
+  for (let start = out.indexOf(open); start !== -1; start = out.indexOf(open)) {
+    let depth = 0;
+    let i = start;
+    for (;;) {
+      const nextOpen = out.indexOf("<g", i + 1);
+      const nextClose = out.indexOf("</g>", i + 1);
+      if (nextClose === -1) throw new Error("Unbalanced m-packets group");
+      if (i === start) depth = 1;
+      if (nextOpen !== -1 && nextOpen < nextClose) { depth++; i = nextOpen; continue; }
+      depth--; i = nextClose;
+      if (depth === 0) break;
+    }
+    out = out.slice(0, start) + out.slice(i + 4);
+  }
+  return out;
+}

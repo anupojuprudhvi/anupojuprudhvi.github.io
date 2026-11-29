@@ -69,6 +69,9 @@ The published HTML is generated. Edit the files under `content/`, then run
 - **Playbooks & Learning Paths** — `learning-paths/index.html` and track modules under
   `learning-paths/<track>/`. This is hands-on production engineering: curriculum-based
   technical playbooks (starting with Terraform for Enterprise Production).
+- **Writing** — short articles under `writing/`, generated from
+  `content/writing/<slug>.md`. Nothing is published, and there is no Writing link,
+  until the first article exists (see "Writing an article").
 
 Every case study comes from one Markdown file. The build uses those files for
 the detail pages, project lists, library, and `assets/case-studies.json`. The
@@ -122,6 +125,31 @@ diagrams stay in Markdown; diagram behavior lives in `assets/` and is loaded
 through the `scripts` field. Titles, introductions, role, and scope can be
 customized through front matter without copying the page shell.
 
+## Writing an article
+
+Copy [`content/writing/_template.md`](content/writing/_template.md) to
+`content/writing/<slug>.md` (lowercase words with dashes) and fill it in. The
+template explains every field; `title`, `summary`, and `date` are required.
+
+```text
+content/writing/<slug>.md   →   writing/<slug>.html
+                            →   writing/index.html (newest first)
+                            →   the homepage "Writing" section (latest three)
+                            →   feed.xml and sitemap.xml
+```
+
+Then `npm run social` (draws `assets/og/writing/<slug>.jpg`, the LinkedIn
+preview) and `npm run build`. The body is plain Markdown: `##` and `###`
+headings, paragraphs, lists, `> quotes`, fenced code, pipe tables, and
+`![alt](path "caption")` images stored in this repository (the CSP blocks
+images from other sites). Files starting with `_` and articles with
+`draft: true` are never published.
+
+Every article and case study ends with a share row: "Share on LinkedIn" (LinkedIn
+reads the page's `og:` tags for the preview card) and "Copy link". After posting
+an article on LinkedIn, add the post's URL as `linkedin:` and rebuild; the article
+then links to the discussion.
+
 ## Local preview
 
 ```sh
@@ -171,6 +199,7 @@ and browser suites. It fails if a case study was edited without rebuilding.
 | --- | --- |
 | Add or update a case study | `content/case-studies/<project>/<slug>.md` |
 | Add or update a learning path module | `content/learning-paths/<track>/<slug>.md` |
+| Write an article | `content/writing/<slug>.md` (copy `_template.md`) |
 | Learning path track metadata | `content/learning-paths/tracks.json` |
 | Project name and display order | `content/projects.json` |
 | Homepage introduction, career, credentials, contact | `content/home.html` |
@@ -215,7 +244,7 @@ Unknown slots and invalid project references fail the build before outputs are
 written. HTML in content is trusted repository-authored markup, not user input.
 
 Generated files are committed so GitHub Pages can serve the branch directly:
-`index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`, `assets/case-studies.json`,
+`index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`, `writing/**/*.html`, `assets/case-studies.json`,
 `sitemap.xml`, `robots.txt`, and `feed.xml`.
 Do not edit these files directly. Only current case-study URLs are published;
 legacy redirects are not generated.
@@ -235,7 +264,8 @@ Social preview images: `assets/og-template.html` is the site-wide default
 (`og-image.png`), and `assets/og-page.html` renders one image per case study and
 project overview into `assets/og/`, and one per learning path into
 `assets/og/learning-paths/<track>.jpg` (shared by the track's overview and
-modules). Run `npm run social` after adding or renaming a case study or track
+modules), and one per article into `assets/og/writing/<slug>.jpg`. Run
+`npm run social` after adding or renaming a case study, track, or article
 (add `-- --default` to also regenerate `og-image.png`, or `-- --only <prefix>`
 to redraw just one set, such as `assets/og/learning-paths/`), then
 `npm run build`; pages fall back to `og-image.png` until their image exists.
@@ -248,12 +278,16 @@ ellipsis). The full summary still shows on the page, so write summaries for
 readers and let the build shorten the meta tags.
 
 Layout widths: every page uses the homepage width (`--maxw` in `site.css`,
-1160px, or 1320px from 1600px wide). Running text on reading pages is capped at
+1200px, or 1320px from 1600px wide). Running text on reading pages is capped at
 `--measure` (860px, in `deepdive.css`); figures, tables, and card lists use the
 full width. Below 1024px the navigation collapses behind the Menu button.
 
-The site's font is Inter, self-hosted as one variable file in `assets/fonts/`
+Body text is Inter, self-hosted as one variable file in `assets/fonts/`
 (SIL Open Font License, `assets/fonts/OFL.txt`) and preloaded on every page.
+Page titles and section headings use Instrument Serif (regular and italic,
+`assets/fonts/instrument-serif-*.woff2`, SIL Open Font License,
+`assets/fonts/OFL-instrument-serif.txt`). The palette is warm neutrals with one
+teal accent; tokens live at the top of `site.css`.
 
 Learning-path modules follow one shape: "In this module, you'll learn to",
 "Before you start", the sections, an optional "Try it" lab, "Recap · Key terms",
@@ -275,11 +309,12 @@ searches is already the grounding corpus.
 
 ## Homepage presentation
 
-The homepage puts professional experience and architecture first. The hologram,
-automatic greeting, and voice controls are no longer loaded. Case-study search and filters, Learning Paths, and the Ask panel remain available.
-The generic homepage architecture illustration and duplicate project cards are removed.
-Seven expertise cards cover architecture, Kubernetes, infrastructure as code,
-resilience, CI/CD, FinOps, and migration. The card strip supports manual navigation and pausable rotation.
+The homepage is built for a reader with two minutes: a hero with four linked
+proof points, then "What I do" (six capabilities, each with one measured result
+linking to its case study and three tools linking to the filtered library), the
+latest case studies, an index of engagements by industry, how I work,
+experience and credentials, writing (once there is any), learning paths, and
+contact. The navigation has five plain links (six with Writing) and no dropdowns.
 Unused guide code, portrait artwork, and the Three.js vendor bundle have been removed.
 Case-study overviews use existing problem, solution, role, and outcome metadata.
 The Experience navigation preserves the original `#background` anchor. Diagrams
@@ -288,7 +323,7 @@ can be enlarged in a keyboard-accessible dialog; originals remain readable witho
 ## Deployment
 
 The repository is served directly by GitHub Pages from the `main` branch.
-Committed static files (`index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`,
+Committed static files (`index.html`, `case-studies/**/*.html`, `learning-paths/**/*.html`, `writing/**/*.html`,
 `assets/case-studies.json`, `sitemap.xml`, `robots.txt`, and `feed.xml`) are served globally
 without any external hosting dependencies. Check deployment status under the repository's
 GitHub Pages settings or Actions tab.

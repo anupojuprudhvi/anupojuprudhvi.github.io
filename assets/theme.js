@@ -55,56 +55,9 @@
       // Following an in-page link (e.g. #work) should close the menu.
       menu.addEventListener("click", (e) => {
         const link = e.target.closest("a[href]");
-        if (link && !link.classList.contains("nav-dropdown-trigger")) setMenu(false);
+        if (link) setMenu(false);
       });
     }
-
-    // Dropdown toggle, touch & keyboard support
-    document.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
-      const trigger = dropdown.querySelector(".nav-dropdown-trigger");
-      if (!trigger) return;
-
-      // Only one menu at a time: hovering a menu closes any other one, whether it
-      // was opened by a click (.is-open) or is held open by keyboard focus.
-      dropdown.addEventListener("focusout", (e) => {
-        if (!dropdown.contains(e.relatedTarget)) dropdown.classList.remove("is-dismissed");
-      });
-      dropdown.addEventListener("mouseenter", () => {
-        dropdown.classList.remove("is-dismissed");
-        document.querySelectorAll(".nav-dropdown").forEach((other) => {
-          if (other === dropdown) return;
-          if (other.classList.contains("is-open")) {
-            other.classList.remove("is-open");
-            other.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", "false");
-          }
-          if (other.contains(document.activeElement)) document.activeElement.blur();
-        });
-      });
-
-      trigger.addEventListener("click", (e) => {
-        e.preventDefault();
-        // Only one dropdown open at a time, so menus never stack on phones.
-        document.querySelectorAll(".nav-dropdown.is-open").forEach((other) => {
-          if (other === dropdown) return;
-          other.classList.remove("is-open");
-          other.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", "false");
-        });
-        const isOpen = dropdown.classList.toggle("is-open");
-        trigger.setAttribute("aria-expanded", String(isOpen));
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".nav-dropdown")) {
-        document.querySelectorAll(".nav-dropdown.is-open").forEach((d) => {
-          d.classList.remove("is-open");
-          d.querySelector(".nav-dropdown-trigger")?.setAttribute(
-            "aria-expanded",
-            "false",
-          );
-        });
-      }
-    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -112,18 +65,6 @@
           setMenu(false);
           menuButton.focus();
         }
-        // Escape closes a menu whether a click opened it or keyboard focus did.
-        // is-dismissed overrides the :focus-visible rule until focus leaves or the
-        // pointer re-enters, so the trigger can keep focus without reopening the menu.
-        document.querySelectorAll(".nav-dropdown").forEach((d) => {
-          if (!d.classList.contains("is-open") && !d.contains(document.activeElement)) return;
-          d.classList.remove("is-open");
-          d.classList.add("is-dismissed");
-          d.querySelector(".nav-dropdown-trigger")?.setAttribute(
-            "aria-expanded",
-            "false",
-          );
-        });
       }
     });
 
@@ -196,6 +137,28 @@
     // and the choice is remembered.
     // Only offered where something actually loops and motion isn't already reduced.
     const looping = document.querySelector('svg.hub-net, svg.hub-net-compact, svg.motif, #typeWord');
+    // Share rows (scripts/lib/render.mjs shareLinks): "Copy link" copies the
+    // page's canonical URL. It stays hidden where the Clipboard API is missing.
+    if (navigator.clipboard) {
+      for (const button of document.querySelectorAll("[data-copy-link]")) {
+        const status = button.parentElement.querySelector(".share-status");
+        let timer;
+        button.hidden = false;
+        button.addEventListener("click", async () => {
+          clearTimeout(timer);
+          try {
+            await navigator.clipboard.writeText(button.dataset.copyLink);
+            if (status) status.textContent = "Link copied.";
+          } catch {
+            if (status) status.textContent = "Couldn’t copy. Use the address bar instead.";
+          }
+          timer = setTimeout(() => {
+            if (status) status.textContent = "";
+          }, 4000);
+        });
+      }
+    }
+
     const footerRow = document.querySelector("footer .footer-inner");
     if (looping && footerRow && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const button = document.createElement("button");
