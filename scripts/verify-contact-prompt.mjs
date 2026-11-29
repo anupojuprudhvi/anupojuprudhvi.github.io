@@ -32,6 +32,49 @@ export async function verifyContactPrompt(browser, base) {
     await page.locator('#askInput').waitFor();
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.ask-backdrop').isHidden(), true);
+    // Tab stays inside the dialog, in both directions.
+    await page.keyboard.press('Control+k');
+    await page.locator('#askSwitchToMessage').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.className), 'ask-close', 'Tab wraps to the first control');
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'askSwitchToMessage', 'Shift+Tab wraps to the last control');
   } finally { await context.close(); }
+  await verifyContactSend(browser, base);
   console.log('PASS: contact opens only on explicit action, with no floating button or page-end popup, and preserves keyboard focus.');
+}
+
+// The only part of the site that sends visitor data. Web3Forms is faked: nothing leaves the machine.
+async function verifyContactSend(browser, base) {
+  for (const { status, trap, reply, requests } of [
+    { status: 200, trap: false, reply: /Sent — thanks/, requests: 1 },
+    { status: 500, trap: false, reply: /Something went wrong/, requests: 1 },
+    { status: 200, trap: true, reply: /Sent — thanks/, requests: 0 },
+  ]) {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    try {
+      const page = await context.newPage();
+      const sent = [];
+      await page.route('https://api.web3forms.com/submit', (route) => {
+        sent.push(route.request().postDataJSON());
+        return route.fulfill({ status, json: { success: status === 200 }, headers: { 'Access-Control-Allow-Origin': '*' } });
+      });
+      await page.goto(base + '/');
+      await page.locator('#contact [data-ask-mode="message"]').click();
+      await page.locator('#askMsgName').fill('Test Visitor');
+      await page.locator('#askMsgNameNext').click();
+      await page.locator('#askMsgEmail').fill('visitor@example.com');
+      await page.locator('#askMsgEmailNext').click();
+      await page.locator('#askInterestChips .ask-chip').first().click();
+      await page.locator('#askMsgNote').fill('A question');
+      await page.locator('#askMsgNoteNext').click();
+      await page.locator('#askMsgSend').waitFor();
+      if (trap) await page.locator('#askBotcheck').evaluate((box) => { box.checked = true; });
+      await page.locator('#askMsgSend').click();
+      await page.locator('#askMsgBody').getByText(reply).waitFor();
+      assert.equal(sent.length, requests);
+      if (requests) assert.equal(sent[0].email, 'visitor@example.com');
+    } finally { await context.close(); }
+  }
+  console.log('PASS: contact form success, failure, and spam trap.');
 }

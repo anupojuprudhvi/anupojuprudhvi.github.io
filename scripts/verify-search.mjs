@@ -56,6 +56,15 @@ export async function verifySearch(browser, base) {
       await page.close();
     }
 
+    const marked = await context.newPage();
+    await marked.route("**/assets/case-studies.json", (route) => route.fulfill({ json: [{ ...index[0], summary: "R&D amp setup" }] }));
+    await marked.goto(base);
+    await marked.locator('[data-ask-mode="search"]').click();
+    await marked.locator("#askInput").fill("amp");
+    await marked.locator(".ask-hit mark").waitFor();
+    assert.equal(await marked.locator(".ask-hit > span").last().textContent(), "R&D amp setup", "highlighting keeps entities intact");
+    await marked.close();
+
     const library = await context.newPage();
     const layer = "Security: identity: workforce";
     await library.route("**/case-studies/index.html", (route) => route.fulfill({

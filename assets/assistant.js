@@ -134,10 +134,11 @@
     let out = text;
     if (at > 90) out = "…" + text.slice(at - 60);
     out = out.length > 190 ? out.slice(0, 190).trim() + "…" : out;
-    return escape(out).replace(
-      new RegExp(`(${terms.map(escapeRe).join("|")})`, "gi"),
-      "<mark>$1</mark>",
-    );
+    // Split the raw text, then escape each part, so a term can't match inside "&amp;".
+    return out
+      .split(new RegExp(`(${terms.map(escapeRe).join("|")})`, "gi"))
+      .map((part, i) => (i % 2 ? `<mark>${escape(part)}</mark>` : escape(part)))
+      .join("");
   }
 
   const escape = (s) =>
@@ -242,16 +243,18 @@
       return;
     }
     if (e.key !== "Tab") return;
-    const focusables = backdrop.querySelectorAll(
-      'a[href], button, input, [tabindex]:not([tabindex="-1"])',
-    );
+    // Only what Tab can reach: not the hidden mode, and not the spam-trap checkbox.
+    const focusables = [...backdrop.querySelectorAll("a[href], button, input, textarea, [tabindex]")]
+      .filter((el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    // Focus can be outside the list after a step removes the control that had it.
+    const inside = focusables.includes(document.activeElement);
+    if (e.shiftKey && (!inside || document.activeElement === first)) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
       e.preventDefault();
       first.focus();
     }
