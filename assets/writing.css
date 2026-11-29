@@ -2,7 +2,7 @@
    site.css and deepdive.css: the body is .deepdive, so code blocks, tables,
    cross-links and the closing band match the case studies. */
 .post-page {
-  --measure: 680px;
+  --measure: 40rem; /* the same reading width as the case studies */
 }
 .post-page .post-wrap {
   max-width: calc(var(--measure) + 64px);

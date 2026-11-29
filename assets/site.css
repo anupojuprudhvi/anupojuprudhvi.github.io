@@ -35,7 +35,7 @@
   --text: #14171a;
   --text-body: #3d434a;
   --text-muted: #5a6169;
-  --border: #e2dfd7;
+  --border: #d9d5cb;
   /* Diagram connectors and control boundaries need 3:1 non-text contrast. */
   --line: #737d80;
   --accent: #0b5d5e;
@@ -61,6 +61,7 @@
   --radius-md: 12px;
   --radius-round: 999px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-lift: 0 18px 36px -22px rgb(15 37 38 / 0.35);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -70,7 +71,7 @@
   --text: #f2f3f1;
   --text-body: #c7cbcf;
   --text-muted: #9ca3a9;
-  --border: #272b30;
+  --border: #30353b;
   --line: #6d7881;
   --accent: #7fd1c7;
   --accent-bright: #7fd1c7;
@@ -79,6 +80,7 @@
   --inverse-bg: #181c21;
   --text-on-accent-bright: #0d2523;
   --danger: #f0958d;
+  --shadow-lift: 0 18px 36px -22px rgb(0 0 0 / 0.7);
 }
 * {
   box-sizing: border-box;
@@ -1993,7 +1995,7 @@ nav.topnav {
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-round);
-  font-size: 0.8125rem;
+  font-size: var(--font-xs);
   color: var(--text-body);
   text-decoration: none;
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -2028,10 +2030,11 @@ nav.topnav {
   background: var(--bg-raised);
   color: var(--text-body);
   text-decoration: none;
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .recent-card-link:hover {
   border-color: var(--line);
+  box-shadow: var(--shadow-lift);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .recent-card-link:hover {
@@ -2210,9 +2213,9 @@ nav.topnav {
 .portfolio-home .case .ctx {
   margin-top: 6px;
   max-width: 560px;
-  font-size: 0.9375rem;
+  font-size: var(--font-sm);
   line-height: 1.6;
-  color: var(--text-muted);
+  color: var(--text-body);
 }
 .portfolio-home .case-result {
   margin: 0;
@@ -2227,7 +2230,7 @@ nav.topnav {
 .portfolio-home .case-result span {
   display: block;
   margin-top: 4px;
-  font-size: 0.8125rem;
+  font-size: var(--font-xs);
   color: var(--text-muted);
 }
 .case-count {
@@ -2277,9 +2280,9 @@ nav.topnav {
   letter-spacing: -0.015em;
 }
 .habits p {
-  font-size: 0.9375rem;
+  font-size: var(--font-sm);
   line-height: 1.6;
-  color: var(--text-muted);
+  color: var(--text-body);
 }
 .portfolio-home .change-flow {
   margin-top: 80px;
@@ -2363,8 +2366,9 @@ nav.topnav {
 .portfolio-home .role p {
   margin-top: 6px;
   max-width: 560px;
-  font-size: 0.9375rem;
+  font-size: var(--font-sm);
   line-height: 1.6;
+  color: var(--text-body);
 }
 .credentials-block {
   margin-top: 56px;
@@ -2430,6 +2434,59 @@ nav.topnav {
   font-size: var(--font-xs);
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+/* Recommendations: three short, attributed quotes; no photos. */
+.portfolio-home #recommendations {
+  background: var(--bg-sunken);
+}
+.quote-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quote {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.quote-mark {
+  height: 0.55em;
+  font: 400 4rem/1 var(--font-display);
+  color: var(--accent);
+}
+.quote blockquote {
+  margin: 0 0 28px;
+}
+.quote blockquote p {
+  font: 400 1.5rem/1.32 var(--font-display);
+  color: var(--text);
+}
+.quote figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.quote figcaption strong {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+.quote-rel {
+  margin-top: 8px;
+  font: 600 0.75rem/1.5 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 /* Writing: one row per article (homepage and writing/index.html). */
@@ -2534,7 +2591,7 @@ nav.topnav {
 
 /* Contact: one clear statement and the ways to reach me. */
 .portfolio-home .closing {
-  background: var(--bg-sunken);
+  background: var(--bg);
 }
 .portfolio-home .closing .wrap {
   display: grid;
@@ -2686,6 +2743,9 @@ footer {
   .path-meta {
     white-space: normal;
   }
+  .quote-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .post-row a {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
@@ -2768,4 +2828,62 @@ footer {
 }
 .fde-dossier-page section.band {
   background: var(--bg);
+}
+
+/* ------------------------------------------------------------- Ink bands */
+/* The contact band at the end of every page, and any section marked
+   .band-ink (How I work on the homepage), sit on a deep ink-teal. They
+   redefine the colour tokens, so everything inside (text, links, buttons,
+   panels, dividers) adapts without its own dark-mode rules. Contrast on the
+   band: body text 10.5:1, secondary text 7.3:1, accent 9:1. */
+.closing,
+.band-ink {
+  --bg: #0f2526;
+  --bg-raised: #15302f;
+  --bg-sunken: #15302f;
+  --text: #f2f5f3;
+  --text-body: #c8d4d2;
+  --text-muted: #9fb3b0;
+  --border: #284243;
+  --line: #6f8987;
+  --accent: #7fd1c7;
+  --accent-bright: #7fd1c7;
+  --accent-soft: #173a38;
+  --text-on-accent-bright: #0d2523;
+  --shadow-lift: 0 18px 36px -22px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text-body);
+}
+/* On the dark theme the band is lifted a little so it still reads as a band. */
+:root[data-theme="dark"] :is(.closing, .band-ink) {
+  --bg: #12211f;
+  --bg-raised: #182b29;
+  --bg-sunken: #182b29;
+  --border: #263b39;
+}
+.portfolio-home main > section.band-ink {
+  border-top-color: transparent;
+}
+.closing h2 {
+  color: var(--text);
+}
+.deepdive .closing p {
+  font-size: var(--font-sm);
+}
+
+/* One heading style: page titles and section headings (h1, h2) use the
+   display serif; card and sub-section titles (h3 and below) stay in Inter.
+   The serif is narrow, so it runs a size larger than the Inter it replaces. */
+.deepdive .closing h2,
+.deepdive main section > .wrap > h2:not(.section-eyebrow) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  color: var(--text);
+}
+.deepdive main section > .wrap > h2:not(.section-eyebrow),
+.deepdive .closing h2 {
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
 }

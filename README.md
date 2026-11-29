@@ -279,7 +279,7 @@ readers and let the build shorten the meta tags.
 
 Layout widths: every page uses the homepage width (`--maxw` in `site.css`,
 1200px, or 1320px from 1600px wide). Running text on reading pages is capped at
-`--measure` (860px, in `deepdive.css`); figures, tables, and card lists use the
+`--measure` (40rem, in `deepdive.css`); figures, tables, and card lists use the
 full width. Below 1024px the navigation collapses behind the Menu button.
 
 Body text is Inter, self-hosted as one variable file in `assets/fonts/`
@@ -287,7 +287,10 @@ Body text is Inter, self-hosted as one variable file in `assets/fonts/`
 Page titles and section headings use Instrument Serif (regular and italic,
 `assets/fonts/instrument-serif-*.woff2`, SIL Open Font License,
 `assets/fonts/OFL-instrument-serif.txt`). The palette is warm neutrals with one
-teal accent; tokens live at the top of `site.css`.
+teal accent; tokens live at the top of `site.css`. The contact band on every
+page, and homepage sections marked `.band-ink`, sit on a deep ink-teal: the
+"Ink bands" block at the end of `site.css` redefines the tokens inside them.
+Running text on reading pages is 17px at about 75 characters a line.
 
 Learning-path modules follow one shape: "In this module, you'll learn to",
 "Before you start", the sections, an optional "Try it" lab, "Recap · Key terms",
@@ -312,9 +315,11 @@ searches is already the grounding corpus.
 The homepage is built for a reader with two minutes: a hero with four linked
 proof points, then "What I do" (six capabilities, each with one measured result
 linking to its case study and three tools linking to the filtered library), the
-latest case studies, an index of engagements by industry, how I work,
-experience and credentials, writing (once there is any), learning paths, and
-contact. The navigation has five plain links (six with Writing) and no dropdowns.
+three recommendations, the latest case studies, an index of work by area, how
+I work, experience and credentials, writing (once there is any), learning
+paths, and contact. The recommendations are verbatim excerpts from public
+LinkedIn recommendations (August 2025): keep the wording exact, mark cuts with
+"…", and leave employers and clients unnamed. The navigation has five plain links (six with Writing) and no dropdowns.
 Unused guide code, portrait artwork, and the Three.js vendor bundle have been removed.
 Case-study overviews use existing problem, solution, role, and outcome metadata.
 The Experience navigation preserves the original `#background` anchor. Diagrams

@@ -443,7 +443,15 @@ pre.code {
    keeps a comfortable line length (--measure); figures, tables, cards, and
    diagrams use the full width. */
 .deepdive {
-  --measure: 860px;
+  /* About 75 characters a line at the 17px reading size below. */
+  --measure: 40rem;
+}
+/* Running text in case studies, overviews and track pages: 17px. Lists match
+   the paragraphs instead of dropping to a smaller size. */
+.deepdive main section > .wrap > p,
+.deepdive main section > .wrap > :is(ul, ol):not([class]) > li {
+  font-size: 1.0625rem;
+  line-height: 1.75;
 }
 .deepdive main :is(p, ul:not([class]), ol:not([class]), dl, blockquote, h2, h3, h4, .callout) {
   max-width: var(--measure);
@@ -468,8 +476,9 @@ pre.code {
   letter-spacing: -0.015em;
 }
 .deepdive .hero .sub {
-  max-width: 760px;
-  font-size: var(--font-sm);
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
 }
 .deepdive .meta {
   display: grid;
@@ -685,7 +694,7 @@ pre.code {
   font-size: var(--font-xs);
 }
 .implementation-notes {
-  font-size: var(--font-xs);
+  font-size: var(--font-sm);
 }
 .implementation-notes summary {
   cursor: pointer;

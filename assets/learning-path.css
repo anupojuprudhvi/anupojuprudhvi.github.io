@@ -49,10 +49,10 @@
   padding: 48px 0 64px;
 }
 .lp-content h2 {
-  font-size: var(--font-lg);
-  margin: 40px 0 16px;
+  margin: 44px 0 16px;
+  font: 400 1.875rem/1.12 var(--font-display);
+  letter-spacing: -0.01em;
   color: var(--text);
-  letter-spacing: -0.02em;
 }
 .lp-content h2:first-child {
   margin-top: 0;
