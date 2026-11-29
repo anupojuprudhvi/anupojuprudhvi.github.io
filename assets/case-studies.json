@@ -40,8 +40,8 @@
       "AWS Lambda",
       "DynamoDB",
       "CloudWatch",
-      "Systems Manager",
-      "EC2",
+      "AWS Systems Manager",
+      "Amazon EC2",
       "Elastic Network Interfaces"
     ],
     "tags": [
@@ -139,21 +139,28 @@
   {
     "title": "One governed cloud foundation under 40+ accounts",
     "nav": "Standardize the cloud",
-    "summary": "A four-layer landing zone, one hub-and-spoke network, and a CI/CD pipeline where an unintended apply is structurally impossible.",
+    "summary": "A four-layer landing zone with one hub-and-spoke network, shared DNS, and protected audit logs, plus a CI/CD pipeline where an unintended apply is structurally impossible.",
     "project": "tolling",
     "projectName": "Tolling Infrastructure",
     "projectShort": "Tolling",
-    "minutes": 4,
+    "minutes": 7,
     "layer": "Foundation & governance",
     "stack": [
       "Terraform",
       "AWS Organizations",
       "Transit Gateway",
+      "AWS Network Firewall",
+      "Route 53",
+      "AWS CloudTrail",
+      "AWS KMS",
       "GitHub Actions"
     ],
     "tags": [
       "governance",
       "networking",
+      "dns",
+      "audit",
+      "security",
       "terraform",
       "cicd",
       "multi-account"
@@ -161,33 +168,6 @@
     "url": "case-studies/tolling/cloud-foundation.html",
     "problem": "",
     "solution": ""
-  },
-  {
-    "title": "A Transit Gateway hub that keeps account routing deliberate",
-    "nav": "Connect accounts through Transit Gateway",
-    "summary": "Connecting shared services, workload accounts, security inspection, and a recovery region through one governed Transit Gateway, not a full mesh of VPC routes.",
-    "project": "tolling",
-    "projectName": "Tolling Infrastructure",
-    "projectShort": "Tolling",
-    "minutes": 2,
-    "layer": "Networking & security",
-    "stack": [
-      "AWS Transit Gateway",
-      "AWS RAM",
-      "VPC",
-      "Terraform",
-      "AWS Network Firewall"
-    ],
-    "tags": [
-      "networking",
-      "transit-gateway",
-      "multi-account",
-      "segmentation",
-      "terraform"
-    ],
-    "url": "case-studies/tolling/transit-gateway-hub-and-spoke.html",
-    "problem": "A multi-account platform needs private connectivity between approved workloads, shared services, inspection controls, and recovery environments. A collection of VPC peering links would grow as accounts were added and would make route ownership and inspection paths difficult to review. The network also needed to preserve separation between environments instead of turning connectivity into implicit trust.",
-    "solution": "A Transit Gateway served as the regional routing hub, shared with approved accounts through AWS RAM. VPC attachments and route tables are owned by Terraform, with separate routing domains for workload, shared-service, inspection, and recovery paths. Spoke VPCs advertise only the prefixes they own; routes to other domains are added deliberately and can be sent through the inspection path where policy requires it."
   },
   {
     "title": "Make Aurora DR behave like the primary, not exist beside it",
@@ -217,34 +197,6 @@
     "solution": "Terraform makes the DR contract conditional and declarative. When global replication is enabled, an aliased secondary-region provider creates parameter groups from the same normalized JSON inputs used by the primary, attaches them to the secondary cluster and instances, replicates the encrypted Secrets Manager secret, and adds the secondary endpoint to the payload. Single-region environments do not create secondary-only resources or lookups. Provider configuration remains with the environment that calls the reusable module."
   },
   {
-    "title": "Turn an EKS ingress incident into a diagnosable traffic path",
-    "nav": "Trace an EKS ingress incident",
-    "summary": "A structured RCA pattern for an EKS ingress failure that separates DNS, load-balancer, routing, network-policy, and application causes, not just \"5xx.\"",
-    "project": "tolling",
-    "projectName": "Tolling Infrastructure",
-    "projectShort": "Tolling",
-    "minutes": 2,
-    "layer": "Operations & incidents",
-    "stack": [
-      "Amazon EKS",
-      "AWS Load Balancer Controller",
-      "Application Load Balancer",
-      "Route 53",
-      "CloudWatch"
-    ],
-    "tags": [
-      "eks",
-      "kubernetes",
-      "ingress",
-      "incident-response",
-      "observability",
-      "networking"
-    ],
-    "url": "case-studies/tolling/eks-ingress-incident-rca.html",
-    "problem": "An ingress incident can look like a single outage to a user while several different boundaries sit between the request and a pod. DNS may resolve the wrong endpoint, the load balancer may have unhealthy targets, a security group or network policy may block the target path, or the application may return an error after the request arrives. Without a fixed evidence order, responders change multiple layers at once and lose the original signal.",
-    "solution": "The RCA uses the request path as its diagnostic spine. Start with the hostname and listener, confirm the Application Load Balancer target group and health state, correlate the AWS Load Balancer Controller events with the Kubernetes Ingress and Service, then test the node, pod, and application path from inside the cluster. CloudWatch and Kubernetes logs preserve the evidence while a reversible routing or deployment change is evaluated separately from the investigation."
-  },
-  {
     "title": "A reusable CI/CD engine with safe-by-default delivery",
     "nav": "Build the delivery engine",
     "summary": "Bootstrapping AWS OIDC roles once with SSO, then reusing one GitHub Actions engine for speculative plans and gated, single-environment Terraform deploys.",
@@ -272,36 +224,6 @@
     "url": "case-studies/tolling/cicd-delivery-engine.html",
     "problem": "A multi-account Terraform platform needs more than a workflow that runs `terraform apply`. The delivery path must authenticate without long-lived AWS keys, show the impact of a pull request before merge, keep one service from touching another service's state, and make a production change deliberate. There is also a dependency that is easy to miss: GitHub Actions cannot assume an OIDC role that does not exist yet. The CI/CD identity boundary therefore has to be bootstrapped locally with an administrator's AWS SSO session before the hosted pipeline can deploy anything.",
     "solution": "The delivery architecture was separated into a one-time identity bootstrap and a reusable delivery engine. The `00-foundation/cicd-oidc/` Terraform roots create the GitHub OIDC provider plus dedicated plan and apply roles in each target account. Once those roles exist, GitHub Actions exchanges its short-lived OIDC token for temporary AWS credentials through STS. A single central workflow engine owns authentication, provider handling, Terraform initialization, plan formatting, summaries, and safety gates. Small service caller workflows provide only the module path, state key, target account mapping, and environment list. Pull requests use read-only speculative plans; deployments are manually dispatched one module and one environment at a time."
-  },
-  {
-    "title": "Make organization CloudTrail evidence difficult to alter",
-    "nav": "Protect CloudTrail evidence",
-    "summary": "Centralizing CloudTrail events in a separately governed archive account, with encryption, a restrictive bucket policy, retention controls, and change alerting.",
-    "project": "tolling",
-    "projectName": "Tolling Infrastructure",
-    "projectShort": "Tolling",
-    "minutes": 2,
-    "layer": "Foundation & governance",
-    "stack": [
-      "AWS CloudTrail",
-      "AWS Organizations",
-      "Amazon S3",
-      "AWS KMS",
-      "S3 Object Lock",
-      "Amazon SNS"
-    ],
-    "tags": [
-      "security",
-      "cloudtrail",
-      "audit",
-      "compliance",
-      "s3",
-      "multi-account",
-      "governance"
-    ],
-    "url": "case-studies/tolling/cloudtrail-tamper-protection.html",
-    "problem": "Account-local audit logs are a weak source of evidence if an operator or workload identity in that account is compromised. A malicious change could stop logging, alter the destination, or delete recent objects before an investigation begins. The useful control is therefore not merely enabling a trail; it is separating trail administration, log storage, encryption, and detection responsibilities.",
-    "solution": "An organization trail records management events across member accounts and delivers them to a dedicated archive account. The destination S3 bucket blocks public access, requires the CloudTrail service condition in its bucket policy, uses a KMS key for encryption, and applies retention protection appropriate to the evidence policy. A security account monitors CloudTrail and CloudTrail configuration events, including attempts to stop logging, change the trail, or modify the archive boundary."
   },
   {
     "title": "Corporate SSO for Amazon WorkSpaces, without losing AD",
@@ -348,8 +270,8 @@
       "AWS WAF",
       "Lambda authorizer",
       "VPC Link",
-      "EKS",
-      "Secrets Manager"
+      "Amazon EKS",
+      "AWS Secrets Manager"
     ],
     "tags": [
       "integration",
@@ -364,34 +286,6 @@
     "solution": "A layered perimeter where each stage rejects a different class of request: edge filtering at CloudFront, a Lambda authorizer that verifies the signature cryptographically, and a private VPC Link into the internal load balancer. Two of those pieces are not design preferences. CloudFront and the Lambda are both there because of specific AWS platform limits, covered below: which is also why the architecture is documented rather than just built."
   },
   {
-    "title": "One DNS model for public services and private environments",
-    "nav": "Share DNS across environments",
-    "summary": "Separating public internet resolution from private VPC resolution, then associating one centrally managed hosted zone with shared and environment VPCs.",
-    "project": "tolling",
-    "projectName": "Tolling Infrastructure",
-    "projectShort": "Tolling",
-    "minutes": 3,
-    "layer": "Networking & security",
-    "stack": [
-      "Amazon Route 53",
-      "Route 53 Resolver",
-      "VPC",
-      "Transit Gateway",
-      "Terraform"
-    ],
-    "tags": [
-      "dns",
-      "route53",
-      "networking",
-      "multi-account",
-      "shared-services",
-      "terraform"
-    ],
-    "url": "case-studies/tolling/route53-shared-dns.html",
-    "problem": "The tolling platform had more than one kind of DNS name to operate. Public services needed to resolve from the internet, while internal endpoints had to resolve only from approved AWS networks. Treating both as the same zone would make the security boundary unclear; giving every environment its own private zone would duplicate records and create drift. The private namespace also had to work from the Shared Services VPC and from development, staging, production, and other environment VPCs. Those VPCs do not all belong to the account that owns the DNS zone, so the design had to make the AWS cross-account association workflow explicit rather than hiding it in scripts or manual console changes.",
-    "solution": "Route 53 owns two deliberate surfaces. A public hosted zone contains records intended for internet clients. A private hosted zone contains internal records and is associated with the Shared Services VPC plus each approved environment VPC, so the same private names resolve consistently wherever the platform allows them. Terraform manages the zone definitions and same-account VPC associations in the central Shared Services account. For a VPC in another account, the zone owner first creates `aws_route53_vpc_association_authorization`; the VPC owner then creates `aws_route53_zone_association` using its own credentials. The association is therefore a two-account contract, with the zone owner deciding who is allowed and the environment owner completing its side."
-  },
-  {
     "title": "A private image API without a proxy application to operate",
     "nav": "Upload and retrieve images",
     "summary": "Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint.",
@@ -403,9 +297,9 @@
     "stack": [
       "API Gateway",
       "Amazon S3",
-      "Route 53",
+      "Amazon Route 53",
       "VPC endpoints",
-      "IAM",
+      "AWS IAM",
       "Terraform"
     ],
     "tags": [
@@ -538,7 +432,7 @@
     "layer": "Networking & security",
     "stack": [
       "AWS Client VPN",
-      "AWS CloudFront",
+      "CloudFront",
       "AWS WAF",
       "AWS KMS"
     ],
@@ -565,7 +459,7 @@
     "stack": [
       "Jenkins",
       "Bitbucket",
-      "AWS ECR",
+      "Amazon ECR",
       "Amazon EKS"
     ],
     "tags": [
@@ -605,8 +499,8 @@
       "enterprise"
     ],
     "url": "case-studies/partner-engagements/fintech-map-assess-business-case.html",
-    "problem": "An institutional digital asset and accounting platform running on-premises in VMware needed a full evaluation for migration to AWS under the Migration Acceleration Program (MAP). To win executive sponsorship and AWS MAP co-funding, the engineering and finance leadership required empirical utilization baselines, right-sized EC2 compute recommendations, licensing optimization models, and a formal 6-pillar Migration Readiness Assessment (MRA). The client's existing third-party SAML integration blocked access to AWS Transform workspaces, and strict financial compliance demanded a zero-agent discovery methodology.",
-    "solution": "Designed and executed a dual-path discovery approach using automated RVTools exports alongside an agentless AWS Transform OVA collector deployed directly into the private VMware vCenter cluster. To break the authentication deadlock, built an identity bridge that connects the enterprise IdP to AWS IAM Identity Center through SAML and SCIM sync, so it works alongside the existing access setup. The ingested telemetry was evaluated in AWS Transform to produce a 3-year Directional Business Case (DBC), licensing comparison (BYOL vs. License Included), and a phased 7Rs workload migration roadmap."
+    "problem": "An institutional digital asset and accounting platform running on-premises in VMware needed a full evaluation for migration to AWS under the Migration Acceleration Program (MAP). To win executive sponsorship and AWS MAP co-funding, the engineering and finance leadership required measured utilization baselines, right-sized EC2 compute recommendations, licensing optimization models, and a formal 6-pillar Migration Readiness Assessment (MRA). The client's existing third-party SAML integration blocked access to AWS Transform workspaces, and financial compliance rules ruled out installing discovery agents.",
+    "solution": "Designed and executed a dual-path discovery approach using automated RVTools exports alongside an agentless AWS Transform OVA collector deployed directly into the private VMware vCenter cluster. To unblock access, built an identity bridge that connects the enterprise IdP to AWS IAM Identity Center through SAML and SCIM sync, so it works alongside the existing access setup. The ingested telemetry was evaluated in AWS Transform to produce a 3-year Directional Business Case (DBC), licensing comparison (BYOL vs. License Included), and a phased 7Rs workload migration roadmap."
   },
   {
     "title": "Global media platform · Cross-region MAP migration",
@@ -620,9 +514,8 @@
     "stack": [
       "AWS Application Discovery",
       "AWS MAP",
-      "Excel Analytics",
-      "Multi-Region Profiling",
-      "TCO Modeling"
+      "Amazon EC2",
+      "Amazon S3"
     ],
     "tags": [
       "migration",
@@ -634,7 +527,7 @@
       "finops"
     ],
     "url": "case-studies/partner-engagements/media-cross-region-map-migration.html",
-    "problem": "A global media localization, subtitling, and dubbing enterprise operated multi-petabyte media processing pipelines distributed across physical data centers in North America and Europe. The decentralized infrastructure footprint suffered from inconsistent visibility, spiraling on-premise SAN/NAS storage expansion costs, and fragmented licensing agreements across continents. Preparing for an enterprise-wide cloud transition under the AWS Migration Acceleration Program (MAP) required categorizing over 600 virtual and physical servers, analyzing transcode utilization peaks, and establishing a defensible multi-year Total Cost of Ownership (TCO) model.",
+    "problem": "A global media localization, subtitling, and dubbing enterprise operated multi-petabyte media processing pipelines distributed across physical data centers in North America and Europe. The decentralized infrastructure had inconsistent visibility, rising on-premises SAN and NAS storage costs, and fragmented licensing agreements across continents. Preparing for an enterprise-wide cloud transition under the AWS Migration Acceleration Program (MAP) required categorizing over 600 virtual and physical servers, analyzing transcode utilization peaks, and establishing a defensible multi-year Total Cost of Ownership (TCO) model.",
     "solution": "Led the cross-region technical discovery and transformation analysis across both US and EU infrastructure environments. By normalizing inventory exports and workload telemetry, mapped legacy render/transcode clusters to dynamic Amazon EC2 Graviton and Spot instance fleets, and designed tiered storage strategies (Amazon S3 Standard to Glacier Deep Archive) for multi-petabyte media catalogs. Authored the formal Migration Readiness Assessment (MRA) findings, established phase-wise success criteria, and presented the final financial TCO deck to C-level stakeholders."
   },
   {
@@ -666,8 +559,8 @@
       "finops"
     ],
     "url": "case-studies/partner-engagements/it-monitoring-tanzu-to-eks-map-assessment.html",
-    "problem": "A European enterprise IT infrastructure and network monitoring software leader operated its core commercial platforms, continuous integration runner fleets, and extensive QA test farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending hypervisor licensing price increases and substantial physical colocation datacenter lease overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment. The initiative required deep container-level discovery, VPC CNI IP capacity planning, stateful data persistence mapping, and an audited 3-year TCO financial justification to validate a complete datacenter exit.",
-    "solution": "Serving as Lead Cloud Architect, led the technical workload assessment and EKS target state architecture. Built a 33-question evaluation matrix spanning container resource requests/limits, network policies, and pod storage drivers. Designed the target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored the compute right-sizing report (projecting ≥ 25% compute savings) and official AWS MAP Customer Sign-Off package."
+    "problem": "A European IT infrastructure and network monitoring software company operated its core commercial platforms, continuous integration runner fleets, and extensive QA test farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending hypervisor licensing price increases and substantial physical colocation datacenter lease overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment. The initiative required deep container-level discovery, VPC CNI IP capacity planning, stateful data persistence mapping, and a 3-year TCO business case for a complete datacenter exit.",
+    "solution": "Serving as Lead Cloud Architect, led the technical workload assessment and EKS target state architecture. Built a 33-question evaluation matrix spanning container resource requests/limits, network policies, and pod storage drivers. Designed the target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored the compute right-sizing report (projecting ≥ 25% compute savings) and the AWS MAP customer sign-off package."
   },
   {
     "title": "Connected IoT platform · Monolith to AWS cloud migration",
@@ -696,8 +589,8 @@
       "map"
     ],
     "url": "case-studies/partner-engagements/iot-telemetry-monolith-to-cloud-migration.html",
-    "problem": "A connected smart consumer IoT platform transmitting continuous streams of biometric and environmental telemetry from millions of deployed hardware units was constrained by an aging on-premises monolithic backend. Monolithic MQTT connection brokers, self-managed database clusters, and co-located background worker daemons created critical scaling bottlenecks and single points of failure during usage spikes. Transitioning to AWS under the Migration Acceleration Program (MAP) required a complete Well-Architected target blueprint, mapping legacy server daemons to managed cloud services, and establishing defensible infrastructure cost estimates.",
-    "solution": "Designed the target cloud architecture and wrote the Service Mapping Matrix translating monolithic components to scalable AWS managed equivalents: migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models, authored the MAP Assessment Final Report, and established the technical governance and cadence framework for the Mobilize phase."
+    "problem": "A connected smart consumer IoT platform transmitting continuous streams of biometric and environmental telemetry from millions of deployed hardware units was constrained by an aging on-premises monolithic backend. Monolithic MQTT connection brokers, self-managed database clusters, and co-located background worker daemons created scaling bottlenecks and single points of failure during usage spikes. Transitioning to AWS under the Migration Acceleration Program (MAP) required a Well-Architected target blueprint, mapping legacy server daemons to managed cloud services, and establishing defensible infrastructure cost estimates.",
+    "solution": "Designed the target cloud architecture and wrote the Service Mapping Matrix translating monolithic components to AWS managed equivalents: migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models, authored the MAP Assessment Final Report, and established the technical governance and cadence framework for the Mobilize phase."
   },
   {
     "title": "Enterprise AdTech SaaS · Cloud marketplace onboarding",
@@ -706,15 +599,14 @@
     "project": "partner-engagements",
     "projectName": "Cloud Migration Engagements",
     "projectShort": "Migration",
-    "minutes": 3,
+    "minutes": 2,
     "layer": "Applications & integration",
     "stack": [
       "Google Cloud Marketplace",
-      "AWS",
-      "SaaS Integration",
-      "Webhooks",
+      "Pub/Sub",
+      "Cloud Functions",
       "API Gateway",
-      "Cloud Functions"
+      "AWS"
     ],
     "tags": [
       "marketplace",
@@ -725,36 +617,8 @@
       "integration"
     ],
     "url": "case-studies/partner-engagements/adtech-saas-marketplace-onboarding.html",
-    "problem": "An enterprise AdTech software provider required multi-cloud commercialization channels to allow corporate clients to procure its analytics and audience optimization platform directly against their cloud enterprise discount commitments (such as Google Cloud and AWS Marketplace). The existing platform lacked automated subscription lifecycle endpoints, requiring manual sales engineering intervention to provision accounts and reconcile invoices. Launching on enterprise cloud marketplaces required an automated integration blueprint, webhook subscription receivers, licensing entitlement workflows, and a rigorous post-onboarding operational compliance checklist.",
+    "problem": "An enterprise AdTech software provider required multi-cloud commercialization channels to allow corporate clients to procure its analytics and audience optimization platform directly against their cloud enterprise discount commitments (such as Google Cloud and AWS Marketplace). The existing platform lacked automated subscription lifecycle endpoints, requiring manual sales engineering intervention to provision accounts and reconcile invoices. Launching on enterprise cloud marketplaces required an automated integration blueprint, webhook subscription receivers, licensing entitlement workflows, and a post-onboarding verification checklist.",
     "solution": "Authored the Architecture Initiation Blueprint and built the marketplace integration architecture connecting Cloud Marketplace procurement APIs to the SaaS platform's tenant management engine. Designed the automated onboarding workflows, wrote the Product Setup Matrix and Post-Onboarding Verification Checklist, and established automated tests validating procurement webhooks, account activation redirects, and usage metering telemetry."
-  },
-  {
-    "title": "Moving business email from Zoho Mail to Microsoft 365",
-    "nav": "Zoho to Microsoft 365 mail",
-    "summary": "A phased move of a custom business domain to Exchange Online, with history synced before the DNS cutover and a rollback path at every stage.",
-    "project": "partner-engagements",
-    "projectName": "Cloud Migration Engagements",
-    "projectShort": "Migration",
-    "minutes": 3,
-    "layer": "Migration & strategy",
-    "stack": [
-      "Microsoft 365",
-      "Exchange Online",
-      "Zoho Mail",
-      "IMAP",
-      "DNS",
-      "SPF/DKIM/DMARC"
-    ],
-    "tags": [
-      "migration",
-      "email",
-      "microsoft-365",
-      "exchange-online",
-      "dns"
-    ],
-    "url": "case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html",
-    "problem": "Changing email providers risks lost history, bounced mail during the DNS change, and contacts, calendars, rules, and files that a mail sync does not carry over.",
-    "solution": "Run the move in six gated phases, sync mail history over IMAP while the old service stays live, cut over DNS only once every mailbox is ready, then run a final delta sync."
   },
   {
     "title": "21-node Oracle RAC cluster on AWS without shared-SAN storage",
@@ -768,8 +632,8 @@
     "stack": [
       "Oracle RAC",
       "FlashGrid",
-      "AWS EC2",
-      "AWS EBS",
+      "Amazon EC2",
+      "Amazon EBS",
       "AWS DMS",
       "CentOS"
     ],
@@ -798,7 +662,7 @@
       "Docker Compose",
       "Nginx",
       "Restic",
-      "AWS S3 Glacier",
+      "Amazon S3 Glacier",
       "Python",
       "Boto3"
     ],
@@ -823,9 +687,9 @@
     "layer": "Resilience & DR",
     "stack": [
       "Zimbra",
-      "AWS EC2",
-      "AWS EBS",
-      "AWS S3",
+      "Amazon EC2",
+      "Amazon EBS",
+      "Amazon S3",
       "Bash",
       "SPF/DKIM/DMARC"
     ],

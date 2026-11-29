@@ -50,6 +50,7 @@
   },
   {
     "id": "linux-for-devops",
+    "homepage": false,
     "motif": "monitor",
     "parts": [
       { "title": "Part 1 · Foundations", "modules": [1, 2, 3, 4, 5] },
@@ -71,6 +72,7 @@
   },
   {
     "id": "my-ai-journey",
+    "homepage": false,
     "motif": "stream",
     "parts": [
       { "title": "Part 1 · Curious (late 2022 to mid 2024)", "modules": [1, 2, 3] },

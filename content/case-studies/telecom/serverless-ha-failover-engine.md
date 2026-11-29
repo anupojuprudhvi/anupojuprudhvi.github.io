@@ -6,7 +6,7 @@ label: High availability
 project: telecom
 layer: Resilience & DR
 order: 20
-stack: [AWS Lambda, DynamoDB, CloudWatch, Systems Manager, EC2, Elastic Network Interfaces]
+stack: [AWS Lambda, DynamoDB, CloudWatch, AWS Systems Manager, Amazon EC2, Elastic Network Interfaces]
 tags: [failover, licensing, eni, recovery, orchestration]
 summary: Bringing recovery orchestration, service validation, and hardware-bound licensing into one failover workflow, with an explicit same-AZ boundary.
 scaffold: false
@@ -151,7 +151,7 @@ Existing connections may drop during recovery and need client retry behavior. Th
 
 ## Outcome · Recovery included the application's licensed identity
 
-The work combined host recovery with interface movement and application checks, addressing a dependency that a generic instance replacement would miss. The portfolio does not claim zero split-brain risk or a universal sub-minute recovery time; those depend on failure conditions and retained test evidence.
+The work combined host recovery with interface movement and application checks, addressing a dependency that a generic instance replacement would miss. Recovery time and split-brain protection still depend on the failure condition, so both belong in every failover test.
 
 ## Next steps · Document failure boundaries and recovery evidence
 

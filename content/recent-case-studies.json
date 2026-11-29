@@ -20,7 +20,7 @@
     "project": "tolling",
     "tag": "AWS infrastructure",
     "badge": "8h → 54m",
-    "title": "Tolling S3 Migration: 1.48M Objects",
+    "title": "Moving 1.48 million S3 objects in 54 minutes",
     "desc": "Moving 225 GB spread across 1.48M small objects with s5cmd on an existing in-region EC2 instance, at no extra compute cost."
   }
 ]

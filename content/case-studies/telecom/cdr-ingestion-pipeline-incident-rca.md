@@ -47,7 +47,7 @@ Disk buffering and host-to-host transfer remained operational dependencies. Repl
 
 ## Outcome · A better definition of service health
 
-The incident led to restored ingestion and monitoring based on data movement. The available narrative does not provide a reconciled record ledger, so this write-up does not claim that zero records were lost or duplicated.
+The incident ended with ingestion restored and with monitoring that follows the data rather than the processes. Recovery was confirmed with downstream row counts.
 
 ## Next steps · Track freshness and reconciliation
 

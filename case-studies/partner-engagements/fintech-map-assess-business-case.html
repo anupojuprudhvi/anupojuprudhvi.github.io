@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -117,29 +118,19 @@
 <section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>An institutional digital asset and accounting platform running on-premises in
 VMware needed a full evaluation for migration to AWS under the
 Migration Acceleration Program (MAP). To win executive sponsorship and AWS MAP
-co-funding, the engineering and finance leadership required empirical utilization
+co-funding, the engineering and finance leadership required measured utilization
 baselines, right-sized EC2 compute recommendations, licensing optimization models,
 and a formal 6-pillar Migration Readiness Assessment (MRA). The client's
 existing third-party SAML integration blocked access to AWS Transform workspaces,
-and strict financial compliance demanded a zero-agent discovery methodology.</dd></div><div><dt>Approach</dt><dd>Designed and executed a dual-path discovery approach using automated RVTools
+and financial compliance rules ruled out installing discovery agents.</dd></div><div><dt>Approach</dt><dd>Designed and executed a dual-path discovery approach using automated RVTools
 exports alongside an agentless AWS Transform OVA collector deployed directly into
-the private VMware vCenter cluster. To break the authentication deadlock, built
+the private VMware vCenter cluster. To unblock access, built
 an identity bridge that connects the enterprise IdP to AWS IAM Identity Center
 through SAML and SCIM sync, so it works alongside the existing access setup. The ingested telemetry
 was evaluated in AWS Transform to produce a 3-year Directional Business Case (DBC),
-licensing comparison (BYOL vs. License Included), and a phased 7Rs workload migration roadmap.</dd></div><div><dt>What this enables</dt><dd>Establishes the factual, technical, and financial foundation required to pass
-AWS MAP Assess milestone audits, qualifying for co-funding grants and providing the
-engineering organization with a sequenced wave roadmap.</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
-<div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
-<div class="outcome"><div class="num">3-Year</div><div class="txt">Directional Business Case and financial TCO comparison validated</div></div>
-<div class="outcome"><div class="num">Zero</div><div class="txt">Software agents installed on target production financial servers</div></div>
-<div class="outcome"><div class="num">6 Pillars</div><div class="txt">Cloud Adoption Framework (CAF) Migration Readiness Assessed</div></div>
-</div>
-</div>
-</section>
+licensing comparison (BYOL vs. License Included), and a phased 7Rs workload migration roadmap.</dd></div><div><dt>What this enables</dt><dd>The evidence needed to pass the AWS MAP Assess milestone and qualify for
+co-funding, and a sequenced wave roadmap for the engineering team.</dd></div></dl></div></section>
+
       <div class="cs-body has-toc">
         <div class="cs-main">
 <section>
@@ -149,11 +140,11 @@ engineering organization with a sequenced wave roadmap.</dd></div></dl></div></s
 <div class="problem-solution">
 <div>
 <h3>The problem</h3>
-<p>An institutional digital asset and accounting platform running on-premises in VMware needed a full evaluation for migration to AWS under the Migration Acceleration Program (MAP). To win executive sponsorship and AWS MAP co-funding, the engineering and finance leadership required empirical utilization baselines, right-sized EC2 compute recommendations, licensing optimization models, and a formal 6-pillar Migration Readiness Assessment (MRA). The client's existing third-party SAML integration blocked access to AWS Transform workspaces, and strict financial compliance demanded a zero-agent discovery methodology.</p>
+<p>An institutional digital asset and accounting platform running on-premises in VMware needed a full evaluation for migration to AWS under the Migration Acceleration Program (MAP). To win executive sponsorship and AWS MAP co-funding, the engineering and finance leadership required measured utilization baselines, right-sized EC2 compute recommendations, licensing optimization models, and a formal 6-pillar Migration Readiness Assessment (MRA). The client's existing third-party SAML integration blocked access to AWS Transform workspaces, and financial compliance rules ruled out installing discovery agents.</p>
 </div>
 <div>
 <h3>The architectural solution</h3>
-<p>Designed and executed a dual-path discovery approach using automated RVTools exports alongside an agentless AWS Transform OVA collector deployed directly into the private VMware vCenter cluster. To break the authentication deadlock, built an identity bridge that connects the enterprise IdP to AWS IAM Identity Center through SAML and SCIM sync, so it works alongside the existing access setup. The ingested telemetry was evaluated in AWS Transform to produce a 3-year Directional Business Case (DBC), licensing comparison (BYOL vs. License Included), and a phased 7Rs workload migration roadmap.</p>
+<p>Designed and executed a dual-path discovery approach using automated RVTools exports alongside an agentless AWS Transform OVA collector deployed directly into the private VMware vCenter cluster. To unblock access, built an identity bridge that connects the enterprise IdP to AWS IAM Identity Center through SAML and SCIM sync, so it works alongside the existing access setup. The ingested telemetry was evaluated in AWS Transform to produce a 3-year Directional Business Case (DBC), licensing comparison (BYOL vs. License Included), and a phased 7Rs workload migration roadmap.</p>
 </div>
 </div>
 <figure class="reqflow">
@@ -182,17 +173,17 @@ engineering organization with a sequenced wave roadmap.</dd></div></dl></div></s
 </ol>
 </figure>
 
-<div class="callout"><b>What this enables:</b> Establishes the factual, technical, and financial foundation required to pass AWS MAP Assess milestone audits, qualifying for co-funding grants and providing the engineering organization with a sequenced wave roadmap.</div>
+<div class="callout"><b>What this enables:</b> The evidence needed to pass the AWS MAP Assess milestone and qualify for co-funding, and a sequenced wave roadmap for the engineering team.</div>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Assessment</div>
 <h2 id="quantifying-the-cloud-business-case-without-disrupting-operations">Quantifying the cloud business case without disrupting operations</h2>
-<p>Financial and crypto accounting platforms operate under stringent regulatory and uptime constraints. When evaluating a cloud transition under the AWS Migration Acceleration Program (MAP), executive leadership required proof that moving to AWS would deliver both structural cost reductions and operational scalability, without introducing security vulnerabilities or unbudgeted licensing penalties.</p>
-<p>The discovery process had to answer three critical questions:</p>
+<p>Financial and crypto accounting platforms run under strict regulatory and uptime constraints. Before a move under the AWS Migration Acceleration Program (MAP), leadership wanted evidence that AWS would lower cost and scale better, without new security risk or unplanned licensing costs.</p>
+<p>The discovery had to answer three questions:</p>
 <ol>
-<li><b>What is the true on-premises resource utilization?</b> Rather than allocating AWS instances based on allocated vCPU and RAM (which leads to massive over-provisioning), the assessment required empirical utilization percentiles (average vs. peak CPU, memory, and disk throughput).</li>
+<li><b>What is the true on-premises resource utilization?</b> Rather than allocating AWS instances based on allocated vCPU and RAM (which over-provisions), the assessment required empirical utilization percentiles (average vs. peak CPU, memory, and disk throughput).</li>
 <li><b>What will AWS cost compared to on-premises over 3 to 5 years?</b> Detailed total cost of ownership (TCO) modeling across compute, storage, data transfer, and support.</li>
 <li><b>Is the organizational structure ready for cloud operations?</b> Maturity scoring across security, governance, platform, operations, people, and business pillars.</li>
 </ol>
@@ -201,7 +192,7 @@ engineering organization with a sequenced wave roadmap.</dd></div></dl></div></s
 <ul>
 <li><b>Dual-path discovery selection:</b> Implemented Path 1 (rapid point-in-time inventory extraction via RVTools <code>.xlsx</code> parsing) for immediate sizing sanity checks, coupled with Path 2 (agentless collector OVA deployed in vCenter) to record multi-day workload utilization cycles.</li>
 <li><b>Identity Center integration:</b> AWS Transform requires IAM Identity Center. The existing direct third-party-to-IAM SAML role federation did not support Transform workspaces. The enterprise IdP was configured in IAM Identity Center via SAML + SCIM, enabling both setups to coexist without interrupting active developer access.</li>
-<li><b>Licensing strategy analysis:</b> Compared Microsoft Windows Server and SQL Server Bring-Your-Own-License (BYOL) against AWS License-Included pricing, identifying optimal instance types (e.g. AWS Graviton vs x86 for database tiers) to minimize core-licensing liabilities.</li>
+<li><b>Licensing strategy analysis:</b> Compared Microsoft Windows Server and SQL Server Bring-Your-Own-License (BYOL) against AWS License-Included pricing, choosing instance types (e.g. AWS Graviton vs x86 for database tiers) to keep core-based licensing costs down.</li>
 </ul>
 </details>
 </div>
@@ -210,7 +201,7 @@ engineering organization with a sequenced wave roadmap.</dd></div></dl></div></s
 <div class="wrap">
 <div class="section-eyebrow">Architecture</div>
 <h2 id="7rs-portfolio-analysis-and-target-state-design">7Rs portfolio analysis and target state design</h2>
-<p>The collected inventory was systematically mapped across the <b>7Rs migration strategies</b>:</p>
+<p>The inventory was mapped across the <b>7Rs migration strategies</b>:</p>
 <ul>
 <li><b>Rehost (Lift &amp; Shift):</b> Legacy operational utility servers with limited life expectancy.</li>
 <li><b>Replatform (Lift &amp; Reshape):</b> Relational databases transitioned from self-managed SQL Server VMs to Amazon RDS Multi-AZ, eliminating hypervisor maintenance.</li>
@@ -223,14 +214,14 @@ engineering organization with a sequenced wave roadmap.</dd></div></dl></div></s
 <div class="wrap">
 <div class="section-eyebrow">Security &amp; Governance</div>
 <h2 id="preserving-data-confidentiality-in-discovery">Preserving data confidentiality in discovery</h2>
-<p>The discovery tool operated strictly on read-only API permissions, collecting resource capacity, CPU/RAM utilization curves, disk throughput, and network connection metadata (source/destination IP and port). It collected <b>zero</b> application data, financial transaction payloads, database records, or customer personal information (PII).</p>
+<p>The discovery tool operated strictly on read-only API permissions, collecting resource capacity, CPU/RAM utilization curves, disk throughput, and network connection metadata (source/destination IP and port). It collected no application data, financial transaction payloads, database records, or customer personal information (PII).</p>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Outcome</div>
 <h2 id="passing-the-map-assess-milestone-gate">Passing the MAP Assess milestone gate</h2>
-<p>The assessment concluded with the delivery of the executive <b>Directional Business Case (DBC)</b> PDF generated from AWS Transform, the formal <b>Migration Readiness Assessment (MRA)</b> scorecard, and a phased migration wave roadmap. These deliverables satisfied all AWS MAP governance gates, securing executive approval to proceed to the Mobilize phase.</p>
+<p>The assessment concluded with the delivery of the executive <b>Directional Business Case (DBC)</b> PDF generated from AWS Transform, the formal <b>Migration Readiness Assessment (MRA)</b> scorecard, and a phased migration wave roadmap. They passed the AWS MAP governance gates, and leadership approved moving to the Mobilize phase.</p>
 </div>
 </section>
         </div>
@@ -268,6 +259,7 @@ engineering organization with a sequenced wave roadmap.</dd></div></dl></div></s
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

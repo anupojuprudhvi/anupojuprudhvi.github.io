@@ -1577,44 +1577,6 @@ body:not(.deepdive) #credentials { content-visibility: visible; }
   max-width: 700px;
   line-height: 1.5;
 }
-.fde-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-.fde-pillar-card {
-  padding: 24px 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-raised);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.fde-pillar-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-}
-.fde-pillar-badge {
-  display: inline-flex;
-  align-items: center;
-  font: 700 var(--font-xs) ui-monospace, monospace;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-}
-.fde-pillar-card h3 {
-  font-size: var(--font-sm);
-  margin: 0;
-  color: var(--text);
-}
-.fde-pillar-card p {
-  font-size: var(--font-xs);
-  line-height: 1.55;
-  color: var(--text-body);
-  margin: 0;
-}
-
 /* 4-Phase Lifecycle */
 
 /* Built Across Four Domains Grid */
@@ -1676,7 +1638,6 @@ body:not(.deepdive) #credentials { content-visibility: visible; }
 }
 
 @media (max-width: 900px) {
-  .fde-pillars { grid-template-columns: 1fr; }
   .fde-built-grid { grid-template-columns: 1fr; }
 }
 
@@ -1710,7 +1671,6 @@ h2 em {
 .change-flow-eyebrow,
 .fde-eyebrow,
 .fde-block-head .fde-eyebrow,
-.fde-pillar-badge,
 .fde-domain-tag,
 .closing .contact-card-label,
 .index-title {
@@ -2802,10 +2762,6 @@ footer {
   font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.08 var(--font-display);
   letter-spacing: -0.015em;
 }
-.fde-pillars {
-  gap: 0 40px;
-}
-.fde-pillar-card,
 .fde-built-card,
 .fde-section .cred {
   padding: 24px 0 8px;

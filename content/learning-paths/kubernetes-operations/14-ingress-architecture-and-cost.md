@@ -11,7 +11,7 @@ readingTime: 11 min read
 stack: [Amazon EKS, AWS Load Balancer Controller, Nginx Ingress, Gateway API, AWS VPC CNI]
 tags: [ingress, alb, nginx, gateway-api, cost-optimization, eks]
 redirectFrom: [ingress-architecture-and-cost, 01-dual-ingress-architecture]
-related: [tolling/eks-ingress-incident-rca, healthcare/zero-public-ingress-network-security]
+related: [writing/eks-ingress-incident-five-checkpoints, healthcare/zero-public-ingress-network-security]
 motif: network
 ---
 

@@ -7,14 +7,14 @@ heading: Profiling distributed US and EU data center estates for media supply-ch
 project: partner-engagements
 layer: Migration & strategy
 order: 20
-stack: [AWS Application Discovery, AWS MAP, Excel Analytics, Multi-Region Profiling, TCO Modeling]
+stack: [AWS Application Discovery, AWS MAP, Amazon EC2, Amazon S3]
 tags: [migration, map, media, cross-region, tco, storage, finops]
 summary: Inventory profiling and cloud transformation across US and EU data centers, sizing high-capacity media storage, compute, and localized workflows under AWS MAP.
 problem: |
   A global media localization, subtitling, and dubbing enterprise operated multi-petabyte
   media processing pipelines distributed across physical data centers in North America
-  and Europe. The decentralized infrastructure footprint suffered from inconsistent
-  visibility, spiraling on-premise SAN/NAS storage expansion costs, and fragmented
+  and Europe. The decentralized infrastructure had inconsistent
+  visibility, rising on-premises SAN and NAS storage costs, and fragmented
   licensing agreements across continents. Preparing for an enterprise-wide cloud
   transition under the AWS Migration Acceleration Program (MAP) required categorizing
   over 600 virtual and physical servers, analyzing transcode utilization peaks,
@@ -38,29 +38,26 @@ flow:
   - step: MAP readiness & governance
     note: Executing Cloud Adoption Framework workshops, publishing MRA scores, and establishing phase-wise migration gates.
 enables: |
-  Eliminates regional infrastructure silos, models scalable transcode compute
-  that expands on-demand during major film and television release cycles, and opens up
-  AWS MAP partner funding for enterprise migration waves.
+  One view of the estate instead of regional silos, transcode compute sized to
+  expand during film and television release peaks, and AWS MAP funding for the
+  migration waves.
 outcomes:
   - value: 600+
     label: Servers cataloged and right-sized across US and European facilities
-  - value: Multi-PB
-    label: Media asset storage mapped to automated cloud lifecycle tiers
-  - value: Dual-Region
-    label: Synchronized discovery and financial modeling across US and EU
+
 ---
 
 ## Assessment · Overcoming geographic fragmentation in media workflows
 
-Global media supply chains present unique infrastructure challenges: video rendering and audio mastering produce bursty, high-throughput compute demands, while multi-language dubbing and localization generate petabytes of persistent digital assets. Running these workloads on fixed hardware in regional data centers resulted in severe capacity bottlenecks during peak localization deadlines and massive idle overhead during lulls.
+Media supply chains put two different loads on infrastructure: video rendering and audio mastering need bursts of high-throughput compute, while multi-language dubbing and localization build up petabytes of stored assets. On fixed hardware in regional data centers, that meant capacity bottlenecks at localization deadlines and idle capacity between them.
 
 Under the AWS Migration Acceleration Program (MAP) Assess phase, the discovery initiative required building an accurate, consolidated view of all compute, storage, and networking assets operating across North American and European facilities.
 
 ### Implementation notes
 
 - **Cross-region inventory normalization:** Ingested raw inventory extracts from divergent virtualization clusters across US and EU data centers. Standardized core CPU allocations, memory footprints, operating system versions, and storage allocations into a single unified data model.
-- **Compute transformation modeling:** Identified that over 65% of legacy on-premises servers ran static batch transcode tasks. Designed a target compute model shifting these fixed server fleets to dynamic, containerized worker tasks on Amazon EKS using Graviton (ARM64) and EC2 Spot instances, cutting compute costs.
-- **Media storage tiering architecture:** Analyzed storage access patterns across high-performance editing SANs, nearline NAS repositories, and deep cold archives. Modeled an automated cloud lifecycle policy moving media from Amazon S3 Standard (active localization) to S3 Infrequent Access, and finally S3 Glacier Deep Archive post-release, protecting margins on historical catalog storage.
+- **Compute transformation modeling:** Identified that over 65% of legacy on-premises servers ran static batch transcode tasks. Designed a target compute model shifting these fixed server fleets to dynamic, containerized worker tasks on Amazon EKS using Graviton (ARM64) and EC2 Spot instances, to lower compute cost.
+- **Media storage tiering architecture:** Analyzed storage access patterns across high-performance editing SANs, nearline NAS repositories, and deep cold archives. Modeled an automated cloud lifecycle policy moving media from Amazon S3 Standard (active localization) to S3 Infrequent Access, and finally S3 Glacier Deep Archive after release, lowering the cost of storing the back catalog.
 
 ## Readiness · The 6-Pillar Cloud Adoption Framework (CAF)
 
@@ -72,4 +69,4 @@ To prepare the organization for cross-border migration execution, Migration Read
 
 ## Outcome · Executive approval and structured mobilize roadmap
 
-The engagement delivered full documentation: the **Recommended Migration Analysis Report**, the **Success Criteria & KPI Framework**, and the **MAP Assess Findings & TCO Executive Deck**. The financial modeling demonstrated substantial multi-year savings compared to physical hardware refresh cycles, securing enterprise board approval to transition to the MAP Mobilize phase.
+The engagement delivered full documentation: the **Recommended Migration Analysis Report**, the **Success Criteria & KPI Framework**, and the **MAP Assess Findings & TCO Executive Deck**. The financial model showed multi-year savings against a hardware refresh, and the board approved moving to the MAP Mobilize phase.

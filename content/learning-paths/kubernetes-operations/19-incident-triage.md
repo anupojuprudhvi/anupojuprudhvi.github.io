@@ -11,7 +11,7 @@ readingTime: 10 min read
 stack: [Amazon EKS, kubectl, Kubernetes]
 tags: [operations, incident-response, kubectl, eks]
 redirectFrom: [incident-triage, 04-day-2-operations-and-incident-triage]
-related: [tolling/eks-ingress-incident-rca]
+related: [writing/eks-ingress-incident-five-checkpoints]
 motif: monitor
 ---
 

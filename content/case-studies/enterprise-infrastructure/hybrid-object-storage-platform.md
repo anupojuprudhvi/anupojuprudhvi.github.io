@@ -6,7 +6,7 @@ summary: A self-hosted distributed object storage layer unifying backups, ERP me
 project: enterprise-infrastructure
 layer: Data & storage
 order: 20
-stack: [MinIO, Docker Compose, Nginx, Restic, AWS S3 Glacier, Python, Boto3]
+stack: [MinIO, Docker Compose, Nginx, Restic, Amazon S3 Glacier, Python, Boto3]
 tags: [storage, hybrid-cloud, backups, cost-optimization]
 problem: |
   The organization's footprint was hybrid in practice, not just on paper (production compute in

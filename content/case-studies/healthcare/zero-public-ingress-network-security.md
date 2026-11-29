@@ -6,7 +6,7 @@ summary: A network design where no compute or database resource has a public IP,
 project: healthcare
 layer: Networking & security
 order: 30
-stack: [AWS Client VPN, AWS CloudFront, AWS WAF, AWS KMS]
+stack: [AWS Client VPN, CloudFront, AWS WAF, AWS KMS]
 tags: [security, hipaa, networking, vpn, cdn]
 problem: |
   As a platform handling Protected Health Information (PHI) under HIPAA, every application server,
@@ -27,10 +27,6 @@ closingText: I'm happy to go deeper on the per-environment VPN segmentation, the
 outcomes:
   - value: 0
     label: Compute or database resources with a public IPv4 address
-  - value: 3
-    label: Mutual-TLS VPN scopes segmenting Dev/Sandbox, QA/Staging, and Production access
-  - value: KMS
-    label: Customer-managed encryption for every storage layer at rest
 scaffold: false
 ---
 

@@ -8,12 +8,14 @@
     <atom:link href="https://anupojuprudhvi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>Moving business email from Zoho Mail to Microsoft 365</title>
-      <link>https://anupojuprudhvi.github.io/case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html</link>
-      <guid>https://anupojuprudhvi.github.io/case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html</guid>
+      <title>Moving business email from Zoho Mail to Microsoft 365 without losing mail</title>
+      <link>https://anupojuprudhvi.github.io/writing/zoho-mail-to-microsoft-365-migration.html</link>
+      <guid>https://anupojuprudhvi.github.io/writing/zoho-mail-to-microsoft-365-migration.html</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A phased move of a custom business domain to Exchange Online, with history synced before the DNS cutover and a rollback path at every stage.</description>
-      <category>Migration &amp; strategy</category>
+      <description>A phased move of a custom business domain to Exchange Online: mail history
+synced before the DNS cutover, a go or no-go gate after every phase, and a
+rollback path at every stage.</description>
+      <category>Writing</category>
     </item>
     <item>
       <title>Enterprise FinOps and serverless data lakehouse governance</title>
@@ -600,6 +602,16 @@
       <category>Kubernetes from Zero to Production on Amazon EKS</category>
     </item>
     <item>
+      <title>Five checkpoints for diagnosing an EKS ingress incident</title>
+      <link>https://anupojuprudhvi.github.io/writing/eks-ingress-incident-five-checkpoints.html</link>
+      <guid>https://anupojuprudhvi.github.io/writing/eks-ingress-incident-five-checkpoints.html</guid>
+      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
+      <description>To a user, an ingress incident is one outage. Between the request and the
+pod there are five boundaries. Checking them in a fixed order finds the
+failing one before anyone changes the system.</description>
+      <category>Writing</category>
+    </item>
+    <item>
       <title>Modernizing a telecom database with a controlled cutover</title>
       <link>https://anupojuprudhvi.github.io/case-studies/telecom/aurora-global-database-modernization.html</link>
       <guid>https://anupojuprudhvi.github.io/case-studies/telecom/aurora-global-database-modernization.html</guid>
@@ -640,28 +652,12 @@
       <category>Operations &amp; incidents</category>
     </item>
     <item>
-      <title>A Transit Gateway hub that keeps account routing deliberate</title>
-      <link>https://anupojuprudhvi.github.io/case-studies/tolling/transit-gateway-hub-and-spoke.html</link>
-      <guid>https://anupojuprudhvi.github.io/case-studies/tolling/transit-gateway-hub-and-spoke.html</guid>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Connecting shared services, workload accounts, security inspection, and a recovery region through one governed Transit Gateway, not a full mesh of VPC routes.</description>
-      <category>Networking &amp; security</category>
-    </item>
-    <item>
       <title>Make Aurora DR behave like the primary, not exist beside it</title>
       <link>https://anupojuprudhvi.github.io/case-studies/tolling/aurora-multi-region-dr-parity.html</link>
       <guid>https://anupojuprudhvi.github.io/case-studies/tolling/aurora-multi-region-dr-parity.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Closing the two gaps that can make a replicated Aurora environment fail differently in recovery: secondary parameter-group drift and missing regional secrets.</description>
       <category>Resilience &amp; DR</category>
-    </item>
-    <item>
-      <title>Turn an EKS ingress incident into a diagnosable traffic path</title>
-      <link>https://anupojuprudhvi.github.io/case-studies/tolling/eks-ingress-incident-rca.html</link>
-      <guid>https://anupojuprudhvi.github.io/case-studies/tolling/eks-ingress-incident-rca.html</guid>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
-      <description>A structured RCA pattern for an EKS ingress failure that separates DNS, load-balancer, routing, network-policy, and application causes, not just &quot;5xx.&quot;</description>
-      <category>Operations &amp; incidents</category>
     </item>
     <item>
       <title>A reusable CI/CD engine with safe-by-default delivery</title>
@@ -672,27 +668,11 @@
       <category>Platform &amp; delivery</category>
     </item>
     <item>
-      <title>Make organization CloudTrail evidence difficult to alter</title>
-      <link>https://anupojuprudhvi.github.io/case-studies/tolling/cloudtrail-tamper-protection.html</link>
-      <guid>https://anupojuprudhvi.github.io/case-studies/tolling/cloudtrail-tamper-protection.html</guid>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Centralizing CloudTrail events in a separately governed archive account, with encryption, a restrictive bucket policy, retention controls, and change alerting.</description>
-      <category>Foundation &amp; governance</category>
-    </item>
-    <item>
       <title>Corporate SSO for Amazon WorkSpaces, without losing AD</title>
       <link>https://anupojuprudhvi.github.io/case-studies/tolling/entra-workspaces-saml.html</link>
       <guid>https://anupojuprudhvi.github.io/case-studies/tolling/entra-workspaces-saml.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Separating Entra authentication from AD machine operations so Personal and Pool WorkSpaces get corporate sign-in without weakening the domain boundary.</description>
-      <category>Networking &amp; security</category>
-    </item>
-    <item>
-      <title>One DNS model for public services and private environments</title>
-      <link>https://anupojuprudhvi.github.io/case-studies/tolling/route53-shared-dns.html</link>
-      <guid>https://anupojuprudhvi.github.io/case-studies/tolling/route53-shared-dns.html</guid>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
-      <description>Separating public internet resolution from private VPC resolution, then associating one centrally managed hosted zone with shared and environment VPCs.</description>
       <category>Networking &amp; security</category>
     </item>
     <item>
@@ -836,7 +816,7 @@
       <link>https://anupojuprudhvi.github.io/case-studies/tolling/cloud-foundation.html</link>
       <guid>https://anupojuprudhvi.github.io/case-studies/tolling/cloud-foundation.html</guid>
       <pubDate>Wed, 16 Sep 2026 00:00:00 GMT</pubDate>
-      <description>A four-layer landing zone, one hub-and-spoke network, and a CI/CD pipeline where an unintended apply is structurally impossible.</description>
+      <description>A four-layer landing zone with one hub-and-spoke network, shared DNS, and protected audit logs, plus a CI/CD pipeline where an unintended apply is structurally impossible.</description>
       <category>Foundation &amp; governance</category>
     </item>
     <item>

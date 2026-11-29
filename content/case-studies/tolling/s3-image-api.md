@@ -7,7 +7,7 @@ heading: How a request actually reaches S3
 project: tolling
 layer: Applications & integration
 order: 100
-stack: [API Gateway, Amazon S3, Route 53, VPC endpoints, IAM, Terraform]
+stack: [API Gateway, Amazon S3, Amazon Route 53, VPC endpoints, AWS IAM, Terraform]
 tags: [storage, security, api, networking, dns, cost]
 summary: Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint.
 problem: |

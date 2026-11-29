@@ -45,7 +45,7 @@
         "mainEntityOfPage": "https://anupojuprudhvi.github.io/case-studies/partner-engagements/media-cross-region-map-migration.html",
         "datePublished": "2026-09-17",
         "dateModified": "2026-09-17",
-        "keywords": "migration, map, media, cross-region, tco, storage, finops, AWS Application Discovery, AWS MAP, Excel Analytics, Multi-Region Profiling, TCO Modeling"
+        "keywords": "migration, map, media, cross-region, tco, storage, finops, AWS Application Discovery, AWS MAP, Amazon EC2, Amazon S3"
       }
     </script>
     <script src="../../assets/theme.js"></script>
@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -107,7 +108,7 @@
           <div class="meta">
             <div><b>Project</b><br />Cloud Migration Engagements</div>
             <div><b>Capability</b><br />Migration &amp; strategy</div>
-            <div><b>Stack</b><br />AWS Application Discovery · AWS MAP · Excel Analytics · Multi-Region Profiling · TCO Modeling</div>
+            <div><b>Stack</b><br />AWS Application Discovery · AWS MAP · Amazon EC2 · Amazon S3</div>
             <div><b>Tags</b><br />migration · map · media · cross-region · tco · storage · finops</div>
             <div><b>Reading time</b><br />2 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
@@ -116,8 +117,8 @@
       </header>
 <section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A global media localization, subtitling, and dubbing enterprise operated multi-petabyte
 media processing pipelines distributed across physical data centers in North America
-and Europe. The decentralized infrastructure footprint suffered from inconsistent
-visibility, spiraling on-premise SAN/NAS storage expansion costs, and fragmented
+and Europe. The decentralized infrastructure had inconsistent
+visibility, rising on-premises SAN and NAS storage costs, and fragmented
 licensing agreements across continents. Preparing for an enterprise-wide cloud
 transition under the AWS Migration Acceleration Program (MAP) required categorizing
 over 600 virtual and physical servers, analyzing transcode utilization peaks,
@@ -127,16 +128,14 @@ telemetry, mapped legacy render/transcode clusters to dynamic Amazon EC2 Gravito
 Spot instance fleets, and designed tiered storage strategies (Amazon S3 Standard to
 Glacier Deep Archive) for multi-petabyte media catalogs. Authored the formal
 Migration Readiness Assessment (MRA) findings, established phase-wise success criteria,
-and presented the final financial TCO deck to C-level stakeholders.</dd></div><div><dt>What this enables</dt><dd>Eliminates regional infrastructure silos, models scalable transcode compute
-that expands on-demand during major film and television release cycles, and opens up
-AWS MAP partner funding for enterprise migration waves.</dd></div></dl></div></section>
+and presented the final financial TCO deck to C-level stakeholders.</dd></div><div><dt>What this enables</dt><dd>One view of the estate instead of regional silos, transcode compute sized to
+expand during film and television release peaks, and AWS MAP funding for the
+migration waves.</dd></div></dl></div></section>
 <section class="key-results" aria-labelledby="keyResultsTitle">
 <div class="wrap">
 <h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
 <div class="outcomes">
 <div class="outcome"><div class="num">600+</div><div class="txt">Servers cataloged and right-sized across US and European facilities</div></div>
-<div class="outcome"><div class="num">Multi-PB</div><div class="txt">Media asset storage mapped to automated cloud lifecycle tiers</div></div>
-<div class="outcome"><div class="num">Dual-Region</div><div class="txt">Synchronized discovery and financial modeling across US and EU</div></div>
 </div>
 </div>
 </section>
@@ -149,7 +148,7 @@ AWS MAP partner funding for enterprise migration waves.</dd></div></dl></div></s
 <div class="problem-solution">
 <div>
 <h3>The problem</h3>
-<p>A global media localization, subtitling, and dubbing enterprise operated multi-petabyte media processing pipelines distributed across physical data centers in North America and Europe. The decentralized infrastructure footprint suffered from inconsistent visibility, spiraling on-premise SAN/NAS storage expansion costs, and fragmented licensing agreements across continents. Preparing for an enterprise-wide cloud transition under the AWS Migration Acceleration Program (MAP) required categorizing over 600 virtual and physical servers, analyzing transcode utilization peaks, and establishing a defensible multi-year Total Cost of Ownership (TCO) model.</p>
+<p>A global media localization, subtitling, and dubbing enterprise operated multi-petabyte media processing pipelines distributed across physical data centers in North America and Europe. The decentralized infrastructure had inconsistent visibility, rising on-premises SAN and NAS storage costs, and fragmented licensing agreements across continents. Preparing for an enterprise-wide cloud transition under the AWS Migration Acceleration Program (MAP) required categorizing over 600 virtual and physical servers, analyzing transcode utilization peaks, and establishing a defensible multi-year Total Cost of Ownership (TCO) model.</p>
 </div>
 <div>
 <h3>The architectural solution</h3>
@@ -182,21 +181,21 @@ AWS MAP partner funding for enterprise migration waves.</dd></div></dl></div></s
 </ol>
 </figure>
 
-<div class="callout"><b>What this enables:</b> Eliminates regional infrastructure silos, models scalable transcode compute that expands on-demand during major film and television release cycles, and opens up AWS MAP partner funding for enterprise migration waves.</div>
+<div class="callout"><b>What this enables:</b> One view of the estate instead of regional silos, transcode compute sized to expand during film and television release peaks, and AWS MAP funding for the migration waves.</div>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Assessment</div>
 <h2 id="overcoming-geographic-fragmentation-in-media-workflows">Overcoming geographic fragmentation in media workflows</h2>
-<p>Global media supply chains present unique infrastructure challenges: video rendering and audio mastering produce bursty, high-throughput compute demands, while multi-language dubbing and localization generate petabytes of persistent digital assets. Running these workloads on fixed hardware in regional data centers resulted in severe capacity bottlenecks during peak localization deadlines and massive idle overhead during lulls.</p>
+<p>Media supply chains put two different loads on infrastructure: video rendering and audio mastering need bursts of high-throughput compute, while multi-language dubbing and localization build up petabytes of stored assets. On fixed hardware in regional data centers, that meant capacity bottlenecks at localization deadlines and idle capacity between them.</p>
 <p>Under the AWS Migration Acceleration Program (MAP) Assess phase, the discovery initiative required building an accurate, consolidated view of all compute, storage, and networking assets operating across North American and European facilities.</p>
 <details class="implementation-notes">
 <summary>Implementation notes</summary>
 <ul>
 <li><b>Cross-region inventory normalization:</b> Ingested raw inventory extracts from divergent virtualization clusters across US and EU data centers. Standardized core CPU allocations, memory footprints, operating system versions, and storage allocations into a single unified data model.</li>
-<li><b>Compute transformation modeling:</b> Identified that over 65% of legacy on-premises servers ran static batch transcode tasks. Designed a target compute model shifting these fixed server fleets to dynamic, containerized worker tasks on Amazon EKS using Graviton (ARM64) and EC2 Spot instances, cutting compute costs.</li>
-<li><b>Media storage tiering architecture:</b> Analyzed storage access patterns across high-performance editing SANs, nearline NAS repositories, and deep cold archives. Modeled an automated cloud lifecycle policy moving media from Amazon S3 Standard (active localization) to S3 Infrequent Access, and finally S3 Glacier Deep Archive post-release, protecting margins on historical catalog storage.</li>
+<li><b>Compute transformation modeling:</b> Identified that over 65% of legacy on-premises servers ran static batch transcode tasks. Designed a target compute model shifting these fixed server fleets to dynamic, containerized worker tasks on Amazon EKS using Graviton (ARM64) and EC2 Spot instances, to lower compute cost.</li>
+<li><b>Media storage tiering architecture:</b> Analyzed storage access patterns across high-performance editing SANs, nearline NAS repositories, and deep cold archives. Modeled an automated cloud lifecycle policy moving media from Amazon S3 Standard (active localization) to S3 Infrequent Access, and finally S3 Glacier Deep Archive after release, lowering the cost of storing the back catalog.</li>
 </ul>
 </details>
 </div>
@@ -218,7 +217,7 @@ AWS MAP partner funding for enterprise migration waves.</dd></div></dl></div></s
 <div class="wrap">
 <div class="section-eyebrow">Outcome</div>
 <h2 id="executive-approval-and-structured-mobilize-roadmap">Executive approval and structured mobilize roadmap</h2>
-<p>The engagement delivered full documentation: the <b>Recommended Migration Analysis Report</b>, the <b>Success Criteria &amp; KPI Framework</b>, and the <b>MAP Assess Findings &amp; TCO Executive Deck</b>. The financial modeling demonstrated substantial multi-year savings compared to physical hardware refresh cycles, securing enterprise board approval to transition to the MAP Mobilize phase.</p>
+<p>The engagement delivered full documentation: the <b>Recommended Migration Analysis Report</b>, the <b>Success Criteria &amp; KPI Framework</b>, and the <b>MAP Assess Findings &amp; TCO Executive Deck</b>. The financial model showed multi-year savings against a hardware refresh, and the board approved moving to the MAP Mobilize phase.</p>
 </div>
 </section>
         </div>
@@ -256,6 +255,7 @@ AWS MAP partner funding for enterprise migration waves.</dd></div></dl></div></s
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

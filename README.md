@@ -145,10 +145,29 @@ headings, paragraphs, lists, `> quotes`, fenced code, pipe tables, and
 images from other sites). Files starting with `_` and articles with
 `draft: true` are never published.
 
+A learning-path module can point readers to an article as well as a case
+study: `related: [writing/<slug>]` next to the usual `project/slug` entries.
+
 Every article and case study ends with a share row: "Share on LinkedIn" (LinkedIn
 reads the page's `og:` tags for the preview card) and "Copy link". After posting
 an article on LinkedIn, add the post's URL as `linkedin:` and rebuild; the article
 then links to the discussion.
+
+## Moving or merging a page
+
+When a case study is merged into another or becomes an article, delete its
+source and add an entry to [`content/redirects.json`](content/redirects.json):
+
+```json
+{ "from": "case-studies/tolling/route53-shared-dns.html",
+  "to": "case-studies/tolling/cloud-foundation.html#dns",
+  "title": "DNS, in the cloud foundation case study" }
+```
+
+The build writes a `noindex` forwarding page at the old address, keeps it out
+of the sitemap, and fails if the target page or its `#id` does not exist, so
+links shared on LinkedIn or elsewhere keep working. Remove the old page's
+social image from `assets/og/` as well.
 
 ## Local preview
 
@@ -200,7 +219,8 @@ and browser suites. It fails if a case study was edited without rebuilding.
 | Add or update a case study | `content/case-studies/<project>/<slug>.md` |
 | Add or update a learning path module | `content/learning-paths/<track>/<slug>.md` |
 | Write an article | `content/writing/<slug>.md` (copy `_template.md`) |
-| Learning path track metadata | `content/learning-paths/tracks.json` |
+| Learning path track metadata | `content/learning-paths/tracks.json` (`"homepage": false` keeps a track off the homepage list) |
+| Forwarding pages for moved or merged pages | `content/redirects.json` |
 | Project name and display order | `content/projects.json` |
 | Homepage introduction, career, credentials, contact | `content/home.html` |
 | A project's selected-work pitch | `content/engagements/<project>.html` |

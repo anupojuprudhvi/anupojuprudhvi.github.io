@@ -11,7 +11,7 @@ readingTime: 11 min read
 stack: [Kubernetes, CoreDNS, kube-proxy, Services, Ingress, NetworkPolicy]
 tags: [kubernetes, services, networking, dns, ingress, fundamentals]
 redirectFrom: [services-and-cluster-networking]
-related: [tolling/eks-ingress-incident-rca, healthcare/zero-public-ingress-network-security]
+related: [writing/eks-ingress-incident-five-checkpoints, healthcare/zero-public-ingress-network-security]
 motif: network
 ---
 
@@ -150,7 +150,7 @@ kubectl port-forward -n orders service/orders-api 8080:80
 - **"Service has no endpoints" is the first thing to check** when requests fail. It almost always means the selector doesn't match the pod labels, or no pod is passing readiness.
 - **`port` and `targetPort` are different things.** Callers use `port`; the container must be listening on `targetPort`. A mismatch gives connection errors even though everything looks healthy.
 - **`kubectl port-forward` is a debugging tool, not a way to serve users.** It tunnels through the API server from your machine only, and stops when you close the terminal.
-- **Debug layer by layer.** DNS, then Service, then endpoints, then pod. The [EKS ingress incident](../../case-studies/tolling/eks-ingress-incident-rca.html) case study applies exactly this order to a real outage.
+- **Debug layer by layer.** DNS, then Service, then endpoints, then pod. The [EKS ingress checkpoints](../../writing/eks-ingress-incident-five-checkpoints.html) article applies exactly this order to a real outage.
 
 ## Recap · Key terms
 

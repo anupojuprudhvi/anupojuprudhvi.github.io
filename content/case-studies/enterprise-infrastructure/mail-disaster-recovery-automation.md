@@ -6,7 +6,7 @@ summary: An automated EC2 failover system for a single-instance enterprise mail 
 project: enterprise-infrastructure
 layer: Resilience & DR
 order: 30
-stack: [Zimbra, AWS EC2, AWS EBS, AWS S3, Bash, SPF/DKIM/DMARC]
+stack: [Zimbra, Amazon EC2, Amazon EBS, Amazon S3, Bash, SPF/DKIM/DMARC]
 tags: [disaster-recovery, availability, email, automation]
 problem: |
   Enterprise email ran as a single EC2-hosted instance handling a high volume of daily

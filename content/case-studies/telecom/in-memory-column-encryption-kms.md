@@ -21,7 +21,7 @@ The platform already encrypted sensitive subscriber data through a local C-based
 
 ## Solution · Isolate the provider change
 
-The key-unwrapping integration was adapted to AWS KMS while retaining the existing local service and application-facing contract. This was a targeted change to the provider integration, not a claim that no code changed or that the existing cryptographic design had been independently certified.
+The key-unwrapping integration was adapted to AWS KMS while retaining the existing local service and application-facing contract. The change was confined to the provider integration rather than the cryptographic design.
 
 ## Architecture · Distinguish the wrapping key from the data key
 
@@ -47,12 +47,12 @@ The migration used staging validation around the updated daemon and wrapped key 
 
 ## Trade-offs · Compatibility preserves both behavior and constraints
 
-Retaining the local crypto interface reduced the scope of caller changes. It also retained responsibility for key caching, rotation, historical-data access, and the application's encrypted-query design. This case study deliberately does not present an unverified cipher mode or equality-search construction as a recommended design.
+Retaining the local crypto interface reduced the scope of caller changes. It also retained responsibility for key caching, rotation, historical-data access, and the application's encrypted-query design. This study covers the key-provider change, not the cipher mode or the encrypted-search design.
 
 ## Outcome · A narrower migration boundary
 
-The key provider was modernized through a focused integration change while preserving the application's local service contract. The meaningful outcome is that separation of responsibilities; no latency benchmark, blanket compliance claim, or assertion that the database can never access plaintext keys is made here.
+The key provider moved to AWS KMS through a focused integration change, and the application's local service contract stayed the same, which kept caller changes small.
 
 ## Next steps · Complete the cryptographic design review
 
-Document the actual cipher and integrity mechanism, IV construction, query path, key owners, cache lifetime, and rotation/revocation behavior. Validate restart and provider-outage behavior, then retain the test evidence before publishing stronger security or performance claims.
+Document the actual cipher and integrity mechanism, IV construction, query path, key owners, cache lifetime, and rotation/revocation behavior. Validate restart and provider-outage behavior, and keep the test evidence.

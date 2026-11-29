@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -158,7 +159,7 @@
 <div class="section-eyebrow">Delivery</div>
 <h2 id="pause-writes-reconcile-then-change-endpoints">Pause writes, reconcile, then change endpoints</h2>
 <p>Schema and configuration changes progressed through non-production environments before production cutover. During the final window, writes to the old database were briefly paused, remaining changes were applied, data checks were completed, and application endpoints were switched through the connection pool. Smoke tests then exercised the business paths before normal traffic resumed.</p>
-<p>This describes a migration with a brief write pause. It does not claim uninterrupted writes or establish a universal zero-downtime result.</p>
+<p>The cutover used a short, planned write pause rather than running with no downtime.</p>
 </div>
 </section>
 <section>
@@ -173,14 +174,14 @@
 <div class="wrap">
 <div class="section-eyebrow">Outcome</div>
 <h2 id="migration-and-connection-management-became-one-delivery-workflow">Migration and connection management became one delivery workflow</h2>
-<p>The platform moved to Aurora with compatibility work and connection pooling incorporated into deployment. Data validation and application checks supported the cutover. Performance improvements require comparable workload measurements before they can be quantified.</p>
+<p>The platform moved to Aurora with compatibility work and connection pooling incorporated into deployment. Data validation and application checks supported the cutover. Performance was not benchmarked before and after, so this study reports the move itself.</p>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Next steps</div>
 <h2 id="establish-a-repeatable-performance-baseline">Establish a repeatable performance baseline</h2>
-<p>Retain a source/version inventory, cutover validation report, and rollback criteria. Compare pool wait time, connection counts, query latency, CPU, and error rates under the same workload before publishing performance improvements.</p>
+<p>Retain a source/version inventory, cutover validation report, and rollback criteria. Compare pool wait time, connection counts, query latency, CPU, and error rates under the same workload to set a performance baseline.</p>
 </div>
 </section>
         </div>
@@ -218,6 +219,7 @@
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

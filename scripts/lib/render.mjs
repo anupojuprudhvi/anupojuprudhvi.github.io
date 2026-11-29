@@ -807,7 +807,7 @@ export function learningPathPage(d, bodyHtml, { up, url, prev, next, track, docs
         "isPartOf": ${jsonLd({ "@type": "CreativeWorkSeries", name: track.title, url: trackUrl })},
         "position": ${Number(d.module)},`;
   const seeAlso = related.length
-    ? relatedLinks("See it in practice", related.map((doc) => ({ href: a(doc.url), eyebrow: `Case study · ${doc.projectName}`, title: doc.nav || doc.title, summary: doc.summary })))
+    ? relatedLinks("See it in practice", related.map((doc) => ({ href: a(doc.url), eyebrow: doc.project ? `Case study · ${doc.projectName}` : "Writing", title: doc.nav || doc.title, summary: doc.summary })))
     : "";
 
   // Give each section heading an id so the sidebar can link to it.

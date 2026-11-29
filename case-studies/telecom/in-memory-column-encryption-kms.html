@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -126,7 +127,7 @@
 <div class="wrap">
 <div class="section-eyebrow">Solution</div>
 <h2 id="isolate-the-provider-change">Isolate the provider change</h2>
-<p>The key-unwrapping integration was adapted to AWS KMS while retaining the existing local service and application-facing contract. This was a targeted change to the provider integration, not a claim that no code changed or that the existing cryptographic design had been independently certified.</p>
+<p>The key-unwrapping integration was adapted to AWS KMS while retaining the existing local service and application-facing contract. The change was confined to the provider integration rather than the cryptographic design.</p>
 </div>
 </section>
 <section>
@@ -164,21 +165,21 @@
 <div class="wrap">
 <div class="section-eyebrow">Trade-offs</div>
 <h2 id="compatibility-preserves-both-behavior-and-constraints">Compatibility preserves both behavior and constraints</h2>
-<p>Retaining the local crypto interface reduced the scope of caller changes. It also retained responsibility for key caching, rotation, historical-data access, and the application's encrypted-query design. This case study deliberately does not present an unverified cipher mode or equality-search construction as a recommended design.</p>
+<p>Retaining the local crypto interface reduced the scope of caller changes. It also retained responsibility for key caching, rotation, historical-data access, and the application's encrypted-query design. This study covers the key-provider change, not the cipher mode or the encrypted-search design.</p>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Outcome</div>
 <h2 id="a-narrower-migration-boundary">A narrower migration boundary</h2>
-<p>The key provider was modernized through a focused integration change while preserving the application's local service contract. The meaningful outcome is that separation of responsibilities; no latency benchmark, blanket compliance claim, or assertion that the database can never access plaintext keys is made here.</p>
+<p>The key provider moved to AWS KMS through a focused integration change, and the application's local service contract stayed the same, which kept caller changes small.</p>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Next steps</div>
 <h2 id="complete-the-cryptographic-design-review">Complete the cryptographic design review</h2>
-<p>Document the actual cipher and integrity mechanism, IV construction, query path, key owners, cache lifetime, and rotation/revocation behavior. Validate restart and provider-outage behavior, then retain the test evidence before publishing stronger security or performance claims.</p>
+<p>Document the actual cipher and integrity mechanism, IV construction, query path, key owners, cache lifetime, and rotation/revocation behavior. Validate restart and provider-outage behavior, and keep the test evidence.</p>
 </div>
 </section>
         </div>
@@ -216,6 +217,7 @@
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

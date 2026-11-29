@@ -10,6 +10,7 @@
  *
  * Authoring format is a small, documented subset (see README):
  *   content/writing/<slug>.md                 →  writing/<slug>.html, writing/index.html
+ *   content/redirects.json                    →  a forwarding page at each moved address
  *
  *   front matter  — key: value | key: [a, b] | key: | block | key: - list
  *   body          — "## Eyebrow · Title" starts a section
@@ -25,7 +26,7 @@ import {
   statSync,
   existsSync,
 } from "node:fs";
-import { join, relative, dirname, basename } from "node:path";
+import { join, relative, dirname, basename, posix } from "node:path";
 
 import { esc } from "./lib/html.mjs";
 import { parseFrontMatter, renderBody, renderArticle } from "./lib/markdown.mjs";
@@ -335,7 +336,12 @@ emit(
     selectedWork,
     engagementCount: projects.length,
     caseStudyCount: docs.length,
-    learningPaths: learningPathRows(JSON.parse(readFileSync(join(ROOT, "content/learning-paths/tracks.json"), "utf8"))),
+    // A track with `"homepage": false` stays on the learning-paths hub only.
+    learningPaths: learningPathRows(JSON.parse(readFileSync(join(ROOT, "content/learning-paths/tracks.json"), "utf8")).filter((track) => {
+      if (track.homepage !== undefined && typeof track.homepage !== "boolean")
+        throw new Error(`tracks.json ${track.id}: homepage must be true or false`);
+      return track.homepage !== false;
+    })),
     siteNav: siteTopNav({ home: true }),
     siteFooter: siteFooter({ home: true }),
     headSecurity: HEAD_SECURITY,
@@ -410,10 +416,11 @@ if (existsSync(join(LEARNING_PATHS_DIR, "tracks.json"))) {
       noteLastModified(url, data);
       for (const key of ["redirectFrom", "related"])
         if (data[key] !== undefined && !Array.isArray(data[key])) throw new Error(`${file}: ${key} must be a list`);
-      // `related: [project/slug]` names case studies; an unknown one is a broken link, so fail.
+      // `related: [project/slug | writing/slug]` names case studies or articles;
+      // an unknown one is a broken link, so fail.
       const related = (data.related || []).map((ref) => {
-        const doc = docs.find((d) => `${d.project}/${d.slug}` === ref);
-        if (!doc) throw new Error(`${file}: related case study "${ref}" not found (use project/slug)`);
+        const doc = docs.find((d) => `${d.project}/${d.slug}` === ref) || posts.find((post) => `writing/${post.slug}` === ref);
+        if (!doc) throw new Error(`${file}: related case study or article "${ref}" not found (use project/slug or writing/slug)`);
         return doc;
       });
       for (const old of data.redirectFrom || [])
@@ -444,7 +451,7 @@ if (existsSync(join(LEARNING_PATHS_DIR, "tracks.json"))) {
       emit(mod.url, learningPathPage(mod, mod.bodyHtml, { up: "../../", url: mod.url, prev, next, track, docs, modules, related: mod.related }));
       written++;
       console.log("  playbook", mod.url);
-      for (const doc of mod.related) {
+      for (const doc of mod.related.filter((d) => d.project)) {
         if (!learningByStudy.has(doc.url)) learningByStudy.set(doc.url, []);
         learningByStudy.get(doc.url).push({ ...mod, trackTitle: track.title });
       }
@@ -494,6 +501,26 @@ docs.forEach((d, idx) => {
   written++;
   console.log("  page  ", d.url);
 });
+
+// Moved pages: content/redirects.json lists old addresses and where their
+// content lives now (a page, or a section of one), so links shared before a
+// merge or a move keep working. Each target is checked against the output.
+const REDIRECTS_FILE = join(ROOT, "content/redirects.json");
+const moved = existsSync(REDIRECTS_FILE) ? JSON.parse(readFileSync(REDIRECTS_FILE, "utf8")) : [];
+if (!Array.isArray(moved)) throw new Error("content/redirects.json must be a list");
+for (const { from, to, title } of moved) {
+  const where = `content/redirects.json "${from}"`;
+  if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*\.html$/.test(from || "")) throw new Error(`${where}: "from" must be a site path ending in .html`);
+  if (!title) throw new Error(`${where}: title is required`);
+  const [target, anchor] = String(to || "").split("#");
+  const targetHtml = outputs.get(target);
+  if (!targetHtml || redirects.has(target)) throw new Error(`${where}: "to" must be a generated page, got "${to}"`);
+  if (anchor !== undefined && !targetHtml.includes(` id="${anchor}"`)) throw new Error(`${where}: ${target} has no id="${anchor}"`);
+  const href = posix.relative(posix.dirname(from), target) + (anchor ? `#${anchor}` : "");
+  emit(from, redirectPage({ title, to: href, canonical: `${SITE}/${target}` }));
+  redirects.add(from);
+  console.log("  redirect", from, "→", to);
+}
 
 // Derive discovery files from the actual page canonicals, including custom overviews.
 const canonicalUrls = new Map(); // canonical URL → generated path

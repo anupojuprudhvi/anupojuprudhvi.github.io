@@ -43,13 +43,6 @@ solution: |
   resources. Entra metadata and claims, Active Directory user attributes, and
   Personal/Pool provisioning remain explicit operational inputs rather than hidden
   assumptions in the infrastructure code.
-outcomes:
-  - value: Two
-    label: Independent planes: user authentication and machine/domain integration
-  - value: One
-    label: Corporate identity contract from Entra NameID to the AD user UPN
-  - value: Zero
-    label: Assumption that SAML alone provisions users, desktops, or domain joins
 flowLabel: Request path, corporate login to desktop session
 flow:
   - step: WorkSpaces client

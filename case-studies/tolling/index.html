@@ -56,6 +56,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -124,7 +125,7 @@
         <div class="wrap">
           <div class="section-eyebrow">Case study details</div>
           <h2 id="case-studies-heading">
-            One project story. 11 architecture decisions.
+            One project story. 7 architecture decisions.
           </h2>
           <p>
             This project case study explains the context, architecture scope, and the
@@ -133,17 +134,13 @@
             trade-offs behind each decision.
           </p>
           <div class="case-study-links">
-            <a href="cloud-foundation.html"><span>01 / Foundation</span><strong>Standardize the cloud</strong><small>A four-layer landing zone, one hub-and-spoke network, and a CI/CD pipeline where an unintended apply is structurally impossible. →</small></a>
-            <a href="transit-gateway-hub-and-spoke.html"><span>02 / Network architecture</span><strong>Connect accounts through Transit Gateway</strong><small>Connecting shared services, workload accounts, security inspection, and a recovery region through one governed Transit Gateway, not a full mesh of VPC routes. →</small></a>
-            <a href="aurora-multi-region-dr-parity.html"><span>03 / Data resilience</span><strong>Keep Aurora DR in configuration parity</strong><small>Closing the two gaps that can make a replicated Aurora environment fail differently in recovery: secondary parameter-group drift and missing regional secrets. →</small></a>
-            <a href="eks-ingress-incident-rca.html"><span>04 / Incident response</span><strong>Trace an EKS ingress incident</strong><small>A structured RCA pattern for an EKS ingress failure that separates DNS, load-balancer, routing, network-policy, and application causes, not just &quot;5xx.&quot; →</small></a>
-            <a href="cicd-delivery-engine.html"><span>05 / CI/CD architecture</span><strong>Build the delivery engine</strong><small>Bootstrapping AWS OIDC roles once with SSO, then reusing one GitHub Actions engine for speculative plans and gated, single-environment Terraform deploys. →</small></a>
-            <a href="cloudtrail-tamper-protection.html"><span>06 / Security architecture</span><strong>Protect CloudTrail evidence</strong><small>Centralizing CloudTrail events in a separately governed archive account, with encryption, a restrictive bucket policy, retention controls, and change alerting. →</small></a>
-            <a href="entra-workspaces-saml.html"><span>07 / Identity integration</span><strong>Federate WorkSpaces with Entra</strong><small>Separating Entra authentication from AD machine operations so Personal and Pool WorkSpaces get corporate sign-in without weakening the domain boundary. →</small></a>
-            <a href="jsm-integration.html"><span>08 / Service integration</span><strong>Connect JSM to private services</strong><small>A layered, authenticated path from Jira Service Management into a private service, using CloudFront and a Lambda authorizer because simpler options don't work. →</small></a>
-            <a href="route53-shared-dns.html"><span>09 / DNS architecture</span><strong>Share DNS across environments</strong><small>Separating public internet resolution from private VPC resolution, then associating one centrally managed hosted zone with shared and environment VPCs. →</small></a>
-            <a href="s3-image-api.html"><span>10 / Image handling</span><strong>Upload and retrieve images</strong><small>Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint. →</small></a>
-            <a href="s3-large-scale-bucket-migration.html"><span>11 / Storage operations</span><strong>S3 migration at scale</strong><small>Moving 225 GB of data across 1.48 million small objects between same-region S3 buckets, cutting transfer time from 8+ hours to 54 minutes using high-concurrency tooling on existing in-region compute. →</small></a>
+            <a href="cloud-foundation.html"><span>01 / Foundation</span><strong>Standardize the cloud</strong><small>A four-layer landing zone with one hub-and-spoke network, shared DNS, and protected audit logs, plus a CI/CD pipeline where an unintended apply is structurally impossible. →</small></a>
+            <a href="aurora-multi-region-dr-parity.html"><span>02 / Data resilience</span><strong>Keep Aurora DR in configuration parity</strong><small>Closing the two gaps that can make a replicated Aurora environment fail differently in recovery: secondary parameter-group drift and missing regional secrets. →</small></a>
+            <a href="cicd-delivery-engine.html"><span>03 / CI/CD architecture</span><strong>Build the delivery engine</strong><small>Bootstrapping AWS OIDC roles once with SSO, then reusing one GitHub Actions engine for speculative plans and gated, single-environment Terraform deploys. →</small></a>
+            <a href="entra-workspaces-saml.html"><span>04 / Identity integration</span><strong>Federate WorkSpaces with Entra</strong><small>Separating Entra authentication from AD machine operations so Personal and Pool WorkSpaces get corporate sign-in without weakening the domain boundary. →</small></a>
+            <a href="jsm-integration.html"><span>05 / Service integration</span><strong>Connect JSM to private services</strong><small>A layered, authenticated path from Jira Service Management into a private service, using CloudFront and a Lambda authorizer because simpler options don't work. →</small></a>
+            <a href="s3-image-api.html"><span>06 / Image handling</span><strong>Upload and retrieve images</strong><small>Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint. →</small></a>
+            <a href="s3-large-scale-bucket-migration.html"><span>07 / Storage operations</span><strong>S3 migration at scale</strong><small>Moving 225 GB of data across 1.48 million small objects between same-region S3 buckets, cutting transfer time from 8+ hours to 54 minutes using high-concurrency tooling on existing in-region compute. →</small></a>
           </div>
         </div>
       </section>
@@ -290,6 +287,7 @@
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

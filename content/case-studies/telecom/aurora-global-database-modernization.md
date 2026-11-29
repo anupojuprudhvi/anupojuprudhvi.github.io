@@ -43,7 +43,7 @@ Migration traffic used the private VPN/transit path. Aurora was placed in privat
 
 Schema and configuration changes progressed through non-production environments before production cutover. During the final window, writes to the old database were briefly paused, remaining changes were applied, data checks were completed, and application endpoints were switched through the connection pool. Smoke tests then exercised the business paths before normal traffic resumed.
 
-This describes a migration with a brief write pause. It does not claim uninterrupted writes or establish a universal zero-downtime result.
+The cutover used a short, planned write pause rather than running with no downtime.
 
 ## Trade-offs · Pooling changes the connection contract
 
@@ -53,8 +53,8 @@ Replication validation and a rollback decision are separate concerns. Once appli
 
 ## Outcome · Migration and connection management became one delivery workflow
 
-The platform moved to Aurora with compatibility work and connection pooling incorporated into deployment. Data validation and application checks supported the cutover. Performance improvements require comparable workload measurements before they can be quantified.
+The platform moved to Aurora with compatibility work and connection pooling incorporated into deployment. Data validation and application checks supported the cutover. Performance was not benchmarked before and after, so this study reports the move itself.
 
 ## Next steps · Establish a repeatable performance baseline
 
-Retain a source/version inventory, cutover validation report, and rollback criteria. Compare pool wait time, connection counts, query latency, CPU, and error rates under the same workload before publishing performance improvements.
+Retain a source/version inventory, cutover validation report, and rollback criteria. Compare pool wait time, connection counts, query latency, CPU, and error rates under the same workload to set a performance baseline.

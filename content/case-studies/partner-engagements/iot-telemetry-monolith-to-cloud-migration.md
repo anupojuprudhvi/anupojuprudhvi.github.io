@@ -15,13 +15,13 @@ problem: |
   and environmental telemetry from millions of deployed hardware units was constrained
   by an aging on-premises monolithic backend. Monolithic MQTT connection brokers,
   self-managed database clusters, and co-located background worker daemons created
-  critical scaling bottlenecks and single points of failure during usage spikes.
-  Transitioning to AWS under the Migration Acceleration Program (MAP) required a complete
+  scaling bottlenecks and single points of failure during usage spikes.
+  Transitioning to AWS under the Migration Acceleration Program (MAP) required a
   Well-Architected target blueprint, mapping legacy server daemons to managed cloud services,
   and establishing defensible infrastructure cost estimates.
 solution: |
   Designed the target cloud architecture and wrote the Service Mapping
-  Matrix translating monolithic components to scalable AWS managed equivalents:
+  Matrix translating monolithic components to AWS managed equivalents:
   migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on
   AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to
   Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models,
@@ -38,21 +38,13 @@ flow:
   - step: Sizing & ballpark financial models
     note: Projecting 3-year infrastructure spend across varying device adoption curves using Reserved Instances and Savings Plans.
 enables: |
-  Provides elastic telemetry ingestion capable of absorbing millions of concurrent
-  device connections without physical server headroom limits, while isolating high-frequency
-  sensor time-series from transactional customer account records.
-outcomes:
-  - value: Millions
-    label: Real-time telemetry events ingested per hour without broker bottlenecks
-  - value: Multi-AZ
-    label: High-availability architecture replacing monolithic single points of failure
-  - value: 100%
-    label: Monolithic background daemons mapped to managed AWS services
+  Telemetry ingestion that scales with the device fleet instead of server headroom,
+  with high-frequency sensor time series kept apart from customer account records.
 ---
 
 ## Assessment · Deconstructing the on-premises IoT monolith
 
-Connected IoT backends encounter severe operational stress: devices maintain persistent socket connections, emit continuous telemetry packets (vital signs, heart rates, environmental temperature, sensor battery states), and require immediate delivery of urgent alert notifications. 
+Connected IoT backends carry a demanding load: devices maintain persistent socket connections, emit continuous telemetry packets (vital signs, heart rates, environmental temperature, sensor battery states), and require immediate delivery of urgent alert notifications.
 
 The existing on-premises platform handled these responsibilities through a monolithic application stack where connection management, stream ingestion, business rules, and customer-facing APIs competed for compute and thread pools on the same bare-metal host clusters. 
 
@@ -67,7 +59,7 @@ Under the AWS Migration Acceleration Program (MAP) Assess phase, the objective w
   - *Self-Hosted Relational Database* ➔ **Amazon Aurora PostgreSQL Multi-AZ** (managed backups, storage auto-scaling, read replica offloading).
   - *Device Metric Time-Series* ➔ **Amazon DynamoDB** (single-digit millisecond latency at scale for device state snapshots).
 - **Multi-region disaster recovery roadmap:** Designed a primary deployment in `us-east-1` paired with a pilot light recovery posture in `us-west-2`, using Aurora global replication and Route 53 latency-based routing.
-- **Ballpark infrastructure estimation:** Built multi-scenario financial projections accounting for anticipated hardware device manufacturing growth over 12, 24, and 36 months, establishing exact compute, data ingress/egress, and storage budget guardrails.
+- **Ballpark infrastructure estimation:** Built multi-scenario financial projections accounting for anticipated hardware device manufacturing growth over 12, 24, and 36 months, setting compute, data transfer, and storage budget guardrails.
 
 ## Architecture · Decoupled telemetry ingestion and processing
 

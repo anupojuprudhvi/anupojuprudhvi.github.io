@@ -52,12 +52,32 @@ test("one source updates pages, project lists, filters, search, and cleanup", ()
         }
       }
     }
-    // Home, library, privacy and forward-deployed pages, plus every study, overview, and learning-path page.
-    assert.equal(locations.length, initialIndex.length + initialProjects.length + 4 + initialLearningPathPages);
+    // Published articles, plus the writing index once there is one.
+    const articles = fs.readdirSync(file("content/writing"))
+      .filter((name) => name.endsWith(".md") && !name.startsWith("_") && !/^draft:\s*true\s*$/m.test(read(`content/writing/${name}`))).length;
+    // Home, library, privacy and forward-deployed pages, plus every study, overview, learning-path page, and article.
+    assert.equal(locations.length, initialIndex.length + initialProjects.length + 4 + initialLearningPathPages + (articles ? articles + 1 : 0));
     assert(locations.includes("https://anupojuprudhvi.github.io/privacy.html"));
     assert(!locations.some((l) => l.endsWith("404.html")), "the 404 page must stay out of the sitemap");
     assert.match(read("404.html"), /name="robots" content="noindex"/);
     assert.equal(new Set(locations).size, locations.length);
+    // Moved pages forward to where their content lives now and stay out of the sitemap.
+    if (fs.existsSync(file("content/redirects.json"))) {
+      const moved = JSON.parse(read("content/redirects.json"));
+      for (const { from, to } of moved) {
+        const stub = read(from);
+        assert.match(stub, /<meta http-equiv="refresh" content="0; url=[^"]+"/, from);
+        assert.match(stub, /name="robots" content="noindex"/, from);
+        assert(fs.existsSync(file(to.split("#")[0])), `${from} must point at a built page`);
+        assert(!locations.includes(`https://anupojuprudhvi.github.io/${from}`), `${from} must stay out of the sitemap`);
+      }
+      fs.writeFileSync(file("content/redirects.json"), JSON.stringify([{ from: "case-studies/telecom/old-page.html", to: "case-studies/telecom/index.html#no-such-section", title: "Old page" }]));
+      assert.match(run().stderr, /has no id="no-such-section"/);
+      fs.writeFileSync(file("content/redirects.json"), JSON.stringify([{ from: "case-studies/telecom/old-page.html", to: "case-studies/telecom/missing.html", title: "Old page" }]));
+      assert.match(run().stderr, /"to" must be a generated page/);
+      fs.writeFileSync(file("content/redirects.json"), JSON.stringify(moved));
+      succeeds();
+    }
     assert(locations.includes("https://anupojuprudhvi.github.io/"));
     assert(locations.includes("https://anupojuprudhvi.github.io/case-studies/"));
     if (initialLearningPathPages > 0) {
@@ -232,6 +252,17 @@ test("articles in content/writing publish pages, navigation, previews, and feed 
     for (const dir of ["scripts", "content"]) fs.cpSync(dir, file(dir), { recursive: true });
     for (const name of fs.readdirSync(file("content/writing")))
       if (!name.startsWith("_")) fs.unlinkSync(file(`content/writing/${name}`));
+    // Nothing may point at the removed articles: no forwarding pages, and no
+    // learning-path `related:` entries naming writing/<slug>.
+    fs.writeFileSync(file("content/redirects.json"), "[]\n");
+    for (const md of fs.readdirSync(file("content/learning-paths"), { recursive: true }).filter((p) => p.endsWith(".md"))) {
+      const source = read(`content/learning-paths/${md}`);
+      const stripped = source.replace(/^related: \[(.*)\]$/m, (_, list) => {
+        const kept = list.split(",").map((ref) => ref.trim()).filter((ref) => ref && !ref.startsWith("writing/"));
+        return kept.length ? `related: [${kept.join(", ")}]` : "";
+      });
+      if (stripped !== source) fs.writeFileSync(file(`content/learning-paths/${md}`), stripped);
+    }
 
     // No articles: no Writing link, no section, no pages.
     succeeds();
@@ -264,6 +295,16 @@ test("articles in content/writing publish pages, navigation, previews, and feed 
     assert.match(read("feed.xml"), /<link>https:\/\/anupojuprudhvi.github.io\/writing\/test-article.html<\/link>/);
     assert.match(read("sitemap.xml"), /<loc>https:\/\/anupojuprudhvi.github.io\/writing\/test-article.html<\/loc><lastmod>2026-03-04<\/lastmod>/);
     assert.match(read("sitemap.xml"), /<loc>https:\/\/anupojuprudhvi.github.io\/writing\/<\/loc>/);
+
+    // A learning-path module can point at an article under `related:`.
+    const moduleSource = "content/learning-paths/terraform/01-enterprise-module-design.md";
+    const moduleOriginal = read(moduleSource);
+    fs.writeFileSync(file(moduleSource), moduleOriginal.replace(/^---\n/, "---\nrelated: [writing/test-article]\n"));
+    succeeds();
+    assert.match(read("learning-paths/terraform/01-enterprise-module-design.html"), /href="\.\.\/\.\.\/writing\/test-article.html"><span class="related-eyebrow">Writing<\/span>/);
+    fs.writeFileSync(file(moduleSource), moduleOriginal.replace(/^---\n/, "---\nrelated: [writing/missing]\n"));
+    assert.match(run().stderr, /related case study or article "writing\/missing" not found/);
+    fs.writeFileSync(file(moduleSource), moduleOriginal);
 
     fs.writeFileSync(file("content/writing/test-article.md"), article({ title: "T", summary: "S", date: "2026-03-04", related: "[telecom/missing]" }));
     assert.match(run().stderr, /related case study "telecom\/missing" not found/);

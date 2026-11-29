@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -118,28 +119,18 @@
 and environmental telemetry from millions of deployed hardware units was constrained
 by an aging on-premises monolithic backend. Monolithic MQTT connection brokers,
 self-managed database clusters, and co-located background worker daemons created
-critical scaling bottlenecks and single points of failure during usage spikes.
-Transitioning to AWS under the Migration Acceleration Program (MAP) required a complete
+scaling bottlenecks and single points of failure during usage spikes.
+Transitioning to AWS under the Migration Acceleration Program (MAP) required a
 Well-Architected target blueprint, mapping legacy server daemons to managed cloud services,
 and establishing defensible infrastructure cost estimates.</dd></div><div><dt>Approach</dt><dd>Designed the target cloud architecture and wrote the Service Mapping
-Matrix translating monolithic components to scalable AWS managed equivalents:
+Matrix translating monolithic components to AWS managed equivalents:
 migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on
 AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to
 Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models,
 authored the MAP Assessment Final Report, and established the technical governance
-and cadence framework for the Mobilize phase.</dd></div><div><dt>What this enables</dt><dd>Provides elastic telemetry ingestion capable of absorbing millions of concurrent
-device connections without physical server headroom limits, while isolating high-frequency
-sensor time-series from transactional customer account records.</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
-<div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
-<div class="outcome"><div class="num">Millions</div><div class="txt">Real-time telemetry events ingested per hour without broker bottlenecks</div></div>
-<div class="outcome"><div class="num">Multi-AZ</div><div class="txt">High-availability architecture replacing monolithic single points of failure</div></div>
-<div class="outcome"><div class="num">100%</div><div class="txt">Monolithic background daemons mapped to managed AWS services</div></div>
-</div>
-</div>
-</section>
+and cadence framework for the Mobilize phase.</dd></div><div><dt>What this enables</dt><dd>Telemetry ingestion that scales with the device fleet instead of server headroom,
+with high-frequency sensor time series kept apart from customer account records.</dd></div></dl></div></section>
+
       <div class="cs-body has-toc">
         <div class="cs-main">
 <section>
@@ -149,11 +140,11 @@ sensor time-series from transactional customer account records.</dd></div></dl><
 <div class="problem-solution">
 <div>
 <h3>The problem</h3>
-<p>A connected smart consumer IoT platform transmitting continuous streams of biometric and environmental telemetry from millions of deployed hardware units was constrained by an aging on-premises monolithic backend. Monolithic MQTT connection brokers, self-managed database clusters, and co-located background worker daemons created critical scaling bottlenecks and single points of failure during usage spikes. Transitioning to AWS under the Migration Acceleration Program (MAP) required a complete Well-Architected target blueprint, mapping legacy server daemons to managed cloud services, and establishing defensible infrastructure cost estimates.</p>
+<p>A connected smart consumer IoT platform transmitting continuous streams of biometric and environmental telemetry from millions of deployed hardware units was constrained by an aging on-premises monolithic backend. Monolithic MQTT connection brokers, self-managed database clusters, and co-located background worker daemons created scaling bottlenecks and single points of failure during usage spikes. Transitioning to AWS under the Migration Acceleration Program (MAP) required a Well-Architected target blueprint, mapping legacy server daemons to managed cloud services, and establishing defensible infrastructure cost estimates.</p>
 </div>
 <div>
 <h3>The architectural solution</h3>
-<p>Designed the target cloud architecture and wrote the Service Mapping Matrix translating monolithic components to scalable AWS managed equivalents: migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models, authored the MAP Assessment Final Report, and established the technical governance and cadence framework for the Mobilize phase.</p>
+<p>Designed the target cloud architecture and wrote the Service Mapping Matrix translating monolithic components to AWS managed equivalents: migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models, authored the MAP Assessment Final Report, and established the technical governance and cadence framework for the Mobilize phase.</p>
 </div>
 </div>
 <figure class="reqflow">
@@ -182,14 +173,14 @@ sensor time-series from transactional customer account records.</dd></div></dl><
 </ol>
 </figure>
 
-<div class="callout"><b>What this enables:</b> Provides elastic telemetry ingestion capable of absorbing millions of concurrent device connections without physical server headroom limits, while isolating high-frequency sensor time-series from transactional customer account records.</div>
+<div class="callout"><b>What this enables:</b> Telemetry ingestion that scales with the device fleet instead of server headroom, with high-frequency sensor time series kept apart from customer account records.</div>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Assessment</div>
 <h2 id="deconstructing-the-on-premises-iot-monolith">Deconstructing the on-premises IoT monolith</h2>
-<p>Connected IoT backends encounter severe operational stress: devices maintain persistent socket connections, emit continuous telemetry packets (vital signs, heart rates, environmental temperature, sensor battery states), and require immediate delivery of urgent alert notifications.</p>
+<p>Connected IoT backends carry a demanding load: devices maintain persistent socket connections, emit continuous telemetry packets (vital signs, heart rates, environmental temperature, sensor battery states), and require immediate delivery of urgent alert notifications.</p>
 <p>The existing on-premises platform handled these responsibilities through a monolithic application stack where connection management, stream ingestion, business rules, and customer-facing APIs competed for compute and thread pools on the same bare-metal host clusters.</p>
 <p>Under the AWS Migration Acceleration Program (MAP) Assess phase, the objective was to break this monolithic dependency chain and design an elastic, highly available target architecture on AWS.</p>
 <details class="implementation-notes">
@@ -202,7 +193,7 @@ sensor time-series from transactional customer account records.</dd></div></dl><
 <li><em>Self-Hosted Relational Database</em> ➔ <b>Amazon Aurora PostgreSQL Multi-AZ</b> (managed backups, storage auto-scaling, read replica offloading).</li>
 <li><em>Device Metric Time-Series</em> ➔ <b>Amazon DynamoDB</b> (single-digit millisecond latency at scale for device state snapshots).</li>
 <li><b>Multi-region disaster recovery roadmap:</b> Designed a primary deployment in <code>us-east-1</code> paired with a pilot light recovery posture in <code>us-west-2</code>, using Aurora global replication and Route 53 latency-based routing.</li>
-<li><b>Ballpark infrastructure estimation:</b> Built multi-scenario financial projections accounting for anticipated hardware device manufacturing growth over 12, 24, and 36 months, establishing exact compute, data ingress/egress, and storage budget guardrails.</li>
+<li><b>Ballpark infrastructure estimation:</b> Built multi-scenario financial projections accounting for anticipated hardware device manufacturing growth over 12, 24, and 36 months, setting compute, data transfer, and storage budget guardrails.</li>
 </ul>
 </details>
 </div>
@@ -272,6 +263,7 @@ sensor time-series from transactional customer account records.</dd></div></dl><
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

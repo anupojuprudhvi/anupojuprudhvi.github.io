@@ -37,8 +37,6 @@ flow:
 outcomes:
   - value: 1
     label: Central translation tier instead of one bespoke integration per device family
-  - value: HL7 v2.5.1
-    label: Standardized message format for every downstream clinical consumer
   - value: 0
     label: Telemetry readings lost during a production integration-host outage, covered below
 ---

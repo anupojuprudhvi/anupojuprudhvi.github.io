@@ -63,6 +63,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html" class="is-current" aria-current="page">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -319,7 +320,7 @@ kubectl port-forward -n orders service/orders-api 8080:80</code></pre><figcaptio
 <li><b>&quot;Service has no endpoints&quot; is the first thing to check</b> when requests fail. It almost always means the selector doesn't match the pod labels, or no pod is passing readiness.</li>
 <li><b><code>port</code> and <code>targetPort</code> are different things.</b> Callers use <code>port</code>; the container must be listening on <code>targetPort</code>. A mismatch gives connection errors even though everything looks healthy.</li>
 <li><b><code>kubectl port-forward</code> is a debugging tool, not a way to serve users.</b> It tunnels through the API server from your machine only, and stops when you close the terminal.</li>
-<li><b>Debug layer by layer.</b> DNS, then Service, then endpoints, then pod. The <a href="../../case-studies/tolling/eks-ingress-incident-rca.html">EKS ingress incident</a> case study applies exactly this order to a real outage.</li>
+<li><b>Debug layer by layer.</b> DNS, then Service, then endpoints, then pod. The <a href="../../writing/eks-ingress-incident-five-checkpoints.html">EKS ingress checkpoints</a> article applies exactly this order to a real outage.</li>
 </ul>
 </details>
 </div>
@@ -383,7 +384,9 @@ kubectl port-forward -n orders service/orders-api 8080:80</code></pre><figcaptio
           <section class="related-links" aria-label="See it in practice">
           <h2>See it in practice</h2>
           <ul>
-            <li><a href="../../case-studies/tolling/eks-ingress-incident-rca.html"><span class="related-eyebrow">Case study · Tolling Infrastructure</span><strong>Trace an EKS ingress incident</strong><small>A structured RCA pattern for an EKS ingress failure that separates DNS, load-balancer, routing, network-policy, and application causes, not just &quot;5xx.&quot;</small></a></li>
+            <li><a href="../../writing/eks-ingress-incident-five-checkpoints.html"><span class="related-eyebrow">Writing</span><strong>Five checkpoints for diagnosing an EKS ingress incident</strong><small>To a user, an ingress incident is one outage. Between the request and the
+pod there are five boundaries. Checking them in a fixed order finds the
+failing one before anyone changes the system.</small></a></li>
             <li><a href="../../case-studies/healthcare/zero-public-ingress-network-security.html"><span class="related-eyebrow">Case study · Healthcare &amp; Cost Architecture</span><strong>Zero-public-ingress security</strong><small>A network design where no compute or database resource has a public IP, engineering access is mutual-TLS VPN only, and the CDN is tuned for clinical apps.</small></a></li>
           </ul>
         </section>
@@ -414,6 +417,7 @@ kubectl port-forward -n orders service/orders-api 8080:80</code></pre><figcaptio
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

@@ -11,7 +11,7 @@ readingTime: 10 min read
 stack: [Amazon EKS, CloudWatch Container Insights, Fluent Bit, Prometheus, Amazon Managed Service for Prometheus, Grafana]
 tags: [observability, monitoring, logging, alerting, eks]
 redirectFrom: [observability-and-alerting, 08-observability]
-related: [tolling/eks-ingress-incident-rca]
+related: [writing/eks-ingress-incident-five-checkpoints]
 motif: monitor
 ---
 

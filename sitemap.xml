@@ -24,7 +24,6 @@
   <url><loc>https://anupojuprudhvi.github.io/case-studies/partner-engagements/iot-telemetry-monolith-to-cloud-migration.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/partner-engagements/it-monitoring-tanzu-to-eks-map-assessment.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/partner-engagements/media-cross-region-map-migration.html</loc><lastmod>2026-09-17</lastmod></url>
-  <url><loc>https://anupojuprudhvi.github.io/case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/telecom/</loc></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/telecom/aurora-global-database-modernization.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/telecom/cdr-ingestion-pipeline-incident-rca.html</loc><lastmod>2026-09-17</lastmod></url>
@@ -35,14 +34,10 @@
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/aurora-multi-region-dr-parity.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/cicd-delivery-engine.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/cloud-foundation.html</loc><lastmod>2026-09-16</lastmod></url>
-  <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/cloudtrail-tamper-protection.html</loc><lastmod>2026-09-17</lastmod></url>
-  <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/eks-ingress-incident-rca.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/entra-workspaces-saml.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/jsm-integration.html</loc><lastmod>2026-09-16</lastmod></url>
-  <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/route53-shared-dns.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/s3-large-scale-bucket-migration.html</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://anupojuprudhvi.github.io/case-studies/tolling/transit-gateway-hub-and-spoke.html</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/forward-deployed/</loc></url>
   <url><loc>https://anupojuprudhvi.github.io/learning-paths/</loc></url>
   <url><loc>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/01-why-kubernetes.html</loc><lastmod>2026-10-01</lastmod></url>
@@ -124,4 +119,7 @@
   <url><loc>https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/learning-paths/terraform/index.html</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://anupojuprudhvi.github.io/privacy.html</loc></url>
+  <url><loc>https://anupojuprudhvi.github.io/writing/</loc></url>
+  <url><loc>https://anupojuprudhvi.github.io/writing/eks-ingress-incident-five-checkpoints.html</loc><lastmod>2026-09-17</lastmod></url>
+  <url><loc>https://anupojuprudhvi.github.io/writing/zoho-mail-to-microsoft-365-migration.html</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

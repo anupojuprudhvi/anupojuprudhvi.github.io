@@ -48,8 +48,6 @@ flow:
   - step: Deterministic Terraform apply
     note: Terraform writes a saved binary plan and applies that exact plan only after the earlier checks pass. AWS CloudTrail and GitHub Actions retain the execution history.
 outcomes:
-  - value: One
-    label: Central workflow engine maintained for all service callers
   - value: Under 2 minutes
     label: Time to onboard a Terraform module with a small caller workflow
   - value: Zero

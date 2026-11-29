@@ -6,7 +6,7 @@ summary: A GitFlow-to-Kubernetes pipeline with per-branch promotion gates, headl
 project: healthcare
 layer: Platform & delivery
 order: 40
-stack: [Jenkins, Bitbucket, AWS ECR, Amazon EKS]
+stack: [Jenkins, Bitbucket, Amazon ECR, Amazon EKS]
 tags: [ci-cd, devops, jenkins, delivery-engineering]
 problem: |
   Every microservice needed a repeatable path from a developer's commit to a running container in

@@ -101,6 +101,7 @@
         <a class="brand" href="#top">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="case-studies/index.html">Case studies</a>
+          <a href="writing/index.html">Writing</a>
           <a href="learning-paths/index.html">Learning paths</a>
           <a href="forward-deployed/index.html">How I work</a>
           <a href="#background">Experience</a>
@@ -144,7 +145,7 @@
           </div>
           <ul class="stats" id="statsRow" aria-label="At a glance">
             <li class="stat"><a href="#background"><strong>10+ years</strong><span>Enterprise cloud and platform architecture</span></a></li>
-            <li class="stat"><a href="case-studies/index.html"><strong>34</strong><span>Written case studies across 7 areas of work</span></a></li>
+            <li class="stat"><a href="case-studies/index.html"><strong>29</strong><span>Written case studies across 7 areas of work</span></a></li>
             <li class="stat"><a href="case-studies/tolling/cloud-foundation.html"><strong>40+</strong><span>AWS accounts under one governance model</span></a></li>
             <li class="stat"><a href="case-studies/healthcare/clinical-platform-modernization-and-cost-optimization.html"><strong>$300K+</strong><span>Annual infrastructure savings identified</span></a></li>
           </ul>
@@ -213,8 +214,8 @@
             </li>
             <li class="capability-card">
               <h3>Data platforms</h3>
-              <p>Serverless lakehouses on Apache Iceberg, with per-domain encryption and automated orchestration.</p>
-              <a class="capability-proof" href="case-studies/data-platform/apache-iceberg-medallion-lakehouse-architecture.html"><strong>Raw → Gold</strong><span>a four-tier Medallion lakehouse on AWS</span></a>
+              <p>Serverless lakehouses on Apache Iceberg and real-time analytics pipelines, with per-domain encryption and automated orchestration.</p>
+              <a class="capability-proof" href="case-studies/healthcare/real-time-clinical-analytics-pipeline.html"><strong>~18 s → &lt;500 ms</strong><span>for 90-day trend queries, once reporting moved off the live database</span></a>
               <ul class="capability-tools" aria-label="Tools">
                 <li><a href="case-studies/index.html?tool=apache-iceberg">Apache Iceberg</a></li>
                 <li><a href="case-studies/index.html?tool=aws-glue">AWS Glue</a></li>
@@ -333,7 +334,7 @@
                   <span class="recent-card-tag">AWS infrastructure</span>
                   <span class="recent-card-badge">8h → 54m</span>
                 </span>
-                <strong class="recent-card-title">Tolling S3 Migration: 1.48M Objects</strong>
+                <strong class="recent-card-title">Moving 1.48 million S3 objects in 54 minutes</strong>
                 <span class="recent-card-desc">Moving 225 GB spread across 1.48M small objects with s5cmd on an existing in-region EC2 instance, at no extra compute cost.</span>
                 <span class="recent-card-cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
@@ -358,7 +359,7 @@
                 <p class="ctx">One shared landing zone for several tolling projects: consistent networking, security guardrails, and automated provisioning.</p>
               </div>
               <p class="case-result"><strong>Weeks → hours</strong> <span>new environment provisioning</span></p>
-              <span class="case-count">11 case studies <span aria-hidden="true">→</span></span>
+              <span class="case-count">7 case studies <span aria-hidden="true">→</span></span>
             </li>
             <li class="case" data-tags="modernization finops">
               <span class="case-num" aria-hidden="true">03</span>
@@ -376,7 +377,7 @@
                 <p class="ctx">Discovery, migration readiness assessments, and directional business cases for enterprise moves to AWS under the AWS Migration Acceleration Program.</p>
               </div>
               <p class="case-result"><strong>600+</strong> <span>servers analyzed in one assessment</span></p>
-              <span class="case-count">6 case studies <span aria-hidden="true">→</span></span>
+              <span class="case-count">5 case studies <span aria-hidden="true">→</span></span>
             </li>
             <li class="case" data-tags="resilience storage">
               <span class="case-num" aria-hidden="true">05</span>
@@ -406,7 +407,7 @@
               <span class="case-count">2 case studies <span aria-hidden="true">→</span></span>
             </li>
           </ol>
-          <p class="section-more"><a class="text-link" href="case-studies/index.html">All 34 case studies, with search and filters <span aria-hidden="true">→</span></a></p>
+          <p class="section-more"><a class="text-link" href="case-studies/index.html">All 29 case studies, with search and filters <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -516,6 +517,43 @@
         </div>
       </section>
 
+      <section id="writing">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Writing</p>
+              <h2>Notes from the work.</h2>
+            </div>
+            <p><a class="text-link" href="writing/index.html">All articles <span aria-hidden="true">→</span></a></p>
+          </div>
+          <ol class="post-list">
+            <li class="post-row">
+              <a href="writing/zoho-mail-to-microsoft-365-migration.html">
+                <span class="post-row-date"><time datetime="2026-11-29">29 Nov 2026</time></span>
+                <span class="post-row-main">
+                  <strong>Moving business email from Zoho Mail to Microsoft 365 without losing mail</strong>
+                  <span class="post-row-summary">A phased move of a custom business domain to Exchange Online: mail history
+synced before the DNS cutover, a go or no-go gate after every phase, and a
+rollback path at every stage.</span>
+                </span>
+                <span class="post-row-meta">3 min read</span>
+              </a>
+            </li>
+            <li class="post-row">
+              <a href="writing/eks-ingress-incident-five-checkpoints.html">
+                <span class="post-row-date"><time datetime="2026-09-17">17 Sep 2026</time></span>
+                <span class="post-row-main">
+                  <strong>Five checkpoints for diagnosing an EKS ingress incident</strong>
+                  <span class="post-row-summary">To a user, an ingress incident is one outage. Between the request and the
+pod there are five boundaries. Checking them in a fixed order finds the
+failing one before anyone changes the system.</span>
+                </span>
+                <span class="post-row-meta">3 min read</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
       <section id="learning">
         <div class="wrap">
           <div class="section-head">
@@ -545,20 +583,6 @@
                 <span class="path-eyebrow">Container Platform Engineering</span>
                 <strong>Kubernetes from Zero to Production on Amazon EKS</strong>
                 <span class="path-meta">20 Modules · 217 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>Beginner to Advanced</span>
-              </a>
-            </li>
-            <li class="path-row">
-              <a href="learning-paths/linux-for-devops/index.html">
-                <span class="path-eyebrow">Linux Systems Engineering</span>
-                <strong>Linux for DevOps: From First Terminal to On-Call Troubleshooting</strong>
-                <span class="path-meta">25 Modules · 337 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>Beginner to Intermediate</span>
-              </a>
-            </li>
-            <li class="path-row">
-              <a href="learning-paths/my-ai-journey/index.html">
-                <span class="path-eyebrow">AI in DevOps Practice</span>
-                <strong>My AI Journey: From Copy-Paste to Agentic Workflows</strong>
-                <span class="path-meta">11 Chapters · 67 min read<span aria-hidden="true"> · </span><span class="sr-only">, </span>All levels</span>
               </a>
             </li>
           </ol>
@@ -592,6 +616,7 @@
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="case-studies/index.html">Case studies</a>
+          <a href="writing/index.html">Writing</a>
           <a href="learning-paths/index.html">Learning paths</a>
           <a href="forward-deployed/index.html">How I work</a>
           <a href="#background">Experience</a>

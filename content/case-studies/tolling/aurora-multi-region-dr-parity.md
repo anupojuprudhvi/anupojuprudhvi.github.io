@@ -26,13 +26,6 @@ flow:
     note: Secrets Manager replicates the encrypted secret and its payload includes both primary and secondary cluster endpoints.
 enables: |
   A planned or unplanned regional recovery can use the same database behavior and resolve its required connection data and endpoints locally in the recovery region, without copying parameter files or depending on a cross-region secret read at the point of failure.
-outcomes:
-  - value: 2
-    label: Independent DR gaps closed: parameter parity and secret/endpoint availability
-  - value: 1
-    label: Declarative parameter source shared by primary and secondary regions
-  - value: 0
-    label: Secondary-only resources created for single-region environments
 closingText: I'm happy to walk through how we validated this recovery design: testing parameter drift detection, failover runbook execution, or regional secret failover.
 ---
 
@@ -70,8 +63,8 @@ The implementation also removed environment-specific provider assumptions from t
 
 The documented design closes two concrete recovery gaps. The secondary Aurora cluster and instances are no longer allowed to silently fall back to default parameter groups, and recovery-region workloads can obtain the replicated secret and discover the secondary endpoint locally. The result is stronger failover readiness and one declarative parameter source, while single-region environments avoid unnecessary DR resources.
 
-The measurable claims here are implementation outcomes rather than an invented recovery-time guarantee: **two documented DR gaps closed**, **one shared parameter source**, and **zero secondary-only resources for configurations where global replication is disabled**.
+In concrete terms: **two documented DR gaps closed**, **one shared parameter source**, and **zero secondary-only resources for configurations where global replication is disabled**.
 
 ## Next · Improvements worth funding
 
-The next validation step should be a controlled regional recovery exercise that checks more than Terraform state: secret retrieval from the secondary region, application connection behavior, parameter-dependent extensions, endpoint selection, DNS or service discovery, and rollback. The exercise should record actual recovery time and any manual actions before publishing an RTO/RPO claim.
+The next validation step should be a controlled regional recovery exercise that checks more than Terraform state: secret retrieval from the secondary region, application connection behavior, parameter-dependent extensions, endpoint selection, DNS or service discovery, and rollback. The exercise should record the actual recovery time and any manual steps, which would give the RTO and RPO figures.

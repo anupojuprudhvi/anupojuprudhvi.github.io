@@ -45,7 +45,7 @@
         "mainEntityOfPage": "https://anupojuprudhvi.github.io/case-studies/partner-engagements/adtech-saas-marketplace-onboarding.html",
         "datePublished": "2026-09-17",
         "dateModified": "2026-09-17",
-        "keywords": "marketplace, saas, multi-cloud, adtech, commercialization, integration, Google Cloud Marketplace, AWS, SaaS Integration, Webhooks, API Gateway, Cloud Functions"
+        "keywords": "marketplace, saas, multi-cloud, adtech, commercialization, integration, Google Cloud Marketplace, Pub/Sub, Cloud Functions, API Gateway, AWS"
       }
     </script>
     <script src="../../assets/theme.js"></script>
@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -109,9 +110,9 @@
           <div class="meta">
             <div><b>Project</b><br />Cloud Migration Engagements</div>
             <div><b>Capability</b><br />Applications &amp; integration</div>
-            <div><b>Stack</b><br />Google Cloud Marketplace · AWS · SaaS Integration · Webhooks · API Gateway · Cloud Functions</div>
+            <div><b>Stack</b><br />Google Cloud Marketplace · Pub/Sub · Cloud Functions · API Gateway · AWS</div>
             <div><b>Tags</b><br />marketplace · saas · multi-cloud · adtech · commercialization · integration</div>
-            <div><b>Reading time</b><br />3 min</div>
+            <div><b>Reading time</b><br />2 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
           </div>
         </div>
@@ -123,20 +124,18 @@ AWS Marketplace). The existing platform lacked automated subscription lifecycle
 endpoints, requiring manual sales engineering intervention to provision accounts and
 reconcile invoices. Launching on enterprise cloud marketplaces required an automated
 integration blueprint, webhook subscription receivers, licensing entitlement
-workflows, and a rigorous post-onboarding operational compliance checklist.</dd></div><div><dt>Approach</dt><dd>Authored the Architecture Initiation Blueprint and built the marketplace
+workflows, and a post-onboarding verification checklist.</dd></div><div><dt>Approach</dt><dd>Authored the Architecture Initiation Blueprint and built the marketplace
 integration architecture connecting Cloud Marketplace procurement APIs to the SaaS
 platform's tenant management engine. Designed the automated onboarding workflows,
 wrote the Product Setup Matrix and Post-Onboarding Verification Checklist,
 and established automated tests validating procurement webhooks, account activation
-redirects, and usage metering telemetry.</dd></div><div><dt>What this enables</dt><dd>Makes buying easy through enterprise cloud marketplace catalogs,
-reducing customer onboarding latency from days to minutes while ensuring 100%
-accurate billing event reconciliation between cloud providers and SaaS accounting.</dd></div></dl></div></section>
+redirects, and usage metering telemetry.</dd></div><div><dt>What this enables</dt><dd>Customers can buy through their cloud marketplace, onboarding takes minutes
+instead of days, and billing events reconcile between the cloud provider and the
+SaaS accounting.</dd></div></dl></div></section>
 <section class="key-results" aria-labelledby="keyResultsTitle">
 <div class="wrap">
 <h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
 <div class="outcomes">
-<div class="outcome"><div class="num">Zero-Touch</div><div class="txt">Automated marketplace checkout to active customer tenant provisioning</div></div>
-<div class="outcome"><div class="num">Multi-Cloud</div><div class="txt">Reusable marketplace integration architecture across major cloud catalogs</div></div>
 <div class="outcome"><div class="num">&lt; 5 Min</div><div class="txt">Customer time-to-value from marketplace purchase to platform access</div></div>
 </div>
 </div>
@@ -150,7 +149,7 @@ accurate billing event reconciliation between cloud providers and SaaS accountin
 <div class="problem-solution">
 <div>
 <h3>The problem</h3>
-<p>An enterprise AdTech software provider required multi-cloud commercialization channels to allow corporate clients to procure its analytics and audience optimization platform directly against their cloud enterprise discount commitments (such as Google Cloud and AWS Marketplace). The existing platform lacked automated subscription lifecycle endpoints, requiring manual sales engineering intervention to provision accounts and reconcile invoices. Launching on enterprise cloud marketplaces required an automated integration blueprint, webhook subscription receivers, licensing entitlement workflows, and a rigorous post-onboarding operational compliance checklist.</p>
+<p>An enterprise AdTech software provider required multi-cloud commercialization channels to allow corporate clients to procure its analytics and audience optimization platform directly against their cloud enterprise discount commitments (such as Google Cloud and AWS Marketplace). The existing platform lacked automated subscription lifecycle endpoints, requiring manual sales engineering intervention to provision accounts and reconcile invoices. Launching on enterprise cloud marketplaces required an automated integration blueprint, webhook subscription receivers, licensing entitlement workflows, and a post-onboarding verification checklist.</p>
 </div>
 <div>
 <h3>The architectural solution</h3>
@@ -183,15 +182,15 @@ accurate billing event reconciliation between cloud providers and SaaS accountin
 </ol>
 </figure>
 
-<div class="callout"><b>What this enables:</b> Makes buying easy through enterprise cloud marketplace catalogs, reducing customer onboarding latency from days to minutes while ensuring 100% accurate billing event reconciliation between cloud providers and SaaS accounting.</div>
+<div class="callout"><b>What this enables:</b> Customers can buy through their cloud marketplace, onboarding takes minutes instead of days, and billing events reconcile between the cloud provider and the SaaS accounting.</div>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Architecture</div>
 <h2 id="engineering-automated-cloud-marketplace-integration">Engineering automated cloud marketplace integration</h2>
-<p>For enterprise B2B SaaS companies, cloud marketplaces represent the fastest-growing commercial channel. Enterprise buyers increasingly mandate purchasing software through cloud marketplaces to draw down their pre-committed cloud spend commitments (EDP / Commitments).</p>
-<p>However, listing an enterprise SaaS product on a cloud marketplace requires substantial infrastructure and API integration:</p>
+<p>Many enterprise buyers prefer to buy software through a cloud marketplace, because the purchase counts against their committed cloud spend.</p>
+<p>Listing a SaaS product there takes three pieces of integration:</p>
 <ol>
 <li><b>Procurement Gateway:</b> Handling the buyer checkout redirect, extracting authorization tokens, and validating cloud buyer identity.</li>
 <li><b>Subscription Lifecycle Webhooks:</b> Ingesting asynchronous events from the cloud provider (Subscription Created, Plan Upgraded, Suspended, or Cancelled) and synchronizing platform entitlements in real time.</li>
@@ -242,7 +241,7 @@ accurate billing event reconciliation between cloud providers and SaaS accountin
 <div class="wrap">
 <div class="section-eyebrow">Outcome</div>
 <h2 id="accelerated-commercial-launch">Accelerated commercial launch</h2>
-<p>The structured architecture blueprint and onboarding checklists transformed an ad-hoc, manual provisioning process into a fully automated, certified cloud marketplace integration. The product was listed for sale without issues, enabling enterprise sales teams to close deals through cloud provider enterprise agreements with zero engineering friction.</p>
+<p>The architecture blueprint and onboarding checklists replaced a manual provisioning process with an automated marketplace integration. The product was listed for sale without issues, and enterprise customers can buy it through their cloud provider agreements without engineering involvement.</p>
 </div>
 </section>
         </div>
@@ -261,7 +260,6 @@ accurate billing event reconciliation between cloud providers and SaaS accountin
       </div>
       <aside class="next-study wrap">
         <a href="../../case-studies/partner-engagements/iot-telemetry-monolith-to-cloud-migration.html">← Connected IoT cloud migration</a>
-        <a href="../../case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html">Zoho to Microsoft 365 mail →</a>
       </aside>
       <div class="closing">
         <div class="wrap">
@@ -280,6 +278,7 @@ accurate billing event reconciliation between cloud providers and SaaS accountin
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

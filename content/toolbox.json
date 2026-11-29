@@ -14,7 +14,6 @@
       "tools": [
         { "name": "Amazon EKS", "match": ["EKS"] },
         { "name": "Karpenter" },
-        { "name": "AWS Load Balancer Controller" },
         { "name": "Docker Compose" },
         { "name": "VMware Tanzu" }
       ]
@@ -27,7 +26,6 @@
         { "name": "Route 53", "match": ["Amazon Route 53", "Route 53 Resolver"] },
         { "name": "CloudFront", "match": ["AWS CloudFront"] },
         { "name": "API Gateway", "match": ["API Gateway HTTP API"] },
-        { "name": "Application Load Balancer" },
         { "name": "AWS WAF" },
         { "name": "AWS Network Firewall" },
         { "name": "AWS Client VPN" }
@@ -59,7 +57,7 @@
     {
       "name": "Data & storage",
       "tools": [
-        { "name": "Amazon S3", "match": ["AWS S3", "S3 Object Lock", "AWS S3 Glacier", "Medallion S3"] },
+        { "name": "Amazon S3", "match": ["AWS S3", "S3 Object Lock", "AWS S3 Glacier", "Amazon S3 Glacier", "Medallion S3"] },
         { "name": "Apache Iceberg", "match": ["Iceberg"] },
         { "name": "AWS Glue", "match": ["Glue", "AWS Glue PySpark"] },
         { "name": "Amazon Athena", "match": ["Athena"] },
@@ -81,7 +79,6 @@
       "tools": [
         { "name": "CloudWatch" },
         { "name": "Systems Manager", "match": ["AWS Systems Manager"] },
-        { "name": "Amazon SNS" },
         { "name": "Linux", "match": ["CentOS", "systemd"] },
         { "name": "Bash" },
         { "name": "Python", "match": ["Boto3"] }

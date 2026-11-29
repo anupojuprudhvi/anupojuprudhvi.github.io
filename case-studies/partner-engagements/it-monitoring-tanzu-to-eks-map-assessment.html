@@ -62,6 +62,7 @@
         <a class="brand" href="../../index.html">Prudhvi Raj Anupoju</a>
         <div class="navlinks" id="siteNavLinks">
           <a href="../../case-studies/index.html" class="is-current" aria-current="page">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>
@@ -114,29 +115,27 @@
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A European enterprise IT infrastructure and network monitoring software leader operated
+<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A European IT infrastructure and network monitoring software company operated
 its core commercial platforms, continuous integration runner fleets, and extensive QA test
 farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending
 hypervisor licensing price increases and substantial physical colocation datacenter lease
 overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment.
 The initiative required deep container-level discovery, VPC CNI IP capacity planning,
-stateful data persistence mapping, and an audited 3-year TCO financial justification to validate
+stateful data persistence mapping, and a 3-year TCO business case for
 a complete datacenter exit.</dd></div><div><dt>Approach</dt><dd>Serving as Lead Cloud Architect, led the technical workload assessment and EKS
 target state architecture. Built a 33-question evaluation matrix spanning
 container resource requests/limits, network policies, and pod storage drivers. Designed the
 target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter
 with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored
-the compute right-sizing report (projecting ≥ 25% compute savings) and official AWS MAP Customer
-Sign-Off package.</dd></div><div><dt>What this enables</dt><dd>Decouples the enterprise from restrictive on-premises hypervisor licensing,
-automates container autoscaling via Karpenter on modern Graviton processors, and
-establishes the plan for retiring the colocation datacenter cleanly.</dd></div></dl></div></section>
+the compute right-sizing report (projecting ≥ 25% compute savings) and the AWS MAP customer
+sign-off package.</dd></div><div><dt>What this enables</dt><dd>A plan to leave on-premises hypervisor licensing, container autoscaling with
+Karpenter on Graviton, and a sequence for retiring the colocation datacenter.</dd></div></dl></div></section>
 <section class="key-results" aria-labelledby="keyResultsTitle">
 <div class="wrap">
 <h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
 <div class="outcomes">
 <div class="outcome"><div class="num">≥ 25%</div><div class="txt">Projected compute cost reduction via EKS right-sizing and Karpenter</div></div>
 <div class="outcome"><div class="num">100%</div><div class="txt">VMware Tanzu workloads mapped to cloud-native Amazon EKS</div></div>
-<div class="outcome"><div class="num">Official</div><div class="txt">AWS MAP Customer Sign-Off package validated and delivered</div></div>
 </div>
 </div>
 </section>
@@ -149,11 +148,11 @@ establishes the plan for retiring the colocation datacenter cleanly.</dd></div><
 <div class="problem-solution">
 <div>
 <h3>The problem</h3>
-<p>A European enterprise IT infrastructure and network monitoring software leader operated its core commercial platforms, continuous integration runner fleets, and extensive QA test farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending hypervisor licensing price increases and substantial physical colocation datacenter lease overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment. The initiative required deep container-level discovery, VPC CNI IP capacity planning, stateful data persistence mapping, and an audited 3-year TCO financial justification to validate a complete datacenter exit.</p>
+<p>A European IT infrastructure and network monitoring software company operated its core commercial platforms, continuous integration runner fleets, and extensive QA test farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending hypervisor licensing price increases and substantial physical colocation datacenter lease overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment. The initiative required deep container-level discovery, VPC CNI IP capacity planning, stateful data persistence mapping, and a 3-year TCO business case for a complete datacenter exit.</p>
 </div>
 <div>
 <h3>The architectural solution</h3>
-<p>Serving as Lead Cloud Architect, led the technical workload assessment and EKS target state architecture. Built a 33-question evaluation matrix spanning container resource requests/limits, network policies, and pod storage drivers. Designed the target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored the compute right-sizing report (projecting ≥ 25% compute savings) and official AWS MAP Customer Sign-Off package.</p>
+<p>Serving as Lead Cloud Architect, led the technical workload assessment and EKS target state architecture. Built a 33-question evaluation matrix spanning container resource requests/limits, network policies, and pod storage drivers. Designed the target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored the compute right-sizing report (projecting ≥ 25% compute savings) and the AWS MAP customer sign-off package.</p>
 </div>
 </div>
 <figure class="reqflow">
@@ -182,19 +181,19 @@ establishes the plan for retiring the colocation datacenter cleanly.</dd></div><
 </ol>
 </figure>
 
-<div class="callout"><b>What this enables:</b> Decouples the enterprise from restrictive on-premises hypervisor licensing, automates container autoscaling via Karpenter on modern Graviton processors, and establishes the plan for retiring the colocation datacenter cleanly.</div>
+<div class="callout"><b>What this enables:</b> A plan to leave on-premises hypervisor licensing, container autoscaling with Karpenter on Graviton, and a sequence for retiring the colocation datacenter.</div>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Assessment</div>
 <h2 id="overcoming-hypervisor-licensing-pressure-with-cloud-native-kubernetes">Overcoming hypervisor licensing pressure with cloud-native Kubernetes</h2>
-<p>Enterprise software providers maintaining on-premises hyperconverged infrastructure face severe economic and operational pressure: escalating virtualization licensing fees, physical hardware maintenance cycles (Dell servers, Fiber Channel SANs), and inflexible compute capacity that limits continuous integration (CI) testing throughput.</p>
-<p>As Lead Cloud Architect for this AWS Migration Acceleration Program (MAP) Assess engagement, the mission was to lead the technical discovery of the client's on-premises environment across their European headquarters and colocation datacenters, and architect a modern, cost-optimized target state on AWS centered on <b>Amazon EKS</b>.</p>
+<p>Software companies on on-premises hyperconverged infrastructure face rising virtualization licensing fees, hardware maintenance cycles (Dell servers, Fiber Channel SANs), and fixed compute capacity that limits continuous integration (CI) testing throughput.</p>
+<p>As Lead Cloud Architect for this AWS Migration Acceleration Program (MAP) Assess engagement, the work was to lead the technical discovery of the client's on-premises environment across their European headquarters and colocation datacenters, and design a lower-cost target state on AWS centered on <b>Amazon EKS</b>.</p>
 <details class="implementation-notes">
 <summary>Implementation notes</summary>
 <ul>
-<li><b>Kubernetes assessment framework:</b> To address gaps in standard hypervisor discovery, an in-depth Kubernetes assessment questionnaire was established spanning 33 architectural dimensions, covering pod resource <code>requests</code> and <code>limits</code>, ingress controllers, network policy enforcement, and Prometheus metrics retention.</li>
+<li><b>Kubernetes assessment framework:</b> To cover what hypervisor discovery misses, a Kubernetes assessment questionnaire was written spanning 33 architectural dimensions, covering pod resource <code>requests</code> and <code>limits</code>, ingress controllers, network policy enforcement, and Prometheus metrics retention.</li>
 <li><b>VPC CNI IP capacity planning:</b> Evaluated AWS VPC CNI behavior where secondary private IPs are assigned directly to pods. Designed secondary CIDR blocks (<code>100.64.0.0/16</code>) for pod networking to prevent private IPv4 address exhaustion in production subnets.</li>
 <li><b>Dynamic autoscaling with Karpenter:</b> Modeled replacing static on-premise Dell VxRail worker nodes with Amazon EKS using <b>Karpenter</b>. By combining Graviton (ARM64) for baseline microservices with auto-scaling EC2 Spot instances for ephemeral GitLab CI runners and QA probe test farms, the architecture projected over 25% compute cost savings.</li>
 <li><b>Persistent storage replatforming:</b> Analyzed stateful container workloads backed by Fiber Channel SAN and NFS shares. Defined clear replatforming pathways: moving transactional relational databases to <b>Amazon Aurora PostgreSQL</b>, shared developer file storage to <b>Amazon EFS</b> and <b>FSx for Windows</b>, and backup repositories to <b>AWS Backup</b> with automated S3 lifecycle tiering.</li>
@@ -226,23 +225,23 @@ establishes the plan for retiring the colocation datacenter cleanly.</dd></div><
 <h2 id="quantifying-vmware-cost-avoidance-and-datacenter-exit">Quantifying VMware cost avoidance and datacenter exit</h2>
 <p>The financial business case evaluated three core economic drivers:</p>
 <ol>
-<li><b>VMware Licensing Cost Avoidance:</b> Transitioning from VMware Tanzu to managed Amazon EKS eliminated substantial annual hypervisor core licensing fees.</li>
-<li><b>Hardware Refresh Avoidance:</b> Retiring Dell servers, rack storage, and SAN switches eliminated multi-million dollar capital expenditure (CapEx) hardware refresh commitments.</li>
-<li><b>Colocation Lease Elimination:</b> Decommissioning the colocation facility eliminated recurring power, cooling, rack space, and dedicated physical transit costs.</li>
+<li><b>VMware Licensing Cost Avoidance:</b> Moving from VMware Tanzu to managed Amazon EKS would remove the annual hypervisor core licensing fees.</li>
+<li><b>Hardware Refresh Avoidance:</b> Retiring Dell servers, rack storage, and SAN switches would avoid a multi-million-dollar hardware refresh (CapEx).</li>
+<li><b>Colocation Lease Elimination:</b> Decommissioning the colocation facility would remove recurring power, cooling, rack space, and dedicated physical transit costs.</li>
 </ol>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="section-eyebrow">Outcome</div>
-<h2 id="official-aws-map-customer-sign-off">Official AWS MAP customer sign-off</h2>
-<p>The assessment concluded with the formal delivery of the <b>Amazon EKS Target Architecture Blueprint</b>, the <b>Compute Right-Sizing &amp; Savings Plans Report</b>, and the <b>AWS MAP Customer Sign-Off Template</b>. The deliverables received executive approval from client leadership and AWS partner governance, clearing the gateway to begin the MAP Mobilize phase.</p>
+<h2 id="aws-map-customer-sign-off">AWS MAP customer sign-off</h2>
+<p>The assessment concluded with the formal delivery of the <b>Amazon EKS Target Architecture Blueprint</b>, the <b>Compute Right-Sizing &amp; Savings Plans Report</b>, and the <b>AWS MAP Customer Sign-Off Template</b>. Client leadership and AWS partner governance approved the deliverables, clearing the way to begin the MAP Mobilize phase.</p>
 </div>
 </section>
         </div>
         <aside class="cs-toc" aria-label="On this page">
           <p class="cs-toc-title">On this page</p>
-          <ol><li><a href="#assessing-vmware-tanzu-workloads-dell-vxrail-footprints-and-architecting-amazon-eks-target-states" title="Assessing VMware Tanzu workloads, Dell VxRail footprints, and architecting Amazon EKS target states">Kubernetes modernization</a></li><li><a href="#overcoming-hypervisor-licensing-pressure-with-cloud-native-kubernetes" title="Overcoming hypervisor licensing pressure with cloud-native Kubernetes">Assessment</a></li><li><a href="#current-state-vs-target-amazon-eks-platform" title="Current state vs. target Amazon EKS platform">Architecture</a></li><li><a href="#quantifying-vmware-cost-avoidance-and-datacenter-exit" title="Quantifying VMware cost avoidance and datacenter exit">FinOps &amp; TCO</a></li><li><a href="#official-aws-map-customer-sign-off" title="Official AWS MAP customer sign-off">Outcome</a></li></ol>
+          <ol><li><a href="#assessing-vmware-tanzu-workloads-dell-vxrail-footprints-and-architecting-amazon-eks-target-states" title="Assessing VMware Tanzu workloads, Dell VxRail footprints, and architecting Amazon EKS target states">Kubernetes modernization</a></li><li><a href="#overcoming-hypervisor-licensing-pressure-with-cloud-native-kubernetes" title="Overcoming hypervisor licensing pressure with cloud-native Kubernetes">Assessment</a></li><li><a href="#current-state-vs-target-amazon-eks-platform" title="Current state vs. target Amazon EKS platform">Architecture</a></li><li><a href="#quantifying-vmware-cost-avoidance-and-datacenter-exit" title="Quantifying VMware cost avoidance and datacenter exit">FinOps &amp; TCO</a></li><li><a href="#aws-map-customer-sign-off" title="AWS MAP customer sign-off">Outcome</a></li></ol>
         </aside>
       </div>
       <div class="wrap">
@@ -283,6 +282,7 @@ establishes the plan for retiring the colocation datacenter cleanly.</dd></div><
       <div class="wrap footer-nav">
         <nav aria-label="Footer">
           <a href="../../case-studies/index.html">Case studies</a>
+          <a href="../../writing/index.html">Writing</a>
           <a href="../../learning-paths/index.html">Learning paths</a>
           <a href="../../forward-deployed/index.html">How I work</a>
           <a href="../../index.html#background">Experience</a>

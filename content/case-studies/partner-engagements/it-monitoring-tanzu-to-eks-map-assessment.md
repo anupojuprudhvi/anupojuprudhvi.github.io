@@ -11,13 +11,13 @@ stack: [Amazon EKS, VMware Tanzu, Karpenter, AWS Transform, RVTools, Dell VxRail
 tags: [kubernetes, eks, tanzu, vmware, migration, map-assess, karpenter, finops]
 summary: An AWS MAP Assess evaluation for a European IT monitoring enterprise, transitioning VMware Tanzu Kubernetes to Amazon EKS with Karpenter and a TCO analysis.
 problem: |
-  A European enterprise IT infrastructure and network monitoring software leader operated
+  A European IT infrastructure and network monitoring software company operated
   its core commercial platforms, continuous integration runner fleets, and extensive QA test
   farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending
   hypervisor licensing price increases and substantial physical colocation datacenter lease
   overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment.
   The initiative required deep container-level discovery, VPC CNI IP capacity planning,
-  stateful data persistence mapping, and an audited 3-year TCO financial justification to validate
+  stateful data persistence mapping, and a 3-year TCO business case for
   a complete datacenter exit.
 solution: |
   Serving as Lead Cloud Architect, led the technical workload assessment and EKS
@@ -25,8 +25,8 @@ solution: |
   container resource requests/limits, network policies, and pod storage drivers. Designed the
   target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter
   with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored
-  the compute right-sizing report (projecting ≥ 25% compute savings) and official AWS MAP Customer
-  Sign-Off package.
+  the compute right-sizing report (projecting ≥ 25% compute savings) and the AWS MAP customer
+  sign-off package.
 flowLabel: VMware Tanzu to Amazon EKS migration assessment pipeline
 flow:
   - step: On-premise Tanzu & VxRail discovery
@@ -38,27 +38,25 @@ flow:
   - step: TCO modeling & MAP customer sign-off
     note: Calculating VMware licensing cost avoidance, colocation datacenter lease elimination, and delivering executive business case deliverables.
 enables: |
-  Decouples the enterprise from restrictive on-premises hypervisor licensing,
-  automates container autoscaling via Karpenter on modern Graviton processors, and
-  establishes the plan for retiring the colocation datacenter cleanly.
+  A plan to leave on-premises hypervisor licensing, container autoscaling with
+  Karpenter on Graviton, and a sequence for retiring the colocation datacenter.
 outcomes:
   - value: ≥ 25%
     label: Projected compute cost reduction via EKS right-sizing and Karpenter
   - value: 100%
     label: VMware Tanzu workloads mapped to cloud-native Amazon EKS
-  - value: Official
-    label: AWS MAP Customer Sign-Off package validated and delivered
+
 ---
 
 ## Assessment · Overcoming hypervisor licensing pressure with cloud-native Kubernetes
 
-Enterprise software providers maintaining on-premises hyperconverged infrastructure face severe economic and operational pressure: escalating virtualization licensing fees, physical hardware maintenance cycles (Dell servers, Fiber Channel SANs), and inflexible compute capacity that limits continuous integration (CI) testing throughput.
+Software companies on on-premises hyperconverged infrastructure face rising virtualization licensing fees, hardware maintenance cycles (Dell servers, Fiber Channel SANs), and fixed compute capacity that limits continuous integration (CI) testing throughput.
 
-As Lead Cloud Architect for this AWS Migration Acceleration Program (MAP) Assess engagement, the mission was to lead the technical discovery of the client's on-premises environment across their European headquarters and colocation datacenters, and architect a modern, cost-optimized target state on AWS centered on **Amazon EKS**.
+As Lead Cloud Architect for this AWS Migration Acceleration Program (MAP) Assess engagement, the work was to lead the technical discovery of the client's on-premises environment across their European headquarters and colocation datacenters, and design a lower-cost target state on AWS centered on **Amazon EKS**.
 
 ### Implementation notes
 
-- **Kubernetes assessment framework:** To address gaps in standard hypervisor discovery, an in-depth Kubernetes assessment questionnaire was established spanning 33 architectural dimensions, covering pod resource `requests` and `limits`, ingress controllers, network policy enforcement, and Prometheus metrics retention.
+- **Kubernetes assessment framework:** To cover what hypervisor discovery misses, a Kubernetes assessment questionnaire was written spanning 33 architectural dimensions, covering pod resource `requests` and `limits`, ingress controllers, network policy enforcement, and Prometheus metrics retention.
 - **VPC CNI IP capacity planning:** Evaluated AWS VPC CNI behavior where secondary private IPs are assigned directly to pods. Designed secondary CIDR blocks (`100.64.0.0/16`) for pod networking to prevent private IPv4 address exhaustion in production subnets.
 - **Dynamic autoscaling with Karpenter:** Modeled replacing static on-premise Dell VxRail worker nodes with Amazon EKS using **Karpenter**. By combining Graviton (ARM64) for baseline microservices with auto-scaling EC2 Spot instances for ephemeral GitLab CI runners and QA probe test farms, the architecture projected over 25% compute cost savings.
 - **Persistent storage replatforming:** Analyzed stateful container workloads backed by Fiber Channel SAN and NFS shares. Defined clear replatforming pathways: moving transactional relational databases to **Amazon Aurora PostgreSQL**, shared developer file storage to **Amazon EFS** and **FSx for Windows**, and backup repositories to **AWS Backup** with automated S3 lifecycle tiering.
@@ -80,10 +78,10 @@ The target state architecture transitioned physical hyperconverged hardware and 
 ## FinOps & TCO · Quantifying VMware cost avoidance and datacenter exit
 
 The financial business case evaluated three core economic drivers:
-1. **VMware Licensing Cost Avoidance:** Transitioning from VMware Tanzu to managed Amazon EKS eliminated substantial annual hypervisor core licensing fees.
-2. **Hardware Refresh Avoidance:** Retiring Dell servers, rack storage, and SAN switches eliminated multi-million dollar capital expenditure (CapEx) hardware refresh commitments.
-3. **Colocation Lease Elimination:** Decommissioning the colocation facility eliminated recurring power, cooling, rack space, and dedicated physical transit costs.
+1. **VMware Licensing Cost Avoidance:** Moving from VMware Tanzu to managed Amazon EKS would remove the annual hypervisor core licensing fees.
+2. **Hardware Refresh Avoidance:** Retiring Dell servers, rack storage, and SAN switches would avoid a multi-million-dollar hardware refresh (CapEx).
+3. **Colocation Lease Elimination:** Decommissioning the colocation facility would remove recurring power, cooling, rack space, and dedicated physical transit costs.
 
-## Outcome · Official AWS MAP customer sign-off
+## Outcome · AWS MAP customer sign-off
 
-The assessment concluded with the formal delivery of the **Amazon EKS Target Architecture Blueprint**, the **Compute Right-Sizing & Savings Plans Report**, and the **AWS MAP Customer Sign-Off Template**. The deliverables received executive approval from client leadership and AWS partner governance, clearing the gateway to begin the MAP Mobilize phase.
+The assessment concluded with the formal delivery of the **Amazon EKS Target Architecture Blueprint**, the **Compute Right-Sizing & Savings Plans Report**, and the **AWS MAP Customer Sign-Off Template**. Client leadership and AWS partner governance approved the deliverables, clearing the way to begin the MAP Mobilize phase.

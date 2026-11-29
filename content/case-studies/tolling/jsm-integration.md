@@ -7,7 +7,7 @@ heading: How a webhook reaches a private service
 project: tolling
 layer: Applications & integration
 order: 80
-stack: [API Gateway HTTP API, CloudFront, AWS WAF, Lambda authorizer, VPC Link, EKS, Secrets Manager]
+stack: [API Gateway HTTP API, CloudFront, AWS WAF, Lambda authorizer, VPC Link, Amazon EKS, AWS Secrets Manager]
 tags: [integration, security, api, webhooks, waf, authentication]
 summary: A layered, authenticated path from Jira Service Management into a private service, using CloudFront and a Lambda authorizer because simpler options don't work.
 problem: |

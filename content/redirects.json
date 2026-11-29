@@ -1,0 +1,27 @@
+[
+  {
+    "from": "case-studies/tolling/cloudtrail-tamper-protection.html",
+    "to": "case-studies/tolling/cloud-foundation.html#audit-evidence",
+    "title": "Audit evidence, in the cloud foundation case study"
+  },
+  {
+    "from": "case-studies/tolling/route53-shared-dns.html",
+    "to": "case-studies/tolling/cloud-foundation.html#dns",
+    "title": "DNS, in the cloud foundation case study"
+  },
+  {
+    "from": "case-studies/tolling/transit-gateway-hub-and-spoke.html",
+    "to": "case-studies/tolling/cloud-foundation.html#network",
+    "title": "Networking, in the cloud foundation case study"
+  },
+  {
+    "from": "case-studies/tolling/eks-ingress-incident-rca.html",
+    "to": "writing/eks-ingress-incident-five-checkpoints.html",
+    "title": "Five checkpoints for diagnosing an EKS ingress incident"
+  },
+  {
+    "from": "case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html",
+    "to": "writing/zoho-mail-to-microsoft-365-migration.html",
+    "title": "Moving business email from Zoho Mail to Microsoft 365 without losing mail"
+  }
+]

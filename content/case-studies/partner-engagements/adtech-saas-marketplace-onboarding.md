@@ -7,7 +7,7 @@ heading: Engineering cloud marketplace integration, automated onboarding, and mu
 project: partner-engagements
 layer: Applications & integration
 order: 40
-stack: [Google Cloud Marketplace, AWS, SaaS Integration, Webhooks, API Gateway, Cloud Functions]
+stack: [Google Cloud Marketplace, Pub/Sub, Cloud Functions, API Gateway, AWS]
 tags: [marketplace, saas, multi-cloud, adtech, commercialization, integration]
 summary: Getting an AdTech SaaS product listed and sold through a cloud marketplace: the buyer sign-up flow, usage-based billing, and checks after launch.
 problem: |
@@ -18,7 +18,7 @@ problem: |
   endpoints, requiring manual sales engineering intervention to provision accounts and
   reconcile invoices. Launching on enterprise cloud marketplaces required an automated
   integration blueprint, webhook subscription receivers, licensing entitlement
-  workflows, and a rigorous post-onboarding operational compliance checklist.
+  workflows, and a post-onboarding verification checklist.
 solution: |
   Authored the Architecture Initiation Blueprint and built the marketplace
   integration architecture connecting Cloud Marketplace procurement APIs to the SaaS
@@ -37,23 +37,19 @@ flow:
   - step: Post-onboarding verification
     note: Automated validation suite executes test purchases, verifies billing metering ingestion, and confirms cancel/downgrade workflows.
 enables: |
-  Makes buying easy through enterprise cloud marketplace catalogs,
-  reducing customer onboarding latency from days to minutes while ensuring 100%
-  accurate billing event reconciliation between cloud providers and SaaS accounting.
+  Customers can buy through their cloud marketplace, onboarding takes minutes
+  instead of days, and billing events reconcile between the cloud provider and the
+  SaaS accounting.
 outcomes:
-  - value: Zero-Touch
-    label: Automated marketplace checkout to active customer tenant provisioning
-  - value: Multi-Cloud
-    label: Reusable marketplace integration architecture across major cloud catalogs
   - value: < 5 Min
     label: Customer time-to-value from marketplace purchase to platform access
 ---
 
 ## Architecture · Engineering automated cloud marketplace integration
 
-For enterprise B2B SaaS companies, cloud marketplaces represent the fastest-growing commercial channel. Enterprise buyers increasingly mandate purchasing software through cloud marketplaces to draw down their pre-committed cloud spend commitments (EDP / Commitments).
+Many enterprise buyers prefer to buy software through a cloud marketplace, because the purchase counts against their committed cloud spend.
 
-However, listing an enterprise SaaS product on a cloud marketplace requires substantial infrastructure and API integration:
+Listing a SaaS product there takes three pieces of integration:
 1. **Procurement Gateway:** Handling the buyer checkout redirect, extracting authorization tokens, and validating cloud buyer identity.
 2. **Subscription Lifecycle Webhooks:** Ingesting asynchronous events from the cloud provider (Subscription Created, Plan Upgraded, Suspended, or Cancelled) and synchronizing platform entitlements in real time.
 3. **Usage Metering Pipeline:** Ingesting and submitting granular dimension usage metrics (e.g. ad impressions processed, monthly active seats) to the cloud marketplace metering service for accurate consolidated billing.
@@ -92,4 +88,4 @@ However, listing an enterprise SaaS product on a cloud marketplace requires subs
 
 ## Outcome · Accelerated commercial launch
 
-The structured architecture blueprint and onboarding checklists transformed an ad-hoc, manual provisioning process into a fully automated, certified cloud marketplace integration. The product was listed for sale without issues, enabling enterprise sales teams to close deals through cloud provider enterprise agreements with zero engineering friction.
+The architecture blueprint and onboarding checklists replaced a manual provisioning process with an automated marketplace integration. The product was listed for sale without issues, and enterprise customers can buy it through their cloud provider agreements without engineering involvement.
