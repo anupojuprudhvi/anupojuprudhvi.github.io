@@ -5,7 +5,7 @@
  *
  *   node scripts/check-links.mjs      (exit 1 if any link is broken)
  *
- * Runs weekly in CI (.github/workflows/links.yml), not on every push, so a
+ * Runs weekly in CI (.github/workflows/check-external-links.yml), not on every push, so a
  * third-party outage never blocks a deploy.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";

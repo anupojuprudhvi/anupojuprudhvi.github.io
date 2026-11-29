@@ -1,4 +1,4 @@
-name: External links
+name: Check external links
 
 # Links to other sites rot on their own schedule, so they're checked weekly
 # rather than on every push (a third-party outage should never block a deploy).

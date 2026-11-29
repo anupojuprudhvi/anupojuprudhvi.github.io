@@ -31,7 +31,7 @@ its `container` job.
 
 ## CI and deployment
 
-`.github/workflows/build-check.yml` (**Build & Deploy**) is triggered manually on demand via `workflow_dispatch`:
+`.github/workflows/deploy.yml` (**Build & Deploy**) is triggered manually on demand via `workflow_dispatch`:
 
 - **build** — generated-output drift check, generator and preview-server tests,
   the full browser suite (page screenshots are skipped in CI), then
@@ -46,7 +46,7 @@ its `container` job.
   Publishing the staged folder also keeps `content/`, `scripts/`, and repo docs
   off the public site.
 
-`.github/workflows/links.yml` checks every external link weekly
+`.github/workflows/check-external-links.yml` checks every external link weekly
 (`npm run links`); a failed run emails the repository owner. Dependabot proposes
 monthly updates for actions, npm packages and Docker images.
 
@@ -161,7 +161,7 @@ The scripts use installed Chrome or Edge on Windows. Elsewhere, run
 `npx playwright install chromium` first, or set `BROWSER_PATH` to a browser
 executable.
 
-CI runs `.github/workflows/build-check.yml` on every push to main and pull request.
+CI runs `.github/workflows/deploy.yml` when it is started manually.
 It compares the committed output with the source, then runs the build regression
 and browser suites. It fails if a case study was edited without rebuilding.
 

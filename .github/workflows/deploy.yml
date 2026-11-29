@@ -1,7 +1,7 @@
 name: Build & Deploy
 
-# Manual trigger only (workflow_dispatch). Automatic push/pull_request triggers
-# are disabled so builds and deployments run only on demand.
+# Run by hand (Actions > Build & Deploy > Run workflow). Nothing runs on push, so
+# builds and deployments happen only on demand. Only runs on main deploy.
 on:
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -34,10 +34,7 @@ jobs:
       # Local hooks cannot see commits made by cloud agent sessions, so CI is the backstop
       # for the "no agent attribution" rule (workspace AGENTS.md section 5, rule 1).
       - name: Check commit messages for agent attribution
-        run: node scripts/check-commit-messages.mjs "$BASE_SHA" "$HEAD_SHA"
-        env:
-          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/check-commit-messages.mjs
 
       # Backstop for the pre-commit hook (which --no-verify can skip). Client names come
       # from the CONFIDENTIAL_TERMS repository secret; without it, only AWS account

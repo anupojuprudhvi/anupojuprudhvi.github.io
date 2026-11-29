@@ -1,6 +1,6 @@
 #!/bin/sh
 # Full test run inside the "tests" container (see Dockerfile / docker-compose.yml).
-# Same checks as .github/workflows/build-check.yml, plus a check of the running
+# Same checks as .github/workflows/deploy.yml, plus a check of the running
 # nginx container when SITE_URL is set.
 set -eu
 
