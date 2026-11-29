@@ -8,7 +8,7 @@
  * Runs weekly in CI (.github/workflows/check-external-links.yml), not on every push, so a
  * third-party outage never blocks a deploy.
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { SITE } from "./lib/render.mjs";
 
@@ -25,7 +25,8 @@ const pages = (dir) =>
     return statSync(p).isDirectory() ? pages(p) : p.endsWith(".html") ? [p] : [];
   });
 const files = ["index.html", "404.html", "privacy.html"].map((f) => join(ROOT, f))
-  .concat(pages(join(ROOT, "case-studies")), pages(join(ROOT, "learning-paths")));
+  .concat(["case-studies", "learning-paths", "forward-deployed", "writing"]
+    .map((dir) => join(ROOT, dir)).filter((dir) => existsSync(dir)).flatMap((dir) => pages(dir)));
 
 const links = new Map(); // url → first page that uses it
 for (const file of files) {
