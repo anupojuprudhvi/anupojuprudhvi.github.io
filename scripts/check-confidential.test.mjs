@@ -75,6 +75,9 @@ test("hooks scan whole commit messages and every outgoing commit", () => {
     git("add", "note.md");
     git("commit", "-qm", "add note");
     assert.equal(push(), 0);
+    assert.equal(check("--push", "HEAD", "0".repeat(40), "refs/heads/feat/acme-rollout"), 1);
+    git("tag", "-a", "v1", "-m", "for Acme");
+    assert.equal(check("--push", "v1", "0".repeat(40), "refs/tags/v1"), 1);
     fs.writeFileSync(path.join(dir, "note.md"), "for Acme\n");
     git("commit", "-qam", "edit note");
     fs.writeFileSync(path.join(dir, "note.md"), "clean\n");

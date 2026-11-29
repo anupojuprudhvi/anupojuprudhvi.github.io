@@ -1,8 +1,8 @@
 #!/bin/sh
-# Scans every commit about to leave this machine. Fast-forward merges, rebases and
-# commits made elsewhere never ran the commit hooks, so this is where they are checked.
-while read -r _ local_sha _ remote_sha; do
+# Scans what is about to leave this machine: ref names, tag messages, and every commit
+# no remote has yet (fast-forward merges and rebases never ran the commit hooks).
+while read -r _ local_sha remote_ref remote_sha; do
   case "$local_sha" in *[!0]*) ;; *) continue ;; esac # deleting a branch sends nothing
-  node scripts/check-confidential.mjs --push "$local_sha" "$remote_sha" </dev/null || exit 1
+  node scripts/check-confidential.mjs --push "$local_sha" "$remote_sha" "$remote_ref" </dev/null || exit 1
   node scripts/check-commit-messages.mjs "$remote_sha" "$local_sha" </dev/null || exit 1
 done

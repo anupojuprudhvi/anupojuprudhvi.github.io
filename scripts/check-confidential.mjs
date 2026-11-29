@@ -4,7 +4,7 @@
 //   node scripts/check-confidential.mjs --staged   what the next commit contains (pre-commit hook)
 //   node scripts/check-confidential.mjs --changed  everything that differs from HEAD (agent gate)
 //   node scripts/check-confidential.mjs --message <file>        a commit message (commit-msg hook)
-//   node scripts/check-confidential.mjs --push <local> <remote> every outgoing commit (pre-push hook)
+//   node scripts/check-confidential.mjs --push <local> <remote> [ref]  outgoing commits, ref name, tag message (pre-push hook)
 //
 // Client names come from the git-ignored .confidential-terms file (one per line, # comments)
 // or the CONFIDENTIAL_TERMS environment variable (newline or comma separated). They must never
@@ -118,6 +118,11 @@ export function main(argv = process.argv.slice(2), env = process.env) {
   // The whole message, "#" lines included: `git commit -m` keeps them.
   if (mode === "--message") scanMessage("commit message", readFileSync(argv[1], "utf8"));
   for (const file of files) scanFile(file, file, contentOf(mode, file));
+  if (mode === "--push") {
+    if (argv[3]) scanMessage("ref name", argv[3]);
+    if (git("cat-file", "-t", argv[1]).toString("utf8").trim() === "tag")
+      scanMessage("tag message", git("cat-file", "-p", argv[1]).toString("utf8"));
+  }
   // Each commit on its own: a name added and removed again would still be published.
   for (const sha of commits) {
     const short = sha.slice(0, 10);
