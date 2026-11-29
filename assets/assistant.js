@@ -564,9 +564,7 @@
     });
     backdrop.querySelector("#askTabSearch").addEventListener("click", () => setMode("search"));
     backdrop.querySelector("#askTabMessage").addEventListener("click", () => setMode("message"));
-    backdrop.querySelector("#askSwitchToMessage").addEventListener("click", () => {
-      setMode("message", backdrop.querySelector("#askInput").value.trim());
-    });
+    backdrop.querySelector("#askSwitchToMessage").addEventListener("click", () => setMode("message"));
     backdrop.querySelector("#askResults").addEventListener("click", (e) => {
       if (e.target.closest(".ask-empty-switch")) {
         setMode("message", backdrop.querySelector("#askInput").value.trim());

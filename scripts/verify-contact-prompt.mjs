@@ -76,5 +76,17 @@ async function verifyContactSend(browser, base) {
       if (requests) assert.equal(sent[0].email, 'visitor@example.com');
     } finally { await context.close(); }
   }
-  console.log('PASS: contact form success, failure, and spam trap.');
+  // A search that found results is not attached to a message.
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + '/');
+    await page.keyboard.press('Control+k');
+    await page.locator('#askInput').fill('aws');
+    await page.locator('.ask-hit').first().waitFor();
+    await page.locator('#askSwitchToMessage').click();
+    await page.locator('#askMsgName').waitFor();
+    assert.doesNotMatch(await page.locator('#askMsgBody').textContent(), /No luck|aws/);
+  } finally { await context.close(); }
+  console.log('PASS: contact form success, failure, spam trap, and search privacy.');
 }
