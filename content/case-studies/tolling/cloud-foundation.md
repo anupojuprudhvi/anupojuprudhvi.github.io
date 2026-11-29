@@ -9,7 +9,7 @@ order: 10
 stack: [Terraform, AWS Organizations, Transit Gateway, AWS Network Firewall, Route 53, AWS CloudTrail, AWS KMS, GitHub Actions]
 tags: [governance, networking, dns, audit, security, terraform, cicd, multi-account]
 summary: A four-layer landing zone with one hub-and-spoke network, shared DNS, and protected audit logs, plus a CI/CD pipeline where an unintended apply is structurally impossible.
-scripts: [tgw-diagram.js]
+scripts: [diagram-player.js, tgw-diagram.js]
 outcomes:
   - value: 40+
     label: AWS accounts under one consistent governance and security model

@@ -4,9 +4,6 @@
 (function () {
   "use strict";
   /* Transit Gateway traffic-flow animation */
-  var reduceMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var HUB = { x: 360, y: 175 };
   var DEFAULT_CAPTION =
     "Click <b>Show traffic flow</b> to follow a public request in through the edge, and see how it’s then distributed like any other hub-routed traffic.";
@@ -77,86 +74,11 @@
         "If the primary hub is unavailable, routing shifts to the <b>DR region’s</b> standby hub instead.",
     },
   ];
-  var playBtn = document.getElementById("tgwPlayBtn");
-  var pulse = document.getElementById("hubPulse");
-  var tgwCaption = document.getElementById("hubCaption");
-  var tgwPlaying = false;
-
-  function resetTgw() {
-    document.querySelectorAll(".hub-line").forEach(function (l) {
-      l.classList.remove("active");
-    });
-    document.querySelectorAll(".hub-node").forEach(function (n) {
-      n.classList.remove("active");
-    });
-    pulse.style.opacity = 0;
-  }
-
-  function animatePulse(fromX, fromY, toX, toY, duration, cb) {
-    pulse.setAttribute("cx", fromX);
-    pulse.setAttribute("cy", fromY);
-    if (reduceMotion) {
-      pulse.setAttribute("cx", toX);
-      pulse.setAttribute("cy", toY);
-      cb();
-      return;
-    }
-    var t0 = null;
-    pulse.style.opacity = 1;
-    function frame(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min((ts - t0) / duration, 1);
-      pulse.setAttribute("cx", fromX + (toX - fromX) * p);
-      pulse.setAttribute("cy", fromY + (toY - fromY) * p);
-      if (p < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        cb();
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function playTraffic() {
-    if (tgwPlaying) return;
-    tgwPlaying = true;
-    resetTgw();
-    var i = 0;
-    function nextStep() {
-      if (i >= steps.length) {
-        tgwPlaying = false;
-        resetTgw();
-        tgwCaption.innerHTML = DEFAULT_CAPTION;
-        return;
-      }
-      var s = steps[i];
-      document.getElementById(s.line).classList.add("active");
-      s.nodes.forEach(function (id) {
-        document.getElementById(id).classList.add("active");
-      });
-      tgwCaption.innerHTML = s.caption;
-      animatePulse(
-        s.from.x,
-        s.from.y,
-        s.to.x,
-        s.to.y,
-        reduceMotion ? 1 : 550,
-        function () {
-          setTimeout(
-            function () {
-              document.getElementById(s.line).classList.remove("active");
-              s.nodes.forEach(function (id) {
-                document.getElementById(id).classList.remove("active");
-              });
-              i++;
-              nextStep();
-            },
-            reduceMotion ? 250 : 500,
-          );
-        },
-      );
-    }
-    nextStep();
-  }
-  playBtn.addEventListener("click", playTraffic);
+  window.playDiagram({
+    button: "tgwPlayBtn",
+    pulse: "hubPulse",
+    caption: "hubCaption",
+    rest: DEFAULT_CAPTION,
+    steps: steps,
+  });
 })();

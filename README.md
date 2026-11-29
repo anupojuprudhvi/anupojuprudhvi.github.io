@@ -114,7 +114,7 @@ study gets the default for its `layer`; set `motif:` in front matter to choose
 another. Playbook tracks set `motif` in `content/learning-paths/tracks.json`.
 
 To attach a diagram script, drop it in `assets/` and reference it:
-`scripts: [tgw-diagram.js]`.
+`scripts: [diagram-player.js, tgw-diagram.js]`.
 
 Telecom, healthcare, and tolling remain separate project folders. Add a case
 study to the appropriate folder; its project list, library entry, layer filter,

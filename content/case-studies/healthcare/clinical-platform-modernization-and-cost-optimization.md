@@ -15,7 +15,7 @@ role: Application modernization & cost-aware infrastructure design
 scope: Clinical monolith decomposition + cross-engagement cost work
 closingText: I'm happy to go deeper on any part of this: the service decomposition, the analytics decoupling, or the cost-modeling approach.
 scaffold: false
-scripts: [cache-diagram.js]
+scripts: [diagram-player.js, cache-diagram.js]
 ---
 
 <section>
