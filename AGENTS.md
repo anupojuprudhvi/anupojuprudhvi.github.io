@@ -49,8 +49,11 @@ including generated output, metadata, alt text, and file paths.
 - **Before every commit**, run `npm run confidential -- --staged`. The
   `.githooks/pre-commit` hook runs the same scan and blocks the commit on any
   match. Never bypass it with `--no-verify`, `-n`, or by changing `core.hooksPath`.
-- **Before every push**, `.githooks/pre-push` scans the files and message of each
-  outgoing commit, including fast-forward merges and commits made elsewhere.
+- **Before every push**, `.githooks/pre-push` scans the ref name, any tag message,
+  and the files and message of each commit no remote has yet, including fast-forward
+  merges. Commits already on GitHub (made there or by a cloud agent) skip the hooks;
+  CI's scan of the current files, using the `CONFIDENTIAL_TERMS` secret, covers
+  their files but not their history or messages.
 - **Before declaring any case study, use case, or content change complete**,
   run `npm run confidential -- --changed` and the full validation in step 5 of the
   workflow. A task is not complete until both pass. Report the scan result in the
