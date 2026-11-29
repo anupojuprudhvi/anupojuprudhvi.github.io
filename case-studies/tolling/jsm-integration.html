@@ -97,46 +97,32 @@
     <path class="m-line" d="M26 50 C 50 50, 50 90, 72 90 M26 90 H72 M26 130 C 50 130, 50 90, 72 90 M156 90 H184" />
     <g class="m-packets"><circle class="m-pk" r="2.4"><animateMotion dur="1.6s" begin="-0.2s" repeatCount="indefinite"><mpath href="#mQ1" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="1.3s" begin="-0.9s" repeatCount="indefinite"><mpath href="#mQ2" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="1.7s" begin="-0.5s" repeatCount="indefinite"><mpath href="#mQ3" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="0.9s" begin="-0.3s" repeatCount="indefinite"><mpath href="#mQ4" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="0.9s" begin="-0.75s" repeatCount="indefinite"><mpath href="#mQ4" /></animateMotion></circle></g>
     <circle class="m-node" cx="20" cy="50" r="6" /><circle class="m-node" cx="20" cy="90" r="6" /><circle class="m-node" cx="20" cy="130" r="6" />
-    <text x="20" y="160">SOURCES</text>
+    <text class="m-start" x="6" y="160">SOURCES</text>
     <text x="114" y="64">QUEUE</text>
     <rect class="m-node" x="72" y="72" width="84" height="36" rx="4" />
     <rect class="m-cell ms-c1" x="76" y="76" width="12" height="28" rx="2" /><rect class="m-cell ms-c2" x="92" y="76" width="12" height="28" rx="2" />
     <rect class="m-cell ms-c3" x="108" y="76" width="12" height="28" rx="2" /><rect class="m-cell ms-c4" x="124" y="76" width="12" height="28" rx="2" />
     <rect class="m-cell ms-c5" x="140" y="76" width="12" height="28" rx="2" />
     <rect class="m-node m-hub" x="184" y="68" width="48" height="44" rx="5" /><text class="m-hot m-big" x="208" y="96">λ</text>
-    <text x="208" y="130">PROCESS</text>
+    <text class="m-end" x="238" y="130">PROCESS</text>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Tolling Infrastructure</div>
             <div><b>Capability</b><br />Applications &amp; integration</div>
-            <div><b>Stack</b><br />API Gateway HTTP API · CloudFront · AWS WAF · Lambda authorizer · VPC Link · Amazon EKS · AWS Secrets Manager</div>
-            <div><b>Tags</b><br />integration · security · api · webhooks · waf · authentication</div>
-            <div><b>Reading time</b><br />5 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-16">16 Sep 2026</time></div>
+            <div><b>Reading time</b><br />5 min</div>
+            <div class="meta-wide"><b>Stack</b><br />API Gateway HTTP API · CloudFront · AWS WAF · Lambda authorizer · VPC Link · Amazon EKS · AWS Secrets Manager</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>Jira Service Management and Jira Automation needed to deliver webhook events
-into an internal service running on EKS. That service has no authentication
-logic of its own: it was built to process business logic from traffic it
-could already trust.
+<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>Jira Service Management and Jira Automation needed to deliver webhook events into an internal service running on EKS.</dd></div><div><dt>Approach</dt><dd>A layered perimeter where each stage rejects a different class of request: edge filtering at CloudFront, a Lambda authorizer that verifies the signature cryptographically, and a private VPC Link into the internal load balancer.</dd></div><div><dt>What this enables</dt><dd>Service-management events reach a private application workflow through an authenticated boundary, with nothing behind the edge exposed to the internet and no authentication code required in the backend service.</dd></div></dl>
 
-So the entry point had to do all of it: be publicly reachable, because the
-events come from a SaaS product; verify the request signature and expiry; and
-never expose the load balancer or the pods behind it. Getting any one of
-those wrong makes the other two irrelevant. The design should not be read as
-a complete replay-prevention system: replay handling remains an application
-concern unless a nonce or event-id strategy is added.</dd></div><div><dt>Approach</dt><dd>A layered perimeter where each stage rejects a different class of request:
-edge filtering at CloudFront, a Lambda authorizer that verifies the signature
-cryptographically, and a private VPC Link into the internal load balancer.
-
-Two of those pieces are not design preferences. CloudFront and the Lambda are
-both there because of specific AWS platform limits, covered below: which is
-also why the architecture is documented rather than just built.</dd></div><div><dt>What this enables</dt><dd>Service-management events reach a private application workflow through an
-authenticated boundary, with nothing behind the edge exposed to the internet
-and no authentication code required in the backend service.</dd></div></dl></div></section>
-
+</div>
+</section>
       <div class="cs-body has-toc">
         <div class="cs-main">
 <section>

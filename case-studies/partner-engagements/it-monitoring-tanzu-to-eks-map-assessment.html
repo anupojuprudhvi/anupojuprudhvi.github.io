@@ -108,34 +108,22 @@
           <div class="meta">
             <div><b>Project</b><br />Cloud Migration Engagements</div>
             <div><b>Capability</b><br />Migration &amp; strategy</div>
-            <div><b>Stack</b><br />Amazon EKS · VMware Tanzu · Karpenter · AWS Transform · RVTools · Dell VxRail · AWS MAP</div>
-            <div><b>Tags</b><br />kubernetes · eks · tanzu · vmware · migration · map-assess · karpenter · finops</div>
-            <div><b>Reading time</b><br />3 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
+            <div><b>Reading time</b><br />3 min</div>
+            <div class="meta-wide"><b>Stack</b><br />Amazon EKS · VMware Tanzu · Karpenter · AWS Transform · RVTools · Dell VxRail · AWS MAP</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A European IT infrastructure and network monitoring software company operated
-its core commercial platforms, continuous integration runner fleets, and extensive QA test
-farms across on-premises Dell VxRail clusters running VMware Tanzu. Facing impending
-hypervisor licensing price increases and substantial physical colocation datacenter lease
-overheads, the organization initiated an AWS Migration Acceleration Program (MAP) assessment.
-The initiative required deep container-level discovery, VPC CNI IP capacity planning,
-stateful data persistence mapping, and a 3-year TCO business case for
-a complete datacenter exit.</dd></div><div><dt>Approach</dt><dd>Serving as Lead Cloud Architect, led the technical workload assessment and EKS
-target state architecture. Built a 33-question evaluation matrix spanning
-container resource requests/limits, network policies, and pod storage drivers. Designed the
-target AWS platform transitioning VMware Tanzu workloads to Amazon EKS using Karpenter
-with AWS Graviton and Spot instances, mapped relational databases to Amazon Aurora, and authored
-the compute right-sizing report (projecting ≥ 25% compute savings) and the AWS MAP customer
-sign-off package.</dd></div><div><dt>What this enables</dt><dd>A plan to leave on-premises hypervisor licensing, container autoscaling with
-Karpenter on Graviton, and a sequence for retiring the colocation datacenter.</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>A European IT infrastructure and network monitoring software company operated its core commercial platforms, continuous integration runner fleets, and extensive QA test farms across on-premises Dell VxRail clusters running VMware Tanzu.</dd></div><div><dt>Approach</dt><dd>Serving as Lead Cloud Architect, led the technical workload assessment and EKS target state architecture.</dd></div><div><dt>What this enables</dt><dd>A plan to leave on-premises hypervisor licensing, container autoscaling with Karpenter on Graviton, and a sequence for retiring the colocation datacenter.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">≥ 25%</div><div class="txt">Projected compute cost reduction via EKS right-sizing and Karpenter</div></div>
 <div class="outcome"><div class="num">100%</div><div class="txt">VMware Tanzu workloads mapped to cloud-native Amazon EKS</div></div>
+</div>
 </div>
 </div>
 </section>
@@ -248,8 +236,8 @@ Karpenter on Graviton, and a sequence for retiring the colocation datacenter.</d
         <section class="related-links" aria-label="Learn the concepts behind this">
           <h2>Learn the concepts behind this</h2>
           <ul>
-            <li><a href="../../learning-paths/kubernetes-operations/10-kubernetes-on-eks.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 10</span><strong>Kubernetes on Amazon EKS: What AWS Runs, and What Changes</strong><small>Everything from the core concepts still applies on EKS. What changes is who runs the control plane, where pod IP addresses come from, how you sign in, and how traffic gets in from the internet. This module maps each of those, then walks through a small EKS lab you can create and delete.</small></a></li>
-            <li><a href="../../learning-paths/kubernetes-operations/17-scaling-requests-and-cost.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 17</span><strong>Scaling Without Surprises: Requests, Autoscaling &amp; Cost</strong><small>Why resource requests drive almost everything in an EKS cluster (scheduling, autoscaling, and the bill), how pod and node autoscaling work together, and how to keep scale-down safe.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/10-kubernetes-on-eks.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 10</span><strong>Kubernetes on Amazon EKS: What AWS Runs, and What Changes</strong><small>Everything from the core concepts still applies on EKS. What changes is who runs the control plane, where pod IP addresses come from, how you sign in, and how traffic gets in from the internet. This module maps each of those, then walks through a small EKS lab you can create and delete.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/17-scaling-requests-and-cost.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 17</span><strong>Scaling Without Surprises: Requests, Autoscaling &amp; Cost</strong><small>Why resource requests drive almost everything in an EKS cluster (scheduling, autoscaling, and the bill), how pod and node autoscaling work together, and how to keep scale-down safe.</small></a></li>
           </ul>
         </section>
       </div>

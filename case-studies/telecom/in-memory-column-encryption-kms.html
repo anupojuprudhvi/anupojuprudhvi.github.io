@@ -98,21 +98,25 @@
     <path class="m-node m-hub m-shackle" d="M108 80 V68 A12 12 0 0 1 132 68 V80" />
     <rect class="m-node m-hub" x="98" y="80" width="44" height="34" rx="4" />
     <circle class="m-keyhole" cx="120" cy="95" r="3.5" />
-    <text class="m-muted" x="40" y="118">PLAINTEXT</text><text class="m-hot" x="200" y="118">ENCRYPTED</text>
+    <text class="m-muted m-start" x="4" y="118">PLAINTEXT</text><text class="m-hot m-end" x="236" y="118">ENCRYPTED</text>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Telecom &amp; Secure Communications</div>
             <div><b>Capability</b><br />Networking &amp; security</div>
-            <div><b>Stack</b><br />AWS KMS · C · Linux shared memory · systemd · PostgreSQL</div>
-            <div><b>Tags</b><br />security · encryption · kms · legacy-modernization · key-management</div>
-            <div><b>Reading time</b><br />3 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
+            <div><b>Reading time</b><br />3 min</div>
+            <div class="meta-wide"><b>Stack</b><br />AWS KMS · C · Linux shared memory · systemd · PostgreSQL</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>The platform's field-encryption service depended on a legacy key provider, coupling database modernization to a separate security integration.</dd></div><div><dt>Approach</dt><dd>Change the key-unwrapping provider while preserving the caller contract, and validate compatibility with existing encrypted data.</dd></div></dl></div></section>
+<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>The platform's field-encryption service depended on a legacy key provider, coupling database modernization to a separate security integration.</dd></div><div><dt>Approach</dt><dd>Change the key-unwrapping provider while preserving the caller contract, and validate compatibility with existing encrypted data.</dd></div></dl>
 
+</div>
+</section>
       <div class="cs-body has-toc">
         <div class="cs-main">
 

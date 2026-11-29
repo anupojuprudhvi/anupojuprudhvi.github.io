@@ -293,35 +293,46 @@ ${para(d.solution)}
 ${flowBlock(d)}`;
 }
 
-/** Short orientation drawn only from existing case-study metadata. */
-function caseOverview(d) {
-  const firstSentence = value => String(value || '').trim().match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim() || String(value || '').trim();
-  const items = [
-    ['Problem', firstSentence(d.problem)],
-    ['Approach', firstSentence(d.solution)],
-    ['My contribution', d.role],
-    ['What this enables', firstSentence(d.enables)],
-  ].filter(([, value]) => value);
-  if (items.length < 2) return '';
-  return '<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl>' + items.map(([label, value]) => '<div><dt>' + esc(label) + '</dt><dd>' + inline(value) + '</dd></div>').join('') + '</dl></div></section>';
+/**
+ * First sentence of a front-matter block. YAML block scalars keep their line
+ * breaks, so whitespace is folded first; a stop after a common abbreviation
+ * ("e.g.", "vs.") does not end the sentence.
+ */
+export function firstSentence(value) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  return text.match(/^.*?(?<!\b(?:e\.g|i\.e|vs|etc|approx|incl))[.!?](?=\s|$)/)?.[0] || text;
 }
 
-/** Headline results use only outcomes already recorded in the source. */
-function keyResults(d) {
-  if (!Array.isArray(d.outcomes) || !d.outcomes.length) return "";
-  return `<section class="key-results" aria-labelledby="keyResultsTitle">
-<div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
-${d.outcomes
-  .map(
-    (o) =>
-      `<div class="outcome"><div class="num">${esc(
-        o.value,
-      )}</div><div class="txt">${esc(o.label)}</div></div>`,
-  )
+/**
+ * The one summary block under a case-study hero: a sentence each for the
+ * problem, the approach and what it enables, then the headline results.
+ * Everything comes from the study's own front matter, so it never says more
+ * than the page does. Role sits in the hero facts, so it is not repeated.
+ */
+function caseSummary(d) {
+  const glance = [
+    ["Problem", firstSentence(d.problem)],
+    ["Approach", firstSentence(d.solution)],
+    ["What this enables", firstSentence(d.enables)],
+  ].filter(([, value]) => value);
+  const outcomes = Array.isArray(d.outcomes) ? d.outcomes : [];
+  const showGlance = glance.length >= 2;
+  if (!showGlance && !outcomes.length) return "";
+  const results = outcomes.length
+    ? `<div class="key-results">
+${showGlance ? `<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>` : ""}
+<div class="outcomes"${showGlance ? ` aria-labelledby="keyResultsTitle"` : ""}>
+${outcomes
+  .map((o) => `<div class="outcome"><div class="num">${esc(o.value)}</div><div class="txt">${esc(o.label)}</div></div>`)
   .join("\n")}
 </div>
+</div>`
+    : "";
+  return `<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">${showGlance ? "At a glance" : "Key results"}</h2>
+${showGlance ? `<dl class="glance">${glance.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${inline(value)}</dd></div>`).join("")}</dl>` : ""}
+${results}
 </div>
 </section>`;
 }
@@ -394,19 +405,18 @@ export function page(d, bodyHtml, { up, url, prev, next, docs = [], learning = [
     ? readingMinutes(bodyHtml, d.problem || "", d.solution || "", d.intro || "")
     : 0;
 
+  // Short facts sit on one row; role, scope and stack get a full-width row.
+  // Tags stay in the JSON-LD keywords: as a visible list they were raw slugs.
   const metaBits = [
     isStudy && d.projectName && `<div><b>Project</b><br />${esc(d.projectName)}</div>`,
-    d.role && `<div><b>Role</b><br />${esc(d.role)}</div>`,
-    d.scope && `<div><b>Scope</b><br />${esc(d.scope)}</div>`,
     d.layer && `<div><b>Capability</b><br />${esc(d.layer)}</div>`,
-    Array.isArray(d.stack) && d.stack.length
-      ? `<div><b>Stack</b><br />${d.stack.map(esc).join(" · ")}</div>`
-      : "",
-    Array.isArray(d.tags) && d.tags.length
-      ? `<div><b>Tags</b><br />${d.tags.map(esc).join(" · ")}</div>`
-      : "",
-    minutes ? `<div><b>Reading time</b><br />${minutes} min</div>` : "",
     isStudy && d.date && `<div><b>${d.updated ? "Updated" : "Published"}</b><br />${timeTag(d.updated || d.date)}</div>`,
+    minutes ? `<div><b>Reading time</b><br />${minutes} min</div>` : "",
+    d.role && `<div class="meta-half"><b>Role</b><br />${esc(d.role)}</div>`,
+    d.scope && `<div class="meta-half"><b>Scope</b><br />${esc(d.scope)}</div>`,
+    Array.isArray(d.stack) && d.stack.length
+      ? `<div class="meta-wide"><b>Stack</b><br />${d.stack.map(esc).join(" · ")}</div>`
+      : "",
   ]
     .filter(Boolean)
     .join("\n            ");
@@ -536,8 +546,7 @@ ${siteTopNav({ up, active: "case-studies" })}
           </div>` : ""}
         </div>
       </header>
-${isStudy ? caseOverview(d) : ""}
-${keyResults(d)}
+${isStudy ? caseSummary(d) : ""}
       <div class="cs-body${tocHtml ? " has-toc" : ""}">
         <div class="cs-main">
 ${sectionsHtml}
@@ -668,7 +677,7 @@ ${siteTopNav({ up: "../", active: "case-studies" })}
       <section class="uc-head">
         <div class="wrap">
           <p class="eyebrow">Case study library</p>
-          <h1>How the difficult parts were solved.</h1>
+          <h1>Browse the work by industry, capability, or tool.</h1>
           <p class="uc-lede">
             Project case studies from enterprise AWS delivery — each one written
             up with the context, constraint, approach, and trade-offs. Start with

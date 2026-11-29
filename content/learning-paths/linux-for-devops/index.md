@@ -1,5 +1,5 @@
 ---
-title: Linux for DevOps: From First Terminal to On-Call Troubleshooting
+title: Linux for DevOps: from first terminal to on-call troubleshooting
 date: 2026-10-01
 track: linux-for-devops
 summary: A hands-on Linux path for new graduates and associate engineers. Start with your first hour on a server, learn how Linux works underneath, then practise diagnosing the faults that show up on call. Every module ends with a break-fix lab on a throwaway VM.
@@ -322,4 +322,4 @@ Real incidents from a production platform on RHEL 8 servers in AWS, written up a
 
 ## Next · Where this track leads
 
-Finished the capstone? The [Kubernetes from Zero to Production on Amazon EKS](../kubernetes-operations/index.html) track builds directly on Parts 2 to 4: pods are the processes and cgroups from Modules 08, 09, and 16, and cluster networking relies on the routing, DNS, and connection tracking from Modules 11, 12, and 19.
+Finished the capstone? The [Kubernetes from zero to production on Amazon EKS](../kubernetes-operations/index.html) track builds directly on Parts 2 to 4: pods are the processes and cgroups from Modules 08, 09, and 16, and cluster networking relies on the routing, DNS, and connection tracking from Modules 11, 12, and 19.

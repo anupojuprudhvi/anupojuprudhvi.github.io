@@ -353,3 +353,11 @@ test("commit-message check flags agent attribution and nothing else", async () =
     "fix: handle co-author names in the byline component",
   ]) assert(!findAttribution(ok), `should allow: ${JSON.stringify(ok)}`);
 });
+
+test("case-study summaries take the first sentence across wrapped lines", async () => {
+  const { firstSentence } = await import("./lib/render.mjs");
+  assert.equal(firstSentence("Billing records stopped\n  arriving. The consumers looked healthy."), "Billing records stopped arriving.");
+  assert.equal(firstSentence("Keys moved (e.g. to KMS) safely. Then more."), "Keys moved (e.g. to KMS) safely.");
+  assert.equal(firstSentence("No full stop here"), "No full stop here");
+  assert.equal(firstSentence(undefined), "");
+});

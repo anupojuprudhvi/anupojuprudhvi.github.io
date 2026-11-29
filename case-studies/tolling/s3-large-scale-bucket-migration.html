@@ -108,21 +108,23 @@
           <div class="meta">
             <div><b>Project</b><br />Tolling Infrastructure</div>
             <div><b>Capability</b><br />Data &amp; storage</div>
-            <div><b>Stack</b><br />Amazon S3 · AWS CLI · s5cmd · Amazon EC2 · AWS Data Pipeline · Bash</div>
-            <div><b>Tags</b><br />s3 · migration · performance · storage · concurrency · cost · aws</div>
-            <div><b>Reading time</b><br />4 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-24">24 Sep 2026</time></div>
+            <div><b>Reading time</b><br />4 min</div>
+            <div class="meta-wide"><b>Stack</b><br />Amazon S3 · AWS CLI · s5cmd · Amazon EC2 · AWS Data Pipeline · Bash</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A bucket reorganization required moving 225 GB of data between two S3 buckets.</dd></div><div><dt>Approach</dt><dd>Rather than spinning up expensive one-off migration infrastructure or accepting an 8-hour window, the transfer was run directly from an existing EC2 instance in <code>us-east-1</code> (the same region as both buckets) using <code>s5cmd</code>, a Go-based parallel S3 client, tuned to 128 concurrent workers.</dd></div><div><dt>What this enables</dt><dd>A repeatable high-throughput migration pattern for high-object-count S3 datasets that eliminates API request latency without provisioned data-transfer infrastructure or inter-region bandwidth costs.</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>A bucket reorganization required moving 225 GB of data between two S3 buckets.</dd></div><div><dt>Approach</dt><dd>Rather than spinning up expensive one-off migration infrastructure or accepting an 8-hour window, the transfer was run directly from an existing EC2 instance in <code>us-east-1</code> (the same region as both buckets) using <code>s5cmd</code>, a Go-based parallel S3 client, tuned to 128 concurrent workers.</dd></div><div><dt>What this enables</dt><dd>A repeatable high-throughput migration pattern for high-object-count S3 datasets that eliminates API request latency without provisioned data-transfer infrastructure or inter-region bandwidth costs.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">54 min</div><div class="txt">Total migration time for 1.48M objects, down from an estimated 8+ hours (~9x speedup)</div></div>
 <div class="outcome"><div class="num">Zero</div><div class="txt">Additional infrastructure charges by using an existing in-region EC2 instance</div></div>
 <div class="outcome"><div class="num">100%</div><div class="txt">Parity verified across all 1.48 million object counts and checksums with zero transfer errors</div></div>
+</div>
 </div>
 </div>
 </section>

@@ -444,8 +444,8 @@
       "cdn"
     ],
     "url": "case-studies/healthcare/zero-public-ingress-network-security.html",
-    "problem": "As a platform handling Protected Health Information (PHI) under HIPAA, every application server, Kubernetes worker node, analytics engine, and database needed to be reachable by engineers for operations and by patients/clinicians for the product itself (without either path creating a direct public attack surface into the environments actually holding patient data.",
-    "solution": "A network design with two entirely separate front doors: patient- and clinician-facing traffic reaches the platform only through a CDN and web application firewall in front of the public application tier, while engineering and administrative access to every private subnet goes through mutual-TLS VPN endpoints scoped per environment) and no compute or database resource in either path carries a public IPv4 address."
+    "problem": "As a platform handling Protected Health Information (PHI) under HIPAA, every application server, Kubernetes worker node, analytics engine, and database needed to be reachable by engineers for operations and by patients/clinicians for the product itself, without either path creating a direct public attack surface into the environments actually holding patient data.",
+    "solution": "A network design with two entirely separate front doors: patient- and clinician-facing traffic reaches the platform only through a CDN and web application firewall in front of the public application tier, while engineering and administrative access to every private subnet goes through mutual-TLS VPN endpoints scoped per environment, and no compute or database resource in either path carries a public IPv4 address."
   },
   {
     "title": "CI/CD delivery pipeline for a regulated healthcare platform",
@@ -645,7 +645,7 @@
       "aws"
     ],
     "url": "case-studies/enterprise-infrastructure/oracle-rac-cluster-on-aws.html",
-    "problem": "A large education-services platform ran its core academic and financial operations (registrations, fee processing, and examination results) on a database tier that had to absorb extreme, predictable concurrency spikes (an exam-results release could multiply load by an order of magnitude in minutes) without downtime or throttling. Oracle RAC is the standard answer for active-active database high availability, but RAC has traditionally required shared-SAN block storage that AWS doesn't provide natively (EBS volumes attach to one instance at a time.",
+    "problem": "A large education-services platform ran its core academic and financial operations (registrations, fee processing, and examination results) on a database tier that had to absorb extreme, predictable concurrency spikes (an exam-results release could multiply load by an order of magnitude in minutes) without downtime or throttling. Oracle RAC is the standard answer for active-active database high availability, but RAC has traditionally required shared-SAN block storage that AWS doesn't provide natively: EBS volumes attach to one instance at a time.",
     "solution": "A 21+ node active-active Oracle RAC cluster on AWS EC2, using a software-defined clustered storage layer (FlashGrid) to emulate shared-SAN semantics across independently-attached EBS volumes, with tuned ASM diskgroups, provisioned-IOPS storage, and kernel-level I/O tuning to hit sub-2ms latency under load."
   },
   {
@@ -673,7 +673,7 @@
       "cost-optimization"
     ],
     "url": "case-studies/enterprise-infrastructure/hybrid-object-storage-platform.html",
-    "problem": "The organization's footprint was hybrid in practice, not just on paper (production compute in AWS, enterprise virtualization in an on-prem data center running VMware, and a private OpenStack cloud, each with its own block storage and no shared way to store unstructured data: ERP file attachments, database dumps, and system backups. Every environment's storage was siloed, expensive to scale, and reachable only through whatever tooling that specific platform supported) there was no common access pattern across all three.",
+    "problem": "The organization's footprint was hybrid in practice, not just on paper: production compute in AWS, enterprise virtualization in an on-prem data center running VMware, and a private OpenStack cloud, each with its own block storage and no shared way to store unstructured data (ERP file attachments, database dumps, and system backups). Every environment's storage was siloed, expensive to scale, and reachable only through whatever tooling that specific platform supported, so there was no common access pattern across all three.",
     "solution": "A distributed, S3-compatible object storage platform (MinIO) deployed behind an Nginx TLS reverse proxy, reachable via the same S3 API from all three environments, with automated Restic-encrypted backup pipelines and AWS S3 Glacier lifecycle tiering for long-term retention."
   },
   {
@@ -700,8 +700,8 @@
       "automation"
     ],
     "url": "case-studies/enterprise-infrastructure/mail-disaster-recovery-automation.html",
-    "problem": "Enterprise email ran as a single EC2-hosted instance handling a high volume of daily communications across administrative offices, campuses, and external partners (a real single point of failure. Recovering from an instance impairment meant a manual sequence of reassigning the elastic IP, locating and reattaching the data volume, remounting it, and restarting services by hand, which took four to eight hours end to end. On top of that, missing email-authentication records meant a meaningful share of outbound mail was being flagged as spam before it ever reached recipients.",
-    "solution": "A single Bash script that automates the entire failover sequence end to end) instance metadata lookup, elastic IP reassociation, EBS volume attachment with a polling wait loop, filesystem mount (including NVMe device-mapping for newer instance types), and a service restart (plus a tiered S3 backup pipeline and full SPF/DKIM/DMARC DNS hardening."
+    "problem": "Enterprise email ran as a single EC2-hosted instance handling a high volume of daily communications across administrative offices, campuses, and external partners: a real single point of failure. Recovering from an instance impairment meant a manual sequence of reassigning the elastic IP, locating and reattaching the data volume, remounting it, and restarting services by hand, which took four to eight hours end to end. On top of that, missing email-authentication records meant a meaningful share of outbound mail was being flagged as spam before it ever reached recipients.",
+    "solution": "A single Bash script that automates the entire failover sequence end to end: instance metadata lookup, elastic IP reassociation, EBS volume attachment with a polling wait loop, filesystem mount (including NVMe device-mapping for newer instance types), and a service restart, plus a tiered S3 backup pipeline and full SPF/DKIM/DMARC DNS hardening."
   },
   {
     "title": "Building a multi-domain Apache Iceberg lakehouse on AWS",

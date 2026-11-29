@@ -64,8 +64,8 @@ Running both patterns against the same database meant they competed directly: a 
 
 ### Implementation notes
 
-- **The flow-management layer is the only thing that talks to both sides.** Device-facing ingestion and the OLAP store are decoupled by this layer, so either side can change independently (a new device family or a new dashboard doesn't require touching the other.
-- **The OLAP store was chosen specifically for the access pattern, not for general-purpose analytics.** A distributed, real-time, column-oriented store is a deliberate choice for high-concurrency, low-latency aggregation over a data warehouse built for large batch queries) the requirement was interactive dashboard response times across thousands of concurrently-active patients, not nightly reporting.
+- **The flow-management layer is the only thing that talks to both sides.** Device-facing ingestion and the OLAP store are decoupled by this layer, so either side can change independently: a new device family or a new dashboard doesn't require touching the other.
+- **The OLAP store was chosen specifically for the access pattern, not for general-purpose analytics.** A distributed, real-time, column-oriented store is a deliberate choice for high-concurrency, low-latency aggregation over a data warehouse built for large batch queries. The requirement was interactive dashboard response times across thousands of concurrently-active patients, not nightly reporting.
 - **Every hop between pipeline stages authenticates with mutual TLS**, so a compromised or misconfigured client can't inject or read telemetry mid-pipeline even from inside the private network.
 
 ### Result

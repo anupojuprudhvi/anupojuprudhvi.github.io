@@ -63,7 +63,7 @@ The orchestrator ran outside the two service nodes. Its responsibilities include
                 />
 
                 <g class="hub-node" id="fn-0">
-                  <rect x="20" y="65" width="160" height="60" rx="10" />
+                  <rect x="27" y="65" width="146" height="60" rx="10" />
                   <text x="100" y="90" text-anchor="middle" font-weight="600">
                     Alarm fires
                   </text>
@@ -72,7 +72,7 @@ The orchestrator ran outside the two service nodes. Its responsibilities include
                   </text>
                 </g>
                 <g class="hub-node center" id="fn-1">
-                  <rect x="175" y="65" width="160" height="60" rx="10" />
+                  <rect x="182" y="65" width="146" height="60" rx="10" />
                   <text x="255" y="86" text-anchor="middle" font-weight="600">
                     Acquire lock
                   </text>
@@ -81,7 +81,7 @@ The orchestrator ran outside the two service nodes. Its responsibilities include
                   </text>
                 </g>
                 <g class="hub-node" id="fn-2">
-                  <rect x="330" y="65" width="160" height="60" rx="10" />
+                  <rect x="337" y="65" width="146" height="60" rx="10" />
                   <text x="410" y="86" text-anchor="middle" font-weight="600">
                     Move VIP interface
                   </text>
@@ -90,7 +90,7 @@ The orchestrator ran outside the two service nodes. Its responsibilities include
                   </text>
                 </g>
                 <g class="hub-node" id="fn-3">
-                  <rect x="485" y="65" width="160" height="60" rx="10" />
+                  <rect x="495" y="65" width="139" height="60" rx="10" />
                   <text x="565" y="86" text-anchor="middle" font-weight="600">
                     Promote &amp; validate
                   </text>
@@ -99,7 +99,7 @@ The orchestrator ran outside the two service nodes. Its responsibilities include
                   </text>
                 </g>
                 <g class="hub-node danger" id="fn-4">
-                  <rect x="640" y="65" width="60" height="60" rx="10" />
+                  <rect x="639" y="65" width="62" height="60" rx="10" />
                   <text
                     x="670"
                     y="86"

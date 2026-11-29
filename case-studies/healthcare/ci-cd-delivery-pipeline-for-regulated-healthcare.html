@@ -92,41 +92,37 @@
             <svg class="motif motif-pipeline" viewBox="0 0 240 180" width="240" height="180" aria-hidden="true" focusable="false">
     <text class="m-start m-muted" x="4" y="40">git push → main</text>
     <path class="m-line" d="M52 88 H66 M114 88 H128 M176 88 H190" />
-    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text x="28" y="91">COMMIT</text>
-    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text x="90" y="91">PLAN</text>
-    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text x="152" y="91">TEST</text>
-    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text x="214" y="91">DEPLOY</text>
+    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="28" y="91">COMMIT</text>
+    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="90" y="91">PLAN</text>
+    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="152" y="91">TEST</text>
+    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="214" y="91">DEPLOY</text>
     <rect class="m-track" x="4" y="128" width="234" height="3" rx="1.5" />
     <rect class="m-bar" x="4" y="128" width="234" height="3" rx="1.5" />
-    <text class="m-state mp-done" x="214" y="150">✓ LIVE</text>
+    <text class="m-state mp-done m-end" x="236" y="150">✓ LIVE</text>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Healthcare &amp; Cost Architecture</div>
-            <div><b>Role</b><br />CI/CD &amp; delivery engineering</div>
-            <div><b>Scope</b><br />Multi-service Jenkins pipeline design and branch promotion policy</div>
             <div><b>Capability</b><br />Platform &amp; delivery</div>
-            <div><b>Stack</b><br />Jenkins · Bitbucket · Amazon ECR · Amazon EKS</div>
-            <div><b>Tags</b><br />ci-cd · devops · jenkins · delivery-engineering</div>
-            <div><b>Reading time</b><br />3 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-18">18 Sep 2026</time></div>
+            <div><b>Reading time</b><br />3 min</div>
+            <div class="meta-half"><b>Role</b><br />CI/CD &amp; delivery engineering</div>
+            <div class="meta-half"><b>Scope</b><br />Multi-service Jenkins pipeline design and branch promotion policy</div>
+            <div class="meta-wide"><b>Stack</b><br />Jenkins · Bitbucket · Amazon ECR · Amazon EKS</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>Every microservice needed a repeatable path from a developer's commit to a running container in
-the right environment, with enough process around it to satisfy change control for a HIPAA
-platform: without that process turning into a manual runbook that only one or two engineers
-knew how to execute correctly under pressure.</dd></div><div><dt>Approach</dt><dd>A GitFlow branching model where the branch itself determines the target environment, driving
-Jenkins declarative pipelines that compile, test, containerize, and promote each service through
-Development, QA, Staging, and Production with an explicit approval gate before anything reaches
-a live clinical environment.</dd></div><div><dt>My contribution</dt><dd>CI/CD &amp; delivery engineering</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>Every microservice needed a repeatable path from a developer's commit to a running container in the right environment, with enough process around it to satisfy change control for a HIPAA platform: without that process turning into a manual runbook that only one or two engineers knew how to execute correctly under pressure.</dd></div><div><dt>Approach</dt><dd>A GitFlow branching model where the branch itself determines the target environment, driving Jenkins declarative pipelines that compile, test, containerize, and promote each service through Development, QA, Staging, and Production with an explicit approval gate before anything reaches a live clinical environment.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">4hrs → &lt;5min</div><div class="txt">Deployment lead time, from commit-ready build to running in the target environment</div></div>
 <div class="outcome"><div class="num">5</div><div class="txt">Independently deployable services on the same pipeline pattern</div></div>
 <div class="outcome"><div class="num">4</div><div class="txt">Promotion gates from a feature branch to a live production deployment</div></div>
+</div>
 </div>
 </div>
 </section>
@@ -192,8 +188,8 @@ aws ecr get-login-password --region &lt;region&gt; \
         <section class="related-links" aria-label="Learn the concepts behind this">
           <h2>Learn the concepts behind this</h2>
           <ul>
-            <li><a href="../../learning-paths/kubernetes-operations/15-container-delivery-to-eks.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 15</span><strong>Container Delivery: Build, Tag, Push, Promote</strong><small>Build an image once and promote that exact image to each environment, using immutable tags and digests, plus the registry login detail that only breaks once a pipeline, not a person, runs the command.</small></a></li>
-            <li><a href="../../learning-paths/kubernetes-operations/16-gitops-with-argo-cd.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 16</span><strong>GitOps with Argo CD: Git as the Source of Truth</strong><small>Letting Argo CD keep each cluster matching what's in Git, so a deploy is a reviewed pull request, drift gets fixed automatically, and rolling back means reverting a commit.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/15-container-delivery-to-eks.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 15</span><strong>Container Delivery: Build, Tag, Push, Promote</strong><small>Build an image once and promote that exact image to each environment, using immutable tags and digests, plus the registry login detail that only breaks once a pipeline, not a person, runs the command.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/16-gitops-with-argo-cd.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 16</span><strong>GitOps with Argo CD: Git as the Source of Truth</strong><small>Letting Argo CD keep each cluster matching what's in Git, so a deploy is a reviewed pull request, drift gets fixed automatically, and rolling back means reverting a commit.</small></a></li>
           </ul>
         </section>
       </div>

@@ -1,5 +1,5 @@
 ---
-title: Enterprise Cloud Migration · Assess, Mobilize & Modernize
+title: Enterprise cloud migration · Assess, Mobilize, and Modernize
 date: 2026-09-17
 updated: 2026-10-06
 track: migration-journey

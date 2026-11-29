@@ -110,15 +110,19 @@
           <div class="meta">
             <div><b>Project</b><br />Telecom &amp; Secure Communications</div>
             <div><b>Capability</b><br />Resilience &amp; DR</div>
-            <div><b>Stack</b><br />AWS Lambda · DynamoDB · CloudWatch · AWS Systems Manager · Amazon EC2 · Elastic Network Interfaces</div>
-            <div><b>Tags</b><br />failover · licensing · eni · recovery · orchestration</div>
-            <div><b>Reading time</b><br />3 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
+            <div><b>Reading time</b><br />3 min</div>
+            <div class="meta-wide"><b>Stack</b><br />AWS Lambda · DynamoDB · CloudWatch · AWS Systems Manager · Amazon EC2 · Elastic Network Interfaces</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>Manual recovery and licenses tied to network identity made instance replacement a service-level problem rather than a simple infrastructure action.</dd></div><div><dt>Approach</dt><dd>Coordinate recovery through an external orchestrator and retain licensed identity on a persistent secondary network interface.</dd></div></dl></div></section>
+<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>Manual recovery and licenses tied to network identity made instance replacement a service-level problem rather than a simple infrastructure action.</dd></div><div><dt>Approach</dt><dd>Coordinate recovery through an external orchestrator and retain licensed identity on a persistent secondary network interface.</dd></div></dl>
 
+</div>
+</section>
       <div class="cs-body has-toc">
         <div class="cs-main">
 
@@ -175,7 +179,7 @@
                 />
 
                 <g class="hub-node" id="fn-0">
-                  <rect x="20" y="65" width="160" height="60" rx="10" />
+                  <rect x="27" y="65" width="146" height="60" rx="10" />
                   <text x="100" y="90" text-anchor="middle" font-weight="600">
                     Alarm fires
                   </text>
@@ -184,7 +188,7 @@
                   </text>
                 </g>
                 <g class="hub-node center" id="fn-1">
-                  <rect x="175" y="65" width="160" height="60" rx="10" />
+                  <rect x="182" y="65" width="146" height="60" rx="10" />
                   <text x="255" y="86" text-anchor="middle" font-weight="600">
                     Acquire lock
                   </text>
@@ -193,7 +197,7 @@
                   </text>
                 </g>
                 <g class="hub-node" id="fn-2">
-                  <rect x="330" y="65" width="160" height="60" rx="10" />
+                  <rect x="337" y="65" width="146" height="60" rx="10" />
                   <text x="410" y="86" text-anchor="middle" font-weight="600">
                     Move VIP interface
                   </text>
@@ -202,7 +206,7 @@
                   </text>
                 </g>
                 <g class="hub-node" id="fn-3">
-                  <rect x="485" y="65" width="160" height="60" rx="10" />
+                  <rect x="495" y="65" width="139" height="60" rx="10" />
                   <text x="565" y="86" text-anchor="middle" font-weight="600">
                     Promote &amp; validate
                   </text>
@@ -211,7 +215,7 @@
                   </text>
                 </g>
                 <g class="hub-node danger" id="fn-4">
-                  <rect x="640" y="65" width="60" height="60" rx="10" />
+                  <rect x="639" y="65" width="62" height="60" rx="10" />
                   <text
                     x="670"
                     y="86"

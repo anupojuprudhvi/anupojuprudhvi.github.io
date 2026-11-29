@@ -161,7 +161,7 @@ outcomes:
                   height="265"
                   rx="14"
                 />
-                <text class="hub-group-label" x="90" y="42">
+                <text class="hub-group-label at-start" x="12" y="42">
                   GOVERNANCE &amp; COMPLIANCE
                 </text>
                 <rect
@@ -172,7 +172,7 @@ outcomes:
                   height="360"
                   rx="14"
                 />
-                <text class="hub-group-label" x="630" y="-27">
+                <text class="hub-group-label at-end" x="708" y="-27">
                   WORKLOAD ACCOUNTS
                 </text>
 

@@ -325,58 +325,6 @@ nav.topnav {
   z-index: 1;
 }
 
-/* Drawn on the 1440px design grid and centred, so it lines up with the
-   1160px content column at any desktop width; hidden where the layout
-   reflows and the gaps it uses disappear (below 1280px the right-hand
-   DR node would be clipped). */
-.hub-net {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  margin-left: -720px;
-  opacity: 0.75;
-}
-@media (max-width: 1279px) {
-  .hub-net {
-    display: none;
-  }
-}
-/* Below 1280px the background network has nowhere to go, so the same diagram
-   (same classes, same failover cycle) sits under the hero buttons instead. */
-.hub-net-compact {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  height: auto;
-  margin-top: 36px;
-}
-@media (min-width: 1280px) {
-  .hub-net-compact {
-    display: none;
-  }
-}
-/* On phones the drawing would push the stats and case studies a full screen
-   further down; the interactive architecture panel below it stays. */
-@media (max-width: 640px) {
-  .hub-net-compact {
-    display: none;
-  }
-}
-.pk {
-  fill: var(--accent);
-}
-.hub-node rect {
-  fill: var(--bg);
-  stroke: var(--border);
-  stroke-width: 1;
-}
-.hub-node text {
-  fill: var(--text-muted);
-  font: 600 var(--font-xs)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: 0.12em;
-  text-anchor: middle;
-}
-
 .hero-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -683,10 +631,6 @@ footer {
 @media (min-width: 1500px) {
   .hero {
     padding-top: 110px;
-  }
-  /* Follow the content down by the extra 24px of padding. */
-  .hub-net {
-    top: 24px;
   }
 }
 @media (min-width: 1600px) {
@@ -1496,11 +1440,13 @@ section.band { background: var(--bg-raised); }
 .background-grid .experience-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 20px 0 0; font-size: var(--font-xs); line-height: 1.6; }
 .role { position: relative; border-left: 2px solid var(--border); padding-left: 22px; }
 .role::before { content: ''; position: absolute; left: -5px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.case-overview { padding: 28px 0; border-bottom: 1px solid var(--border); }
-.case-overview h2 { margin-bottom: 20px; font-size: var(--font-lg); }
-.case-overview dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin: 0; }
-.case-overview dt { margin-bottom: 8px; color: var(--accent); font-weight: 650; }
-.case-overview dd { margin: 0; color: var(--text-body); line-height: 1.7; }
+/* One summary block under a case-study hero: three sentences, then results. */
+.case-overview { padding: 36px 0 40px; border-bottom: 1px solid var(--border); }
+.case-overview h2 { margin: 0 0 20px; font-size: var(--font-lg); }
+.deepdive main .case-overview dl.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 40px; max-width: none; margin: 0; }
+.case-overview dl > div { padding-top: 14px; border-top: 1px solid var(--border); }
+.case-overview dt { margin-bottom: 6px; color: var(--text-muted); font-size: var(--font-xs); font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+.case-overview dd { margin: 0; color: var(--text-body); line-height: 1.65; }
 .diagram-expand { display: block; width: fit-content; margin: 12px 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--accent); font: inherit; font-size: var(--font-xs); cursor: pointer; }
 .diagram-viewer { width: min(1100px, 94vw); max-width: 94vw; max-height: 90vh; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
 .diagram-viewer::backdrop { background: #000b; }
@@ -1526,7 +1472,7 @@ body:not(.deepdive) #credentials { content-visibility: visible; }
   .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
   .stat:nth-child(even) { padding-right: 0; }
   .stat strong { font-size: var(--font-lg); }
-  .case-overview dl { grid-template-columns: 1fr; }
+  .deepdive main .case-overview dl.glance { grid-template-columns: 1fr; gap: 20px; }
   .diagram-viewer { padding: 16px; }
 }
 @media (max-width: 479px) {
@@ -1896,7 +1842,7 @@ nav.topnav {
 .expertise-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 48px;
+  gap: 0 36px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1945,17 +1891,17 @@ nav.topnav {
 .capability-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin: auto 0 0;
   padding: 6px 0 0;
   list-style: none;
 }
 .capability-tools a {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 3px 9px;
   border: 1px solid var(--border);
   border-radius: var(--radius-round);
-  font-size: var(--font-xs);
+  font-size: 0.8125rem;
   color: var(--text-body);
   text-decoration: none;
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -1963,6 +1909,19 @@ nav.topnav {
 .capability-tools a:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+/* Line the six cards up: each card's title, text, result, and tools share
+   rows with its neighbours, so results sit level whatever the text length. */
+@supports (grid-template-rows: subgrid) {
+  .capability-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 14px;
+  }
+  .capability-tools {
+    align-self: end;
+  }
 }
 
 /* Selected work: three featured cards, then an index of engagements. */
@@ -2068,6 +2027,7 @@ nav.topnav {
 }
 .motif-thumb .m-start { text-anchor: start; }
 .motif-thumb .m-end { text-anchor: end; }
+.motif-thumb .m-tight { letter-spacing: 0; }
 .motif-thumb .m-big { font-size: 18px; }
 .motif-thumb .m-hot,
 .motif-thumb .m-state { fill: var(--accent); }
@@ -2736,6 +2696,44 @@ footer {
   .portfolio-home .closing h2 {
     font-size: 2.125rem;
   }
+  /* Phones: the same sections with less scrolling. The decorative card
+     illustrations and spare spacing go; every heading, line of text, result,
+     and link stays. */
+  .portfolio-home main > section {
+    padding: 56px 0;
+  }
+  .portfolio-home .section-head {
+    margin-bottom: 28px;
+  }
+  .capability-card {
+    padding: 24px 0 28px;
+  }
+  .recent-card-visual {
+    display: none;
+  }
+  .recent-card-meta {
+    margin-top: 20px;
+  }
+  .recent-card-cta {
+    margin-bottom: 20px;
+    padding-top: 14px;
+  }
+  .portfolio-home .case {
+    padding: 20px 0;
+  }
+  .habits li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 20px 0 22px;
+  }
+  .habits li::before {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 1.375rem;
+  }
+  .portfolio-home .change-flow {
+    margin-top: 40px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .recent-card-link,
@@ -2748,8 +2746,22 @@ footer {
 
 /* ------------------------------------------- How I work (forward-deployed) */
 .fde-hub-hero h1 {
-  max-width: 15ch;
-  font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+  max-width: 21ch;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.04;
+}
+/* Headline above, the one-paragraph summary under it at reading width,
+   instead of a four-line headline beside a short paragraph. */
+.fde-hub-head {
+  display: block;
+  margin-bottom: 40px;
+}
+.fde-hub-head .fde-intro-p {
+  max-width: 40rem;
+  margin-top: 24px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-body);
 }
 .fde-hub-hero h1 em {
   color: var(--accent);

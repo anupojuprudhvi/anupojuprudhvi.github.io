@@ -97,30 +97,34 @@
     <path class="m-line" d="M26 50 C 50 50, 50 90, 72 90 M26 90 H72 M26 130 C 50 130, 50 90, 72 90 M156 90 H184" />
     <g class="m-packets"><circle class="m-pk" r="2.4"><animateMotion dur="1.6s" begin="-0.2s" repeatCount="indefinite"><mpath href="#mQ1" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="1.3s" begin="-0.9s" repeatCount="indefinite"><mpath href="#mQ2" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="1.7s" begin="-0.5s" repeatCount="indefinite"><mpath href="#mQ3" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="0.9s" begin="-0.3s" repeatCount="indefinite"><mpath href="#mQ4" /></animateMotion></circle><circle class="m-pk" r="2.4"><animateMotion dur="0.9s" begin="-0.75s" repeatCount="indefinite"><mpath href="#mQ4" /></animateMotion></circle></g>
     <circle class="m-node" cx="20" cy="50" r="6" /><circle class="m-node" cx="20" cy="90" r="6" /><circle class="m-node" cx="20" cy="130" r="6" />
-    <text x="20" y="160">SOURCES</text>
+    <text class="m-start" x="6" y="160">SOURCES</text>
     <text x="114" y="64">QUEUE</text>
     <rect class="m-node" x="72" y="72" width="84" height="36" rx="4" />
     <rect class="m-cell ms-c1" x="76" y="76" width="12" height="28" rx="2" /><rect class="m-cell ms-c2" x="92" y="76" width="12" height="28" rx="2" />
     <rect class="m-cell ms-c3" x="108" y="76" width="12" height="28" rx="2" /><rect class="m-cell ms-c4" x="124" y="76" width="12" height="28" rx="2" />
     <rect class="m-cell ms-c5" x="140" y="76" width="12" height="28" rx="2" />
     <rect class="m-node m-hub" x="184" y="68" width="48" height="44" rx="5" /><text class="m-hot m-big" x="208" y="96">λ</text>
-    <text x="208" y="130">PROCESS</text>
+    <text class="m-end" x="238" y="130">PROCESS</text>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Healthcare &amp; Cost Architecture</div>
-            <div><b>Role</b><br />Application modernization &amp; cost-aware infrastructure design</div>
-            <div><b>Scope</b><br />Clinical monolith decomposition + cross-engagement cost work</div>
             <div><b>Capability</b><br />Applications &amp; integration</div>
-            <div><b>Stack</b><br />Amazon EKS · RDS · ElastiCache · CloudFront</div>
-            <div><b>Tags</b><br />finops · modernization · kubernetes · caching · analytics</div>
-            <div><b>Reading time</b><br />4 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-16">16 Sep 2026</time></div>
+            <div><b>Reading time</b><br />4 min</div>
+            <div class="meta-half"><b>Role</b><br />Application modernization &amp; cost-aware infrastructure design</div>
+            <div class="meta-half"><b>Scope</b><br />Clinical monolith decomposition + cross-engagement cost work</div>
+            <div class="meta-wide"><b>Stack</b><br />Amazon EKS · RDS · ElastiCache · CloudFront</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>An on-premise clinical platform past the scaling limits of fixed hardware, where heavy reporting queries competed with real-time device ingestion on the same database.</dd></div><div><dt>Approach</dt><dd>Containerized microservices on managed Kubernetes, an in-memory caching layer, and a streaming analytics pipeline so dashboards never touch the operational database.</dd></div><div><dt>My contribution</dt><dd>Application modernization &amp; cost-aware infrastructure design</dd></div></dl></div></section>
+<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>An on-premise clinical platform past the scaling limits of fixed hardware, where heavy reporting queries competed with real-time device ingestion on the same database.</dd></div><div><dt>Approach</dt><dd>Containerized microservices on managed Kubernetes, an in-memory caching layer, and a streaming analytics pipeline so dashboards never touch the operational database.</dd></div></dl>
 
+</div>
+</section>
       <div class="cs-body has-toc">
         <div class="cs-main">
 
@@ -430,9 +434,9 @@
         <section class="related-links" aria-label="Learn the concepts behind this">
           <h2>Learn the concepts behind this</h2>
           <ul>
-            <li><a href="../../learning-paths/kubernetes-operations/05-pods-deployments-and-rollouts.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 05</span><strong>Pods, Deployments &amp; Rollouts: How Your App Actually Runs</strong><small>The objects you'll write every day. Pods wrap your containers, Deployments keep the right number running and replace them safely, and probes tell Kubernetes when a container is really ready. Plus configuration, and a rolling update step by step.</small></a></li>
-            <li><a href="../../learning-paths/kubernetes-operations/10-kubernetes-on-eks.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 10</span><strong>Kubernetes on Amazon EKS: What AWS Runs, and What Changes</strong><small>Everything from the core concepts still applies on EKS. What changes is who runs the control plane, where pod IP addresses come from, how you sign in, and how traffic gets in from the internet. This module maps each of those, then walks through a small EKS lab you can create and delete.</small></a></li>
-            <li><a href="../../learning-paths/kubernetes-operations/17-scaling-requests-and-cost.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 17</span><strong>Scaling Without Surprises: Requests, Autoscaling &amp; Cost</strong><small>Why resource requests drive almost everything in an EKS cluster (scheduling, autoscaling, and the bill), how pod and node autoscaling work together, and how to keep scale-down safe.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/05-pods-deployments-and-rollouts.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 05</span><strong>Pods, Deployments &amp; Rollouts: How Your App Actually Runs</strong><small>The objects you'll write every day. Pods wrap your containers, Deployments keep the right number running and replace them safely, and probes tell Kubernetes when a container is really ready. Plus configuration, and a rolling update step by step.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/10-kubernetes-on-eks.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 10</span><strong>Kubernetes on Amazon EKS: What AWS Runs, and What Changes</strong><small>Everything from the core concepts still applies on EKS. What changes is who runs the control plane, where pod IP addresses come from, how you sign in, and how traffic gets in from the internet. This module maps each of those, then walks through a small EKS lab you can create and delete.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/17-scaling-requests-and-cost.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 17</span><strong>Scaling Without Surprises: Requests, Autoscaling &amp; Cost</strong><small>Why resource requests drive almost everything in an EKS cluster (scheduling, autoscaling, and the bill), how pod and node autoscaling work together, and how to keep scale-down safe.</small></a></li>
           </ul>
         </section>
       </div>

@@ -9,12 +9,12 @@ order: 20
 stack: [MinIO, Docker Compose, Nginx, Restic, Amazon S3 Glacier, Python, Boto3]
 tags: [storage, hybrid-cloud, backups, cost-optimization]
 problem: |
-  The organization's footprint was hybrid in practice, not just on paper (production compute in
+  The organization's footprint was hybrid in practice, not just on paper: production compute in
   AWS, enterprise virtualization in an on-prem data center running VMware, and a private
-  OpenStack cloud, each with its own block storage and no shared way to store unstructured data:
-  ERP file attachments, database dumps, and system backups. Every environment's storage was
+  OpenStack cloud, each with its own block storage and no shared way to store unstructured data
+  (ERP file attachments, database dumps, and system backups). Every environment's storage was
   siloed, expensive to scale, and reachable only through whatever tooling that specific platform
-  supported) there was no common access pattern across all three.
+  supported, so there was no common access pattern across all three.
 solution: |
   A distributed, S3-compatible object storage platform (MinIO) deployed behind an Nginx TLS
   reverse proxy, reachable via the same S3 API from all three environments, with automated
@@ -66,8 +66,8 @@ Traditional block storage was also the wrong tool for the actual access pattern:
 
 - **One deployment pattern, reachable from anywhere.** MinIO runs as a Docker Compose stack behind Nginx, with a dedicated S3 REST API port for application and backup traffic and a separate admin console port for bucket and IAM policy management. Because the interface is standard S3, the same client code and CLI tooling works identically whether the caller is in AWS, on a VM in the data center, or on OpenStack.
 - **Resilience comes from erasure coding, not just replication.** The cluster distributes data across multiple disks with erasure coding, so it tolerates individual drive or node failures without a full replica of every object sitting idle.
-- **Applications got to stop worrying about their own storage.** ERP file attachments and generated reports were redirected from local container filesystems into dedicated storage buckets with per-tenant access policies, which meant the application containers themselves became stateless (a real prerequisite for the tenant-provisioning time dropping from two days to under five minutes, since spinning up a new tenant no longer meant provisioning and wiring up its own storage first.
-- **Backups are encrypted client-side before they leave the source host.** A Restic-based pipeline snapshots critical directories directly into the object store, with AES-256 encryption applied before data ever leaves the source machine) so the storage layer itself never holds a plaintext copy in transit or at rest: plus deduplication that meaningfully cuts the size of daily incremental snapshots.
+- **Applications got to stop worrying about their own storage.** ERP file attachments and generated reports were redirected from local container filesystems into dedicated storage buckets with per-tenant access policies, which meant the application containers themselves became stateless: a real prerequisite for the tenant-provisioning time dropping from two days to under five minutes, since spinning up a new tenant no longer meant provisioning and wiring up its own storage first.
+- **Backups are encrypted client-side before they leave the source host.** A Restic-based pipeline snapshots critical directories directly into the object store, with AES-256 encryption applied before data ever leaves the source machine, so the storage layer itself never holds a plaintext copy in transit or at rest, plus deduplication that meaningfully cuts the size of daily incremental snapshots.
 - **Cost tiering is automatic, not a manual cleanup task.** Lifecycle policies transition aging backups from the hot object-storage tier to AWS S3 Glacier after 30 days, which is what delivered the bulk of the 40% storage-cost reduction while still meeting multi-year audit retention requirements.
 
 ```bash

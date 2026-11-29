@@ -68,7 +68,7 @@ The published HTML is generated. Edit the files under `content/`, then run
   layer, and technology.
 - **Playbooks & Learning Paths** — `learning-paths/index.html` and track modules under
   `learning-paths/<track>/`. This is hands-on production engineering: curriculum-based
-  technical playbooks (starting with Terraform for Enterprise Production).
+  technical playbooks (starting with Terraform for enterprise production).
 - **Writing** — short articles under `writing/`, generated from
   `content/writing/<slug>.md`. Nothing is published, and there is no Writing link,
   until the first article exists (see "Writing an article").

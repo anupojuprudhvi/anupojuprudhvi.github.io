@@ -1,5 +1,5 @@
 ---
-title: Kubernetes from Zero to Production on Amazon EKS
+title: Kubernetes from zero to production on Amazon EKS
 date: 2026-09-18
 updated: 2026-10-01
 track: kubernetes-operations

@@ -39,7 +39,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/01-before-ai.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>Where the story starts. A DevOps engineer, a failing pipeline, and a dozen browser tabs. How I solved problems before AI, the three things that ate my time, and why you should write down your own starting point before you judge what AI changes.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>First Conversations: Trying ChatGPT in Late 2022</title>
@@ -47,7 +47,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/02-first-chatgpt-conversations.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>Late 2022. I typed a technical question into ChatGPT and got back one clear, confident answer instead of a list of links. It felt like a shortcut, until the first confident answer turned out to be wrong. The habit that came from it is the one I still use every day.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>The Copy-Paste Loop: Debugging by Hand (2023 to Mid 2024)</title>
@@ -55,7 +55,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/03-the-copy-paste-loop.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>For about eighteen months I used AI on and off, almost always the same way. Paste the error, copy the fix back, run it, paste the next error. Why that loop sometimes worked, why it often went round in circles, and the lesson behind every chapter after it, that context is the job.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>AI as a Co-Worker: Debugging Together (Late 2024 to Early 2025)</title>
@@ -63,7 +63,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/04-ai-as-a-co-worker.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>The turning point. I stopped pasting errors and started explaining problems, the way I would to a colleague. AI went from a patch machine to a debugging partner that suggests causes, explains unfamiliar logs, and argues back. What changed, the brief I now give it, and why I still own the fix.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>AI as a Writer: Documentation That Finally Gets Done (Mid 2025)</title>
@@ -71,7 +71,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/05-ai-as-a-writer.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>Documentation was always the thing I put off. In mid 2025 that changed. I bring the facts, AI brings the structure and the first draft, and I check every line. Runbooks, guides, and design notes that used to wait for &quot;later&quot; started getting written, and the training material and learning paths on this site came out of the same habit.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>AI as a Planner: Breaking Down Big Work and Cutting Cloud Cost (Late 2025 to Early 2026)</title>
@@ -79,7 +79,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/06-ai-as-a-planner.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>As an architect, the hardest part of a project is often the first week, reading a long, complex requirement and turning it into a plan. From late 2025 I used AI to read with me, break big work into a work breakdown structure (WBS) of small tasks, and look for cloud cost savings. The method, and why the decisions stay with me.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>Compliant by Design: An Agentic Workflow for Platform Code (Late 2025)</title>
@@ -87,7 +87,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/07-compliant-by-design.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>Late 2025, the biggest step so far. Instead of asking AI for snippets, I designed a workflow where an AI agent delivers whole pieces of platform code, and the rules it must follow (naming, tagging, security checks, tests, and review) are built into the workflow itself. Compliance stopped being a check at the end and became the way the code is written.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>Context for Agents: AGENTS.md, Skills, and MCP (February 2026)</title>
@@ -95,7 +95,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/08-agents-md-skills-and-mcp.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>In February 2026 I started giving agents context the proper way. AGENTS.md is the onboarding note every agent reads first. Skills are step-by-step procedures it loads when a task needs them. MCP connects it to tools and data. Hooks turn the most important rules into checks it can't skip. A tour, using the setup behind this very website.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>Writing the Standards: Platform Docs, ADRs, and Changelogs (Mid 2026)</title>
@@ -103,7 +103,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/09-writing-the-standards.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>By mid 2026 the loop closed. Agents work best from written standards, so I started using AI to help write the standards themselves, a complete documentation set for a platform. Enterprise platform guides, architecture decision records (ADRs) that capture why, and changelogs that say what changed. How I write them with AI, and why they now serve people and agents alike.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>Building Web Apps for SOC Compliance, with a Full Security Audit (Mid 2026)</title>
@@ -111,7 +111,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/10-building-for-soc-compliance.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>The last step of the journey so far. By mid 2026 I was building whole web applications with AI agents. An HR management tool with SOC-style controls designed in from the start, and a PDF product that went through a full security audit, which found a critical bug that everyday testing never would have.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>Where I Am Now, and Where You Could Start</title>
@@ -119,7 +119,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/my-ai-journey/11-where-i-am-now.html</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <description>Four years after my first ChatGPT question, AI is part of nearly everything I do as a DevOps architect: debugging, writing, planning, delivering platform code, and building apps. How my work changed against the baseline from Chapter 01, what didn't change at all, and a simple way to find your own next step.</description>
-      <category>My AI Journey: From Copy-Paste to Agentic Workflows</category>
+      <category>My AI journey: from copy-paste to agentic workflows</category>
     </item>
     <item>
       <title>Base, Composition &amp; Environment: A Three-Layer Module Standard</title>
@@ -127,7 +127,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/07-base-composition-and-environment-modules.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Split reusable modules into base modules that build one component and composition modules that wire a whole solution together, so environments differ only in their values. Worked through on an AWS Glue and S3 data pipeline.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>Naming, Tagging &amp; Provider Versions Across a Module Tree</title>
@@ -135,7 +135,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/08-naming-tagging-and-provider-versions.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>The conventions that make a module codebase look like one team wrote it. A naming pattern, a tagging standard split between provider default_tags and module inputs, and provider version constraints that agree all the way down the module tree.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>The Change Workflow &amp; Module Testing</title>
@@ -143,7 +143,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/09-change-workflow-and-module-testing.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>How a change moves from a laptop to a running environment. Format, validate, a saved plan that is reviewed and then applied exactly, the order to touch base, composition, and environment code, and module tests with terraform test and Terratest.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>ADRs &amp; Changelogs: Recording Why the Infrastructure Looks This Way</title>
@@ -151,7 +151,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/10-adrs-and-changelogs.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Code shows what the infrastructure is; it can't show why. Architecture decision records with a real Options Considered section, a changelog per environment, and the list of changes that must leave a decision behind.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>The Module Promotion Gate: Scan Before You Wire</title>
@@ -159,7 +159,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>No module reaches an environment until it has been scanned on its own, every finding fixed or justified, and a second person has approved it. Then it is scanned again once wired in. The gate step by step, how CI enforces it, and the whole delivery process end to end.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>Why Kubernetes Exists, Starting from a Single Container</title>
@@ -167,7 +167,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/01-why-kubernetes.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Start here if Kubernetes is new to you. What a container is, in five minutes, then the problems that appear once you run many containers across many machines, and how Kubernetes solves them. Plus an honest look at when you don't need it.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Your First Cluster: A Free Local Lab with kind</title>
@@ -175,7 +175,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/02-your-first-cluster.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Build a real, multi-node Kubernetes cluster on your own laptop with kind, at no cost. Run an app, reach it from your browser, delete a pod and watch Kubernetes replace it, scale it up, look inside it, and clean up. This lab is used throughout Parts 1 and 2.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Reading Kubernetes YAML and Working with kubectl</title>
@@ -183,7 +183,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/03-kubernetes-yaml-and-kubectl.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Every Kubernetes object is written the same way. Learn the four fields every manifest has, just enough YAML to read and write them, how labels and selectors connect objects, namespaces, the difference between imperative commands and kubectl apply, and the kubectl commands you'll use every day.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Storage &amp; Other Workload Types: Data That Outlives a Pod</title>
@@ -191,7 +191,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/07-storage-and-workload-types.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>A pod's files disappear with the pod. How volumes, PersistentVolumeClaims, and StorageClasses give an app storage that survives restarts, how StatefulSets run apps that need a stable identity, and when to use a DaemonSet, Job, or CronJob instead of a Deployment.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Packaging Apps with Helm and Kustomize</title>
@@ -199,7 +199,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/09-helm-and-kustomize.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Real apps need the same manifests in several environments, with small differences, and most cluster software ships as a package. How Kustomize layers environment changes over a shared base, how Helm installs and upgrades packaged charts, and when to use each.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Kubernetes on Amazon EKS: What AWS Runs, and What Changes</title>
@@ -207,7 +207,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/10-kubernetes-on-eks.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Everything from the core concepts still applies on EKS. What changes is who runs the control plane, where pod IP addresses come from, how you sign in, and how traffic gets in from the internet. This module maps each of those, then walks through a small EKS lab you can create and delete.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Shell Survival: Your First Hour on a Linux Server</title>
@@ -215,7 +215,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/01-shell-survival.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Start here. Set up a free Ubuntu lab VM you're allowed to break, then learn to move around, read files and logs, chain commands with pipes, and use exit codes to tell whether a command really worked.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Text Processing: grep, awk, sed, and Friends</title>
@@ -223,7 +223,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Logs, configs, and command output are all text, so the fastest way to answer questions on a server is to filter, count, and reshape text. Learn grep, awk, sed, sort, and uniq on a web server log, then find, xargs, and jq.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Files, Inodes &amp; Permissions</title>
@@ -231,7 +231,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/03-files-and-permissions.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Where things live on a Linux system, what a file really is underneath its name, and exactly how read, write, and execute work on files and on directories. Build a shared team folder, then fix a &quot;Permission denied&quot; that chmod 777 can't fix.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Users, sudo &amp; SSH</title>
@@ -239,7 +239,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Who you are on a Linux system and what you're allowed to do. Users and groups, narrow sudo rules, key-based SSH through a jump host, and changing the SSH server's settings without locking yourself out. Then fix a key login that the server keeps refusing.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Packages, Repositories &amp; Where Software Lives</title>
@@ -247,7 +247,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/05-packages-and-repositories.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>How Linux installs software. What a package is, apt and dnf side by side, adding a signed third-party repository, finding which package owns a file, holding versions, and upgrading safely. Then fix a server where every apt command fails.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>The Boot Process: From Power-On to Login</title>
@@ -255,7 +255,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/06-boot-process.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>What happens between pressing the power button and a login prompt: firmware, GRUB, the kernel, initramfs, and systemd. Read a server's boot history, find what slowed it down, and catch a bad /etc/fstab line before a reboot turns it into an outage.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>systemd: Services, Timers &amp; Logs</title>
@@ -263,7 +263,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/07-systemd-and-services.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Almost everything long-running on a modern Linux server is a systemd service. Turn a small Python app into a hardened service, change it safely with drop-in overrides, replace a cron job with a timer, and read its logs with journalctl. Then fix a service that keeps restarting and failing.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Processes, Signals &amp; File Descriptors</title>
@@ -271,7 +271,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/08-processes-and-signals.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Every running program is a process with an ID, a parent, a state, and a set of open files. Learn to read process states (including the D and Z states that confuse people), stop processes the right way with signals, and fix a service that crashes with &quot;Too many open files&quot;.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Memory, the Page Cache &amp; the OOM Killer</title>
@@ -279,7 +279,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/09-memory-and-the-oom-killer.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Why &quot;free memory&quot; is nearly always low on a healthy server, which number actually matters, how swap and memory limits work, and what the kernel does when memory runs out. Then find the out-of-memory kill behind a job that dies without leaving a single error in its own log.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Storage, Filesystems &amp; LVM</title>
@@ -287,7 +287,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/10-storage-and-filesystems.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Disks, partitions, filesystems, and mounts, and how to find what's filling a disk. Build an LVM volume and grow it while it's in use, then solve the classic puzzle where df says the disk is full but du can't find the files.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Networking Basics: Addresses, Routes, Ports &amp; TCP</title>
@@ -295,7 +295,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/11-networking-basics.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>How a Linux server talks to the network. IP addresses and CIDR, routing, ports and sockets, the TCP handshake and connection states, and the difference between &quot;connection refused&quot; and a timeout. Then fix a service that works locally but refuses every connection from outside.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>DNS, Firewalls &amp; Packet Capture</title>
@@ -303,7 +303,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/12-dns-firewalls-and-packets.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Follow a name lookup from an application through /etc/hosts and systemd-resolved to a DNS server, see how a firewall decides between a timeout and &quot;connection refused&quot;, and watch real packets with tcpdump. Then fix a lookup where dig gives the right answer but every application gets the wrong one.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>A Troubleshooting Method: From Symptom to Root Cause</title>
@@ -311,7 +311,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/13-troubleshooting-method.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Guessing works until it doesn't. Learn a repeatable way to go from &quot;the server is slow&quot; to a root cause: define the symptom, ask what changed, check every resource with the USE method, and run a 60-second checklist that finds most problems. Then diagnose a high load average on a server whose CPUs are idle.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Seeing Inside a Process: strace, lsof &amp; eBPF</title>
@@ -319,7 +319,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/14-debugging-tools.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>When logs say nothing, watch what the program actually does. Trace system calls with strace, list open files and connections with lsof, and get a first taste of eBPF tools that watch the whole system safely. Then find out why a service is &quot;running&quot; but has done nothing for ten minutes.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Logs, Log Rotation &amp; Monitoring</title>
@@ -327,7 +327,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/15-logs-and-monitoring.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Logs tell you what happened; metrics tell you something is about to. Query the journal well, keep logs from filling the disk with journald limits and logrotate, ship them off the server, and expose system metrics with node_exporter. Then fix a log that never rotates.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Containers from Scratch: Namespaces, cgroups &amp; Overlay Filesystems</title>
@@ -335,7 +335,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>A container isn't a small virtual machine. It's an ordinary Linux process with a restricted view of the system. Build one by hand with namespaces, a cgroup, and an overlay filesystem, then find the same pieces inside a real Docker container, and fix containers that suddenly can't reach the internet.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Security Hardening, AppArmor &amp; TLS</title>
@@ -343,7 +343,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/17-security-and-hardening.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Make a fresh server harder to break into and easier to investigate. Reduce what's exposed, set up a default-deny firewall, audit sensitive files, read AppArmor and SELinux denials instead of switching them off, and check TLS certificates and time sync. Then fix a server where every HTTPS call suddenly fails.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Automation: Safe Bash, cloud-init &amp; Ansible</title>
@@ -351,7 +351,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/18-automation-and-scripting.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Anything you do on a server twice should be written down as code. Write Bash scripts that fail safely and can run again without harm, configure servers at first boot with cloud-init, and describe a server's desired state with Ansible. Then fix a script that works by hand but fails every night in cron.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Performance &amp; Kernel Tuning</title>
@@ -359,7 +359,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/19-performance-and-tuning.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Tuning starts with measuring, not with a list of settings copied from the internet. Load-test a web server, change one thing at a time, and learn the kernel settings that genuinely matter for busy servers, container hosts, and Kubernetes nodes. Then find why connections drop at random under load.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Capstone: An Incident with Three Unknown Faults</title>
@@ -367,7 +367,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/20-capstone-incident.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>Put the whole track together. Build a three-tier shop (nginx, a Python app, and PostgreSQL), save a snapshot, then inject three random faults you haven't seen. Restore service working from the outside in, find every root cause, prove it survives a reboot, and write a blameless postmortem.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Incident Review: SSH Worked by Hand but Failed for the Service</title>
@@ -375,7 +375,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/21-incident-ssh-fails-for-service.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>A batch ETL job stopped fetching files over SSH after a move to RHEL 8, while SSH from a terminal on the same server worked fine. Four separate faults were stacked on top of each other inside the job's SSH library. How they were peeled back one at a time, without weakening the SSH server.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Incident Review: A Service Blocked by a Kernel Semaphore Limit</title>
@@ -383,7 +383,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/22-incident-kernel-semaphore-limit.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>An application service refused to start on RHEL 8 because the kernel's semaphore limit was lower than it needed, and its start-up script wasn't allowed to raise the limit itself. Why that write failed, and why the right fix belongs in the operating system's configuration, not in the service.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Incident Review: PostgreSQL Locked Out of Its Own Config File</title>
@@ -391,7 +391,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/23-incident-postgresql-config-ownership.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>A PostgreSQL instance stopped at start-up with &quot;could not load pg_hba.conf - Permission denied&quot;. The cause was one flag in a start-up script, cp -p, faithfully copying the wrong owner from a template on every start. Why fixing only the live file would have brought the outage back.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Incident Review: Two Faults Behind One Failed Daemon</title>
@@ -399,7 +399,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/24-incident-two-faults-one-daemon.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>A back-end daemon wouldn't start, and there were two unrelated reasons at once. Its connection pooler was still pointing at another environment's database, and a change to run it as a non-root user left it unable to create shared memory. Why fixing only one of them would have looked like the fix didn't work.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>Incident Review: &quot;trust&quot; Authentication Failed, Through a Unix Socket</title>
@@ -407,7 +407,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/25-incident-trust-authentication-failed.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
       <description>After a database moved behind a connection pooler, a batch job's maintenance steps started failing with &quot;trust&quot; authentication failed. The job ran psql with no host and no user, so psql quietly chose a Unix socket and the job's Linux account name. How two silent defaults turned into an outage, and two tested ways to fix it.</description>
-      <category>Linux for DevOps: From First Terminal to On-Call Troubleshooting</category>
+      <category>Linux for DevOps: from first terminal to on-call troubleshooting</category>
     </item>
     <item>
       <title>How a Kubernetes Cluster Actually Works</title>
@@ -415,7 +415,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/04-how-a-cluster-works.html</guid>
       <pubDate>Tue, 29 Sep 2026 00:00:00 GMT</pubDate>
       <description>The mental model everything else builds on. You declare the state you want, and controllers keep working to make it true. This module covers the parts of a cluster and what happens, step by step, when you run kubectl apply.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Pods, Deployments &amp; Rollouts: How Your App Actually Runs</title>
@@ -423,7 +423,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/05-pods-deployments-and-rollouts.html</guid>
       <pubDate>Tue, 29 Sep 2026 00:00:00 GMT</pubDate>
       <description>The objects you'll write every day. Pods wrap your containers, Deployments keep the right number running and replace them safely, and probes tell Kubernetes when a container is really ready. Plus configuration, and a rolling update step by step.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Services &amp; Cluster Networking: How Traffic Finds Your Pods</title>
@@ -431,7 +431,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/06-services-and-cluster-networking.html</guid>
       <pubDate>Tue, 29 Sep 2026 00:00:00 GMT</pubDate>
       <description>Pods come and go with new IP addresses, so nothing should talk to a pod directly. How Services give a stable name and address, how cluster DNS and kube-proxy route each request, the Service types, and how an Ingress brings traffic in from outside the cluster.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Namespaces, RBAC &amp; Service Accounts: Who Can Do What</title>
@@ -439,7 +439,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/08-namespaces-rbac-and-cluster-access.html</guid>
       <pubDate>Tue, 29 Sep 2026 00:00:00 GMT</pubDate>
       <description>How a kubectl command is checked before it's allowed. Authentication says who you are, RBAC decides what you may do, and namespaces set the scope. Covers Roles and RoleBindings, the built-in roles, service accounts for pods, and checking permissions safely.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>The Platform Add-on Layer: What Every Cluster Needs Before Apps Arrive</title>
@@ -447,7 +447,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/12-platform-add-ons.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <description>The small set of add-ons a new EKS cluster needs before any application can run well (load balancing, DNS, metrics, autoscaling, logs, storage), each with its own IAM role, installed in a way you can repeat safely.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Workload Identity &amp; Secrets: How Pods Get AWS Access</title>
@@ -455,7 +455,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/13-workload-identity-and-secrets.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <description>Giving each workload its own narrowly scoped AWS permissions with EKS Pod Identity or IRSA, instead of sharing the node's role, and getting secrets into pods without putting them in Git or container images.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>GitOps with Argo CD: Git as the Source of Truth</title>
@@ -463,7 +463,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/16-gitops-with-argo-cd.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <description>Letting Argo CD keep each cluster matching what's in Git, so a deploy is a reviewed pull request, drift gets fixed automatically, and rolling back means reverting a commit.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Scaling Without Surprises: Requests, Autoscaling &amp; Cost</title>
@@ -471,7 +471,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/17-scaling-requests-and-cost.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <description>Why resource requests drive almost everything in an EKS cluster (scheduling, autoscaling, and the bill), how pod and node autoscaling work together, and how to keep scale-down safe.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Observability: Knowing Something's Wrong Before Users Do</title>
@@ -479,7 +479,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/18-observability-and-alerting.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <description>What to collect from an EKS cluster (logs, metrics, and cluster state), which few signals deserve an alert, and how to set alerts that wake people for real problems only.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Cluster Upgrades Without Drama</title>
@@ -487,7 +487,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/20-cluster-upgrades.html</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
       <description>How to upgrade EKS one version at a time: check for removed APIs first, then upgrade the control plane, add-ons, and nodes, in an order that keeps workloads running.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Moving 1.48 million S3 objects in 54 minutes instead of 8+ hours</title>
@@ -575,7 +575,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/11-multi-environment-clusters-and-access-entries.html</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
       <description>Isolating Dev, QA, Staging, and Production as separate clusters, and granting people and pipelines cluster access with EKS access entries instead of a shared superuser.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Dual Ingress Architecture &amp; Its Cost Mechanics</title>
@@ -583,7 +583,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/14-ingress-architecture-and-cost.html</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
       <description>When to route traffic through a shared ALB versus a separate ingress controller, why grouping services onto one load balancer is a real saving, and where Gateway API fits now that ingress-nginx is retired.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Container Delivery: Build, Tag, Push, Promote</title>
@@ -591,7 +591,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/15-container-delivery-to-eks.html</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
       <description>Build an image once and promote that exact image to each environment, using immutable tags and digests, plus the registry login detail that only breaks once a pipeline, not a person, runs the command.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Day-2 Operations &amp; Incident Triage</title>
@@ -599,7 +599,7 @@ rollback path at every stage.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/kubernetes-operations/19-incident-triage.html</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
       <description>Switching cluster context safely, verifying a rollout actually succeeded instead of assuming it did, and a repeatable sequence for triaging a stuck deployment.</description>
-      <category>Kubernetes from Zero to Production on Amazon EKS</category>
+      <category>Kubernetes from zero to production on Amazon EKS</category>
     </item>
     <item>
       <title>Five checkpoints for diagnosing an EKS ingress incident</title>
@@ -721,7 +721,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/01-enterprise-module-design.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>How to lay out a Terraform codebase for a team: reusable child modules kept apart from the root deployments that use them, state split into layers, and versions pinned so plans don't change by surprise.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>State Isolation, Remote Locking &amp; Blast Radius Control</title>
@@ -729,7 +729,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/02-state-isolation-and-locking.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>A secure S3 state backend with native locking, state split into layers so one mistake can't reach everything, and SSM parameters instead of remote_state for sharing values between layers.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>Modern HCL: Types, Validations &amp; Preconditions</title>
@@ -737,7 +737,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/03-variables-validation-and-types.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Modules that check their own inputs: typed variables, validation blocks, preconditions and postconditions, and for_each with stable keys so removing one item doesn't replace the others.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>Zero-Plaintext Secret Architecture</title>
@@ -745,7 +745,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/04-secrets-and-sensitive-values.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Why sensitive = true doesn't protect secrets in state, how to keep database passwords out of Terraform entirely, passing secret ARNs instead of values, and replacing static access keys with OIDC roles.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>Zero-Downtime Refactoring with Moved &amp; Import Blocks</title>
@@ -753,7 +753,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/05-refactoring-with-moved-blocks.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Rename, restructure, adopt, and let go of resources without outages, using moved, import, and removed blocks that are reviewed in a pull request like any other code.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>CI/CD Guardrails: TFLint, Checkov &amp; Plan Automation</title>
@@ -761,7 +761,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/terraform/06-ci-cd-security-linting-testing.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>A three-tier pipeline for Terraform: fast format and lint checks, Checkov security scanning, a plan posted on every pull request, and a nightly check for drift.</description>
-      <category>Terraform for Enterprise Production</category>
+      <category>Terraform for enterprise production</category>
     </item>
     <item>
       <title>Assessment Frameworks · Rapid vs. Deep Enterprise</title>
@@ -769,7 +769,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/migration-journey/01-assessment-paths-rapid-vs-deep.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Choosing between a rapid 4–6 week assessment driven by tools and a deep 3–4 month study of the organization across the six AWS Cloud Adoption Framework (CAF) perspectives, and the signs that tell you which one you need.</description>
-      <category>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</category>
+      <category>Enterprise cloud migration: Assess, Mobilize, and Modernize</category>
     </item>
     <item>
       <title>Discovery Telemetry · RVTools, AWS Transform &amp; Sizing</title>
@@ -777,7 +777,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/migration-journey/02-discovery-telemetry-and-inventory.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Collecting what you have and how much of it is really used. RVTools for a quick inventory, an agentless collector for usage over time, and right-sizing compute, storage, and processor type so the AWS estimate isn't built on oversized VMs.</description>
-      <category>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</category>
+      <category>Enterprise cloud migration: Assess, Mobilize, and Modernize</category>
     </item>
     <item>
       <title>Financial Engineering · 3-Year TCO &amp; Licensing</title>
@@ -785,7 +785,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/migration-journey/03-financial-engineering-tco-and-licensing.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Building the cost case. On-Demand vs. 1-year and 3-year Savings Plans, a blended commitment strategy, Windows Server and SQL Server licensing choices, how MAP funding fits in, and what goes into the business case leadership signs.</description>
-      <category>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</category>
+      <category>Enterprise cloud migration: Assess, Mobilize, and Modernize</category>
     </item>
     <item>
       <title>Target State Blueprint · Landing Zone &amp; 7Rs Roadmap</title>
@@ -793,7 +793,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/migration-journey/04-target-architecture-and-landing-zone.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>The foundation to build before anything moves. A multi-account landing zone with guardrails, single sign-on, and hub networking, and the 7Rs, the strategy that decides what happens to each workload.</description>
-      <category>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</category>
+      <category>Enterprise cloud migration: Assess, Mobilize, and Modernize</category>
     </item>
     <item>
       <title>The Mobilize Phase · Wave Planning &amp; Lighthouse Pilot</title>
@@ -801,7 +801,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/migration-journey/05-mobilize-wave-planning-and-pilot.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>From plan to practice. Working as one team with the client's engineers, grouping servers into migration waves, and moving one real application first, the pilot, to prove the cutover and rollback before the rest follow.</description>
-      <category>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</category>
+      <category>Enterprise cloud migration: Assess, Mobilize, and Modernize</category>
     </item>
     <item>
       <title>Migrate &amp; Modernize · In-Flight vs. Sequential Factory</title>
@@ -809,7 +809,7 @@ failing one before anyone changes the system.</description>
       <guid>https://anupojuprudhvi.github.io/learning-paths/migration-journey/06-migrate-and-modernize-strategies.html</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <description>Move first and improve later, or modernize during the move? When each approach fits, the common modernization targets (containers on EKS, Aurora, and managed messaging), and what the final phase hands over.</description>
-      <category>Enterprise Cloud Migration: Assess, Mobilize &amp; Modernize</category>
+      <category>Enterprise cloud migration: Assess, Mobilize, and Modernize</category>
     </item>
     <item>
       <title>One governed cloud foundation under 40+ accounts</title>

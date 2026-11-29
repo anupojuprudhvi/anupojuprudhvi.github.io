@@ -92,51 +92,34 @@
             <svg class="motif motif-pipeline" viewBox="0 0 240 180" width="240" height="180" aria-hidden="true" focusable="false">
     <text class="m-start m-muted" x="4" y="40">git push → main</text>
     <path class="m-line" d="M52 88 H66 M114 88 H128 M176 88 H190" />
-    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text x="28" y="91">COMMIT</text>
-    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text x="90" y="91">PLAN</text>
-    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text x="152" y="91">TEST</text>
-    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text x="214" y="91">DEPLOY</text>
+    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="28" y="91">COMMIT</text>
+    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="90" y="91">PLAN</text>
+    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="152" y="91">TEST</text>
+    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="214" y="91">DEPLOY</text>
     <rect class="m-track" x="4" y="128" width="234" height="3" rx="1.5" />
     <rect class="m-bar" x="4" y="128" width="234" height="3" rx="1.5" />
-    <text class="m-state mp-done" x="214" y="150">✓ LIVE</text>
+    <text class="m-state mp-done m-end" x="236" y="150">✓ LIVE</text>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Tolling Infrastructure</div>
             <div><b>Capability</b><br />Platform &amp; delivery</div>
-            <div><b>Stack</b><br />GitHub Actions · Terraform · AWS IAM OIDC · AWS STS · GitHub Environments</div>
-            <div><b>Tags</b><br />cicd · github-actions · terraform · oidc · security · deployment · governance</div>
-            <div><b>Reading time</b><br />3 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
+            <div><b>Reading time</b><br />3 min</div>
+            <div class="meta-wide"><b>Stack</b><br />GitHub Actions · Terraform · AWS IAM OIDC · AWS STS · GitHub Environments</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A multi-account Terraform platform needs more than a workflow that runs
-<code>terraform apply</code>. The delivery path must authenticate without long-lived AWS
-keys, show the impact of a pull request before merge, keep one service from
-touching another service's state, and make a production change deliberate.
-
-There is also a dependency that is easy to miss: GitHub Actions cannot assume
-an OIDC role that does not exist yet. The CI/CD identity boundary therefore has
-to be bootstrapped locally with an administrator's AWS SSO session before the
-hosted pipeline can deploy anything.</dd></div><div><dt>Approach</dt><dd>The delivery architecture was separated into a one-time identity bootstrap and a reusable
-delivery engine. The <code>00-foundation/cicd-oidc/</code> Terraform roots create the
-GitHub OIDC provider plus dedicated plan and apply roles in each target
-account. Once those roles exist, GitHub Actions exchanges its short-lived OIDC
-token for temporary AWS credentials through STS.
-
-A single central workflow engine owns authentication, provider handling,
-Terraform initialization, plan formatting, summaries, and safety gates.
-Small service caller workflows provide only the module path, state key,
-target account mapping, and environment list. Pull requests use read-only
-speculative plans; deployments are manually dispatched one module and one
-environment at a time.</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>A multi-account Terraform platform needs more than a workflow that runs <code>terraform apply</code>.</dd></div><div><dt>Approach</dt><dd>The delivery architecture was separated into a one-time identity bootstrap and a reusable delivery engine.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">Under 2 minutes</div><div class="txt">Time to onboard a Terraform module with a small caller workflow</div></div>
 <div class="outcome"><div class="num">Zero</div><div class="txt">Long-lived AWS access keys required by the hosted pipeline</div></div>
+</div>
 </div>
 </div>
 </section>
@@ -261,8 +244,8 @@ environment at a time.</dd></div></dl></div></section>
         <section class="related-links" aria-label="Learn the concepts behind this">
           <h2>Learn the concepts behind this</h2>
           <ul>
-            <li><a href="../../learning-paths/kubernetes-operations/13-workload-identity-and-secrets.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 13</span><strong>Workload Identity &amp; Secrets: How Pods Get AWS Access</strong><small>Giving each workload its own narrowly scoped AWS permissions with EKS Pod Identity or IRSA, instead of sharing the node's role, and getting secrets into pods without putting them in Git or container images.</small></a></li>
-            <li><a href="../../learning-paths/kubernetes-operations/16-gitops-with-argo-cd.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 16</span><strong>GitOps with Argo CD: Git as the Source of Truth</strong><small>Letting Argo CD keep each cluster matching what's in Git, so a deploy is a reviewed pull request, drift gets fixed automatically, and rolling back means reverting a commit.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/13-workload-identity-and-secrets.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 13</span><strong>Workload Identity &amp; Secrets: How Pods Get AWS Access</strong><small>Giving each workload its own narrowly scoped AWS permissions with EKS Pod Identity or IRSA, instead of sharing the node's role, and getting secrets into pods without putting them in Git or container images.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/16-gitops-with-argo-cd.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 16</span><strong>GitOps with Argo CD: Git as the Source of Truth</strong><small>Letting Argo CD keep each cluster matching what's in Git, so a deploy is a reviewed pull request, drift gets fixed automatically, and rolling back means reverting a commit.</small></a></li>
           </ul>
         </section>
       </div>

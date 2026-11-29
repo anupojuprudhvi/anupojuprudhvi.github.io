@@ -92,46 +92,37 @@
             <svg class="motif motif-pipeline" viewBox="0 0 240 180" width="240" height="180" aria-hidden="true" focusable="false">
     <text class="m-start m-muted" x="4" y="40">git push → main</text>
     <path class="m-line" d="M52 88 H66 M114 88 H128 M176 88 H190" />
-    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text x="28" y="91">COMMIT</text>
-    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text x="90" y="91">PLAN</text>
-    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text x="152" y="91">TEST</text>
-    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text x="214" y="91">DEPLOY</text>
+    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="28" y="91">COMMIT</text>
+    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="90" y="91">PLAN</text>
+    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="152" y="91">TEST</text>
+    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="214" y="91">DEPLOY</text>
     <rect class="m-track" x="4" y="128" width="234" height="3" rx="1.5" />
     <rect class="m-bar" x="4" y="128" width="234" height="3" rx="1.5" />
-    <text class="m-state mp-done" x="214" y="150">✓ LIVE</text>
+    <text class="m-state mp-done m-end" x="236" y="150">✓ LIVE</text>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Independent Products &amp; AI-Assisted Engineering</div>
-            <div><b>Role</b><br />Solo builder / full-stack &amp; infrastructure engineer</div>
-            <div><b>Scope</b><br />Serverless architecture rework, the move to self-hosting, self-run security audit and remediation, and performance optimization</div>
             <div><b>Capability</b><br />Product engineering</div>
-            <div><b>Stack</b><br />Node.js · Docker Compose · Supabase (self-hosted) · Stripe · mupdf WASM · Terraform</div>
-            <div><b>Tags</b><br />saas · security · performance · serverless · self-hosting · ai-assisted-engineering</div>
-            <div><b>Reading time</b><br />10 min</div>
             <div><b>Updated</b><br /><time datetime="2026-10-15">15 Oct 2026</time></div>
+            <div><b>Reading time</b><br />10 min</div>
+            <div class="meta-half"><b>Role</b><br />Solo builder / full-stack &amp; infrastructure engineer</div>
+            <div class="meta-half"><b>Scope</b><br />Serverless architecture rework, the move to self-hosting, self-run security audit and remediation, and performance optimization</div>
+            <div class="meta-wide"><b>Stack</b><br />Node.js · Docker Compose · Supabase (self-hosted) · Stripe · mupdf WASM · Terraform</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A solo-built PDF compression and conversion product first deployed to Vercel's serverless
-platform, but the architecture it was first deployed with was built around assumptions serverless
-doesn't support: a native-binary PDF rendering library that can't load its system
-dependencies in a Lambda-style runtime, a worker file <code>pdf.js</code> needs that the deployment
-bundler couldn't trace and include, and a file-based SQLite database on a filesystem that's
-read-only and wiped between invocations. On top of that, the app includes Stripe checkout for buying
-credits and had never had a dedicated security pass.</dd></div><div><dt>Approach</dt><dd>A systematic, documented engineering pass (one person, working through a formalized
-AI-agent-assisted workflow) that replaced the native-binary rendering stack with a pure
-WebAssembly engine, moved the data to Postgres, ran a full security audit that found and
-fixed nine real findings including a critical payment-integrity bug, and cut the app's
-first-load payload by roughly 93%. The product then left Vercel entirely for a self-hosted
-Supabase stack and a Docker deployment, so any user data stays on infrastructure I control.</dd></div><div><dt>My contribution</dt><dd>Solo builder / full-stack &amp; infrastructure engineer</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>A solo-built PDF compression and conversion product first deployed to Vercel's serverless platform, but the architecture it was first deployed with was built around assumptions serverless doesn't support: a native-binary PDF rendering library that can't load its system dependencies in a Lambda-style runtime, a worker file <code>pdf.js</code> needs that the deployment bundler couldn't trace and include, and a file-based SQLite database on a filesystem that's read-only and wiped between invocations.</dd></div><div><dt>Approach</dt><dd>A systematic, documented engineering pass (one person, working through a formalized AI-agent-assisted workflow) that replaced the native-binary rendering stack with a pure WebAssembly engine, moved the data to Postgres, ran a full security audit that found and fixed nine real findings including a critical payment-integrity bug, and cut the app's first-load payload by roughly 93%.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">93%</div><div class="txt">Reduction in first-load page weight (1.47MB down to roughly 106KB, one origin instead of three)</div></div>
 <div class="outcome"><div class="num">9</div><div class="txt">Security findings fixed in a self-run audit, including a critical payment-integrity bypass</div></div>
 <div class="outcome"><div class="num">&quot;&gt;95%&quot;</div><div class="txt">Cut in database write queries after adding a short-lived in-memory session cache</div></div>
+</div>
 </div>
 </div>
 </section>
@@ -211,7 +202,7 @@ Supabase stack and a Docker deployment, so any user data stays on infrastructure
         <section class="related-links" aria-label="Learn the concepts behind this">
           <h2>Learn the concepts behind this</h2>
           <ul>
-            <li><a href="../../learning-paths/my-ai-journey/10-building-for-soc-compliance.html"><span class="related-eyebrow">My AI Journey: From Copy-Paste to Agentic Workflows · Module 10</span><strong>Building Web Apps for SOC Compliance, with a Full Security Audit (Mid 2026)</strong><small>The last step of the journey so far. By mid 2026 I was building whole web applications with AI agents. An HR management tool with SOC-style controls designed in from the start, and a PDF product that went through a full security audit, which found a critical bug that everyday testing never would have.</small></a></li>
+            <li><a href="../../learning-paths/my-ai-journey/10-building-for-soc-compliance.html"><span class="related-eyebrow">My AI journey: from copy-paste to agentic workflows · Module 10</span><strong>Building Web Apps for SOC Compliance, with a Full Security Audit (Mid 2026)</strong><small>The last step of the journey so far. By mid 2026 I was building whole web applications with AI agents. An HR management tool with SOC-style controls designed in from the start, and a PDF product that went through a full security audit, which found a critical bug that everyday testing never would have.</small></a></li>
           </ul>
         </section>
       </div>

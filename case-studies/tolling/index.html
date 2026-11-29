@@ -128,10 +128,9 @@
             One project story. 7 architecture decisions.
           </h2>
           <p>
-            This project case study explains the context, architecture scope, and the
-            outcome. The linked technical case studies show how the platform was
-            designed in practice — the constraint, the approach, and the
-            trade-offs behind each decision.
+            Each study covers the constraint, the approach, and the trade-offs
+            behind one decision. Start with the foundation, or open any study on
+            its own.
           </p>
           <div class="case-study-links">
             <a href="cloud-foundation.html"><span>01 / Foundation</span><strong>Standardize the cloud</strong><small>A four-layer landing zone with one hub-and-spoke network, shared DNS, and protected audit logs, plus a CI/CD pipeline where an unintended apply is structurally impossible. →</small></a>
@@ -147,23 +146,13 @@
 
       <section>
         <div class="wrap">
-          <div class="section-eyebrow">Why it was needed</div>
-          <h2>Every account was its own island</h2>
+          <div class="section-eyebrow">How it fits together</div>
+          <h2>A foundation first, then what runs on it</h2>
           <p>
-            Before this work, each tolling project's AWS environment had been
-            built independently — its own network design, its own security
-            posture, its own way of provisioning a new environment. That meant
-            no consistent audit trail across the platform, security tooling
-            rolled out unevenly, and a new environment taking weeks of manual
-            configuration to stand up. For teams operating tolling
-            infrastructure, that inconsistency is itself a risk.
-          </p>
-          <p>
-            The brief was to design a single governance model that every account
-            — present and future — would inherit automatically, without slowing
-            engineering teams down or requiring them to understand the
-            underlying plumbing. The foundation case study covers how that was
-            built; the integration case studies show what it then made possible.
+            The landing zone came first: one governance model that every
+            account, present and future, inherits automatically. The
+            integration, recovery, and storage studies build on it, and each can
+            be read without the others.
           </p>
           <div class="outcomes">
             <div class="outcome">

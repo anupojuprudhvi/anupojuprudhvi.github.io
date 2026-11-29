@@ -110,15 +110,19 @@
           <div class="meta">
             <div><b>Project</b><br />Tolling Infrastructure</div>
             <div><b>Capability</b><br />Resilience &amp; DR</div>
-            <div><b>Stack</b><br />Amazon Aurora Global Database · AWS Secrets Manager · AWS KMS · Terraform</div>
-            <div><b>Tags</b><br />resilience · disaster-recovery · database · terraform · security · multi-region</div>
-            <div><b>Reading time</b><br />4 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
+            <div><b>Reading time</b><br />4 min</div>
+            <div class="meta-wide"><b>Stack</b><br />Amazon Aurora Global Database · AWS Secrets Manager · AWS KMS · Terraform</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A multi-region Aurora design can report that replication is enabled while still carrying a dangerous difference between the primary and secondary.</dd></div><div><dt>Approach</dt><dd>Terraform makes the DR contract conditional and declarative.</dd></div><div><dt>What this enables</dt><dd>A planned or unplanned regional recovery can use the same database behavior and resolve its required connection data and endpoints locally in the recovery region, without copying parameter files or depending on a cross-region secret read at the point of failure.</dd></div></dl></div></section>
+<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>A multi-region Aurora design can report that replication is enabled while still carrying a dangerous difference between the primary and secondary.</dd></div><div><dt>Approach</dt><dd>Terraform makes the DR contract conditional and declarative.</dd></div><div><dt>What this enables</dt><dd>A planned or unplanned regional recovery can use the same database behavior and resolve its required connection data and endpoints locally in the recovery region, without copying parameter files or depending on a cross-region secret read at the point of failure.</dd></div></dl>
 
+</div>
+</section>
       <div class="cs-body has-toc">
         <div class="cs-main">
 <section>

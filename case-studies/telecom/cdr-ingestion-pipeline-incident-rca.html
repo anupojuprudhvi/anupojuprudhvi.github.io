@@ -95,22 +95,26 @@
     <path class="m-grid" d="M6 80 H234 M6 110 H234" />
     <path class="m-slo" d="M6 52 H234" /><text class="m-end m-warn" x="230" y="48">SLO</text>
     <path class="m-trace" pathLength="100" d="M10 110 L30 104 L50 108 L70 100 L90 106 L110 98 L130 104 L150 60 L160 40 L170 70 L190 100 L210 104 L230 102" />
-    <g class="mo-alert"><rect class="m-badge m-badge-warn" x="128" y="150" width="64" height="18" rx="9" /><text class="m-warn" x="160" y="162">ALERT</text></g>
-    <g class="mo-ok"><rect class="m-badge" x="128" y="150" width="64" height="18" rx="9" /><text class="m-hot" x="160" y="162">RESOLVED</text></g>
+    <g class="mo-alert"><rect class="m-badge m-badge-warn" x="114" y="150" width="92" height="18" rx="9" /><text class="m-warn" x="160" y="162">ALERT</text></g>
+    <g class="mo-ok"><rect class="m-badge" x="114" y="150" width="92" height="18" rx="9" /><text class="m-hot" x="160" y="162">RESOLVED</text></g>
     </svg>
           </div>
           <div class="meta">
             <div><b>Project</b><br />Telecom &amp; Secure Communications</div>
             <div><b>Capability</b><br />Operations &amp; incidents</div>
-            <div><b>Stack</b><br />Kafka · PostgreSQL · Linux · SSH ETL · CloudWatch</div>
-            <div><b>Tags</b><br />incident-response · cdr · ingestion · observability · recovery</div>
-            <div><b>Reading time</b><br />2 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-17">17 Sep 2026</time></div>
+            <div><b>Reading time</b><br />2 min</div>
+            <div class="meta-wide"><b>Stack</b><br />Kafka · PostgreSQL · Linux · SSH ETL · CloudWatch</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>Billing records stopped arriving even though the consumer processes appeared healthy.</dd></div><div><dt>Approach</dt><dd>Trace records across each pipeline boundary, repair parsing and transfer failures, and validate recovery through downstream data checks.</dd></div></dl></div></section>
+<section class="case-overview" aria-labelledby="glanceTitle">
+<div class="wrap">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>Billing records stopped arriving even though the consumer processes appeared healthy.</dd></div><div><dt>Approach</dt><dd>Trace records across each pipeline boundary, repair parsing and transfer failures, and validate recovery through downstream data checks.</dd></div></dl>
 
+</div>
+</section>
       <div class="cs-body has-toc">
         <div class="cs-main">
 

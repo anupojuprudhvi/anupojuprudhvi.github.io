@@ -87,7 +87,7 @@
             <div>
               <div class="eyebrow">Enterprise Hybrid Cloud Infrastructure</div>
               <h1>Twenty-one active nodes, no shared SAN, zero downtime at peak load</h1>
-              <p class="sub">Oracle RAC's active-active model is built around an assumption AWS doesn't meet natively) shared block storage every node can see at once. This case study covers how that gap was closed with a software-defined storage fabric, and the tuning and operational discipline that kept a 21-node cluster stable through the platform's highest-concurrency events.</p>
+              <p class="sub">Oracle RAC's active-active model is built around an assumption AWS doesn't meet natively: shared block storage every node can see at once. This case study covers how that gap was closed with a software-defined storage fabric, and the tuning and operational discipline that kept a 21-node cluster stable through the platform's highest-concurrency events.</p>
             </div>
             <svg class="motif motif-replication" viewBox="0 0 240 180" width="240" height="180" aria-hidden="true" focusable="false">
     <defs><path id="mR" d="M86 85 H154" /></defs>
@@ -103,31 +103,26 @@
           </div>
           <div class="meta">
             <div><b>Project</b><br />Enterprise Hybrid Cloud Infrastructure</div>
-            <div><b>Role</b><br />Lead cloud architect / database infrastructure engineer</div>
-            <div><b>Scope</b><br />Cluster architecture, storage-fabric design, and rolling-patch operational runbooks</div>
             <div><b>Capability</b><br />Data &amp; storage</div>
-            <div><b>Stack</b><br />Oracle RAC · FlashGrid · Amazon EC2 · Amazon EBS · AWS DMS · CentOS</div>
-            <div><b>Tags</b><br />database · high-availability · oracle · clustering · aws</div>
-            <div><b>Reading time</b><br />4 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-18">18 Sep 2026</time></div>
+            <div><b>Reading time</b><br />4 min</div>
+            <div class="meta-half"><b>Role</b><br />Lead cloud architect / database infrastructure engineer</div>
+            <div class="meta-half"><b>Scope</b><br />Cluster architecture, storage-fabric design, and rolling-patch operational runbooks</div>
+            <div class="meta-wide"><b>Stack</b><br />Oracle RAC · FlashGrid · Amazon EC2 · Amazon EBS · AWS DMS · CentOS</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>A large education-services platform ran its core academic and financial operations (registrations, fee processing, and examination results) on a database tier that had to absorb
-extreme, predictable concurrency spikes (an exam-results release could multiply load by an order
-of magnitude in minutes) without downtime or throttling. Oracle RAC is the standard answer for
-active-active database high availability, but RAC has traditionally required shared-SAN block
-storage that AWS doesn't provide natively (EBS volumes attach to one instance at a time.</dd></div><div><dt>Approach</dt><dd>A 21+ node active-active Oracle RAC cluster on AWS EC2, using a software-defined clustered
-storage layer (FlashGrid) to emulate shared-SAN semantics across independently-attached EBS
-volumes, with tuned ASM diskgroups, provisioned-IOPS storage, and kernel-level I/O tuning to hit
-sub-2ms latency under load.</dd></div><div><dt>My contribution</dt><dd>Lead cloud architect / database infrastructure engineer</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>A large education-services platform ran its core academic and financial operations (registrations, fee processing, and examination results) on a database tier that had to absorb extreme, predictable concurrency spikes (an exam-results release could multiply load by an order of magnitude in minutes) without downtime or throttling.</dd></div><div><dt>Approach</dt><dd>A 21+ node active-active Oracle RAC cluster on AWS EC2, using a software-defined clustered storage layer (FlashGrid) to emulate shared-SAN semantics across independently-attached EBS volumes, with tuned ASM diskgroups, provisioned-IOPS storage, and kernel-level I/O tuning to hit sub-2ms latency under load.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">21+</div><div class="txt">Active Oracle RAC nodes running active-active on AWS EC2</div></div>
 <div class="outcome"><div class="num">0</div><div class="txt">Native AWS shared-SAN storage used: a software-defined layer emulates it instead</div></div>
 <div class="outcome"><div class="num">&lt;2ms</div><div class="txt">Sustained I/O latency on the tuned, EBS-backed ASM diskgroups</div></div>
+</div>
 </div>
 </div>
 </section>

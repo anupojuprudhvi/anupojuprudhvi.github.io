@@ -1,5 +1,5 @@
 ---
-title: My AI Journey: From Copy-Paste to Agentic Workflows
+title: My AI journey: from copy-paste to agentic workflows
 date: 2026-10-06
 track: my-ai-journey
 summary: The story of how I brought AI into my work as a Lead DevOps engineer and DevOps architect, from a curious ChatGPT question in late 2022, through the copy-paste years, to AI as a co-worker, writer, and planner, and finally to agentic workflows that deliver platform code compliant by design and apps built for SOC compliance.

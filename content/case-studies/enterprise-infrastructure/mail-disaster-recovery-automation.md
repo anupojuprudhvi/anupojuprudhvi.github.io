@@ -10,19 +10,19 @@ stack: [Zimbra, Amazon EC2, Amazon EBS, Amazon S3, Bash, SPF/DKIM/DMARC]
 tags: [disaster-recovery, availability, email, automation]
 problem: |
   Enterprise email ran as a single EC2-hosted instance handling a high volume of daily
-  communications across administrative offices, campuses, and external partners (a real single
+  communications across administrative offices, campuses, and external partners: a real single
   point of failure. Recovering from an instance impairment meant a manual sequence of reassigning
   the elastic IP, locating and reattaching the data volume, remounting it, and restarting services
   by hand, which took four to eight hours end to end. On top of that, missing email-authentication
   records meant a meaningful share of outbound mail was being flagged as spam before it ever
   reached recipients.
 solution: |
-  A single Bash script that automates the entire failover sequence end to end) instance
+  A single Bash script that automates the entire failover sequence end to end: instance
   metadata lookup, elastic IP reassociation, EBS volume attachment with a polling wait loop,
   filesystem mount (including NVMe device-mapping for newer instance types), and a service
-  restart (plus a tiered S3 backup pipeline and full SPF/DKIM/DMARC DNS hardening.
+  restart, plus a tiered S3 backup pipeline and full SPF/DKIM/DMARC DNS hardening.
 heroTitle: A four-to-eight-hour manual recovery, reduced to one script
-intro: A single EC2 instance hosting enterprise mail was a real single point of failure, and recovering it by hand) reassigning the IP, finding and reattaching the right volume, remounting, restarting: routinely took the better part of a working day. This case study covers automating that entire sequence into one script, plus the backup and DNS-authentication hardening that went with it.
+intro: A single EC2 instance hosting enterprise mail was a real single point of failure, and recovering it by hand (reassigning the IP, finding and reattaching the right volume, remounting, restarting) routinely took the better part of a working day. This case study covers automating that entire sequence into one script, plus the backup and DNS-authentication hardening that went with it.
 role: Lead infrastructure & disaster recovery architect
 scope: Automated failover scripting, tiered backup design, and email-authentication (SPF/DKIM/DMARC) hardening
 closingText: Happy to go deeper on the failover script's polling logic, the tiered backup retention design, or the DNS-authentication setup.

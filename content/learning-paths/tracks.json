@@ -6,12 +6,12 @@
       { "title": "Part 1 · Production techniques", "modules": [1, 2, 3, 4, 5, 6] },
       { "title": "Part 2 · How a module is delivered: design to production", "modules": [7, 8, 9, 10, 11] }
     ],
-    "title": "Terraform for Enterprise Production",
+    "title": "Terraform for enterprise production",
     "eyebrow": "Infrastructure as Code",
     "summary": "A practical guide to building and running Terraform in enterprise AWS. Part 1 covers the techniques: module structure, safe state, validation, secrets, refactoring, and CI/CD checks. Part 2 puts them into one delivery process for a team codebase: base and composition modules, shared conventions, testing, decision records, and a security gate every module passes before it reaches an environment.",
     "level": "Intermediate to Advanced",
     "duration": "11 Modules · 110 min read",
-    "badge": "Production Playbook",
+    "badge": "Production playbook",
     "stack": ["Terraform 1.11+", "AWS", "HCL", "terraform test", "Checkov", "TFLint", "ADRs"],
     "closingQuestion": "Questions about this learning path?",
     "closingBody": "I'm happy to go into more detail on any of this: module design trade-offs, moving state safely, testing modules, or running a security gate in CI/CD."
@@ -19,12 +19,12 @@
   {
     "id": "migration-journey",
     "motif": "migration",
-    "title": "Enterprise Cloud Migration: Assess, Mobilize & Modernize",
+    "title": "Enterprise cloud migration: Assess, Mobilize, and Modernize",
     "eyebrow": "Migration Acceleration Program (MAP)",
     "summary": "A practical guide to large cloud migrations on AWS: choosing a rapid (4–6 week) or deep (3–4 month) assessment, sizing from real usage, building the 3-year cost case with Savings Plans and Microsoft licensing, designing the landing zone, planning waves, and deciding what to modernize along the way.",
     "level": "Intermediate to Executive",
     "duration": "6 Modules · 47 min read",
-    "badge": "Delivery Playbook",
+    "badge": "Delivery playbook",
     "stack": ["AWS MAP", "RVTools", "TCO Modeling", "Landing Zone", "AWS MGN", "Amazon EKS"],
     "closingQuestion": "Questions about this learning path?",
     "closingBody": "I'm happy to go into more detail on any of this: scoping an assessment, building the cost model, or planning migration waves."
@@ -38,12 +38,12 @@
       { "title": "Part 3 · Kubernetes on Amazon EKS", "modules": [10, 11, 12, 13, 14] },
       { "title": "Part 4 · Operating in production", "modules": [15, 16, 17, 18, 19, 20] }
     ],
-    "title": "Kubernetes from Zero to Production on Amazon EKS",
+    "title": "Kubernetes from zero to production on Amazon EKS",
     "eyebrow": "Container Platform Engineering",
     "summary": "A path from never having used Kubernetes to running Amazon EKS in production. Part 1 covers the basics on a free local cluster. Part 2 teaches the core concepts: how a cluster works, workloads, networking, storage, access, and packaging. Part 3 moves to Amazon EKS and builds the platform. Part 4 covers the real challenges of operating it: delivery, GitOps, autoscaling, observability, incident triage, and upgrades.",
     "level": "Beginner to Advanced",
     "duration": "20 Modules · 217 min read",
-    "badge": "Zero to Production",
+    "badge": "Zero to production",
     "stack": ["Kubernetes", "kind", "kubectl", "Helm", "Amazon EKS", "AWS Load Balancer Controller", "Argo CD", "Karpenter"],
     "closingQuestion": "Questions about this learning path?",
     "closingBody": "I'm happy to go into more detail on any of this: how the pieces fit together, ingress costs, RBAC design, or how I triage incidents."
@@ -60,12 +60,12 @@
       { "title": "Part 5 · Capstone", "modules": [20] },
       { "title": "Part 6 · Production Incident Reviews", "modules": [21, 22, 23, 24, 25] }
     ],
-    "title": "Linux for DevOps: From First Terminal to On-Call Troubleshooting",
+    "title": "Linux for DevOps: from first terminal to on-call troubleshooting",
     "eyebrow": "Linux Systems Engineering",
     "summary": "A hands-on path for new graduates and associate engineers: from your first hour on a Linux server to diagnosing real production faults. Every module ends with a break-fix lab: you break a throwaway VM on purpose, then find and fix the cause with the same tools used on call.",
     "level": "Beginner to Intermediate",
     "duration": "25 Modules · 337 min read",
-    "badge": "Break-Fix Labs",
+    "badge": "Break-fix labs",
     "stack": ["Ubuntu 24.04", "Bash", "systemd", "LVM", "nftables", "tcpdump", "strace", "eBPF", "Ansible", "Docker"],
     "closingQuestion": "Questions about this learning path?",
     "closingBody": "I'm happy to go into more detail on any of this: how to practise troubleshooting safely, which fundamentals matter most early on, or how a break-fix lab is put together."
@@ -81,12 +81,12 @@
       { "title": "Part 4 · Standards and building (mid 2026)", "modules": [9, 10] },
       { "title": "Part 5 · Now", "modules": [11] }
     ],
-    "title": "My AI Journey: From Copy-Paste to Agentic Workflows",
+    "title": "My AI journey: from copy-paste to agentic workflows",
     "eyebrow": "AI in DevOps Practice",
     "summary": "The story of how I brought AI into my work as a Lead DevOps engineer and DevOps architect: a curious ChatGPT question in late 2022, the copy-paste years, then AI as a co-worker, writer, and planner, and finally agentic workflows that deliver platform code compliant by design and apps built for SOC compliance. Every chapter ends with an exercise to try on your own work.",
     "level": "All levels",
     "duration": "11 Chapters · 67 min read",
-    "badge": "Personal Journey",
+    "badge": "Personal journey",
     "stack": ["ChatGPT", "Claude", "AGENTS.md", "Agent Skills", "MCP"],
     "closingQuestion": "Where are you on your own AI journey?",
     "closingBody": "If you're bringing AI into your own work, or you're stuck at one of these stages, I'd be glad to hear how it's going and compare notes on what's worked."

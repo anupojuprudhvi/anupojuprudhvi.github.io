@@ -88,10 +88,10 @@ Terraform attribute: a documented exception rather than an accident.
 explicit authorization at each stage, and a request that satisfies three and
 fails the fourth looks, from the caller's side, exactly like a DNS problem:
 
-- **Management policy** (grants the Shared Services account permission to attach its endpoint to this custom domain at all.
-- **Endpoint access associations**) link specific endpoints to the domain. Traffic from any endpoint not explicitly associated is rejected, whatever DNS says.
-- **Domain invocation policy** (authorizes requests that arrived through an allowed endpoint to invoke the domain itself.
-- **API resource policy**) authorizes again at the REST API stage, matched on the originating endpoint, before anything reaches the S3 integration.
+- **Management policy** grants the Shared Services account permission to attach its endpoint to this custom domain at all.
+- **Endpoint access associations** link specific endpoints to the domain. Traffic from any endpoint not explicitly associated is rejected, whatever DNS says.
+- **Domain invocation policy** authorizes requests that arrived through an allowed endpoint to invoke the domain itself.
+- **API resource policy** authorizes again at the REST API stage, matched on the originating endpoint, before anything reaches the S3 integration.
 
 Knowing which of the four is refusing you is most of the work of operating
 this, which is why access logging and explicit integration responses matter

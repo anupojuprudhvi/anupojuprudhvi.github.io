@@ -105,29 +105,24 @@
           </div>
           <div class="meta">
             <div><b>Project</b><br />Healthcare &amp; Cost Architecture</div>
-            <div><b>Role</b><br />Network security &amp; HIPAA compliance architecture</div>
-            <div><b>Scope</b><br />VPN access design, edge/CDN policy, and at-rest encryption strategy</div>
             <div><b>Capability</b><br />Networking &amp; security</div>
-            <div><b>Stack</b><br />AWS Client VPN · CloudFront · AWS WAF · AWS KMS</div>
-            <div><b>Tags</b><br />security · hipaa · networking · vpn · cdn</div>
-            <div><b>Reading time</b><br />3 min</div>
             <div><b>Published</b><br /><time datetime="2026-09-18">18 Sep 2026</time></div>
+            <div><b>Reading time</b><br />3 min</div>
+            <div class="meta-half"><b>Role</b><br />Network security &amp; HIPAA compliance architecture</div>
+            <div class="meta-half"><b>Scope</b><br />VPN access design, edge/CDN policy, and at-rest encryption strategy</div>
+            <div class="meta-wide"><b>Stack</b><br />AWS Client VPN · CloudFront · AWS WAF · AWS KMS</div>
           </div>
         </div>
       </header>
-<section class="case-overview"><div class="wrap"><h2>At a glance</h2><dl><div><dt>Problem</dt><dd>As a platform handling Protected Health Information (PHI) under HIPAA, every application server,
-Kubernetes worker node, analytics engine, and database needed to be reachable by engineers for
-operations and by patients/clinicians for the product itself (without either path creating a
-direct public attack surface into the environments actually holding patient data.</dd></div><div><dt>Approach</dt><dd>A network design with two entirely separate front doors: patient- and clinician-facing traffic
-reaches the platform only through a CDN and web application firewall in front of the public
-application tier, while engineering and administrative access to every private subnet goes
-through mutual-TLS VPN endpoints scoped per environment) and no compute or database resource
-in either path carries a public IPv4 address.</dd></div><div><dt>My contribution</dt><dd>Network security &amp; HIPAA compliance architecture</dd></div></dl></div></section>
-<section class="key-results" aria-labelledby="keyResultsTitle">
+<section class="case-overview" aria-labelledby="glanceTitle">
 <div class="wrap">
-<h2 class="section-eyebrow" id="keyResultsTitle">Key results</h2>
-<div class="outcomes">
+<h2 id="glanceTitle">At a glance</h2>
+<dl class="glance"><div><dt>Problem</dt><dd>As a platform handling Protected Health Information (PHI) under HIPAA, every application server, Kubernetes worker node, analytics engine, and database needed to be reachable by engineers for operations and by patients/clinicians for the product itself, without either path creating a direct public attack surface into the environments actually holding patient data.</dd></div><div><dt>Approach</dt><dd>A network design with two entirely separate front doors: patient- and clinician-facing traffic reaches the platform only through a CDN and web application firewall in front of the public application tier, while engineering and administrative access to every private subnet goes through mutual-TLS VPN endpoints scoped per environment, and no compute or database resource in either path carries a public IPv4 address.</dd></div></dl>
+<div class="key-results">
+<h3 class="section-eyebrow" id="keyResultsTitle">Key results</h3>
+<div class="outcomes" aria-labelledby="keyResultsTitle">
 <div class="outcome"><div class="num">0</div><div class="txt">Compute or database resources with a public IPv4 address</div></div>
+</div>
 </div>
 </div>
 </section>
@@ -164,9 +159,9 @@ in either path carries a public IPv4 address.</dd></div><div><dt>My contribution
 <details class="implementation-notes">
 <summary>Implementation notes</summary>
 <ul>
-<li><b>VPN access is scoped by environment tier, not one shared tunnel.</b> Dev/sandbox, QA/staging, and production each have their own Client VPN endpoint and connection profile, so gaining access to one tier's subnets doesn't imply access to another's (and production access specifically requires a separate, more tightly audited profile than development.</li>
+<li><b>VPN access is scoped by environment tier, not one shared tunnel.</b> Dev/sandbox, QA/staging, and production each have their own Client VPN endpoint and connection profile, so gaining access to one tier's subnets doesn't imply access to another's, and production access specifically requires a separate, more tightly audited profile than development.</li>
 <li><b>The CDN's cache policy is split by content type, not applied uniformly.</b> Compiled JS/CSS bundles are cached aggressively for up to a year, since the build pipeline appends a content hash to every filename and a new deploy simply ships a new one; the single-page app's HTML entry point is pinned to a zero-TTL policy on every route, so a new deployment is visible to every client on the next page load instead of waiting out a cache window.</li>
-<li><b>Encryption is layered, not just switched on.</b> Storage at rest uses customer-managed KMS keys rather than default AWS-managed ones, and in-transit encryption is enforced on every internal hop) load balancer to application pod, application to cache, application to the integration tier: not just at the network's public edge.</li>
+<li><b>Encryption is layered, not just switched on.</b> Storage at rest uses customer-managed KMS keys rather than default AWS-managed ones, and in-transit encryption is enforced on every internal hop (load balancer to application pod, application to cache, application to the integration tier), not just at the network's public edge.</li>
 <li><b>Audit logging exists specifically to catch what should never appear in it.</b> Authentication events and API access are centrally logged, with filters specifically designed to keep patient names, phone numbers, raw telemetry values, and auth tokens out of application logs and stdout in the first place, rather than relying on redacting them after the fact.</li>
 </ul>
 </details>
@@ -180,8 +175,8 @@ in either path carries a public IPv4 address.</dd></div><div><dt>My contribution
         <section class="related-links" aria-label="Learn the concepts behind this">
           <h2>Learn the concepts behind this</h2>
           <ul>
-            <li><a href="../../learning-paths/kubernetes-operations/06-services-and-cluster-networking.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 06</span><strong>Services &amp; Cluster Networking: How Traffic Finds Your Pods</strong><small>Pods come and go with new IP addresses, so nothing should talk to a pod directly. How Services give a stable name and address, how cluster DNS and kube-proxy route each request, the Service types, and how an Ingress brings traffic in from outside the cluster.</small></a></li>
-            <li><a href="../../learning-paths/kubernetes-operations/14-ingress-architecture-and-cost.html"><span class="related-eyebrow">Kubernetes from Zero to Production on Amazon EKS · Module 14</span><strong>Dual Ingress Architecture &amp; Its Cost Mechanics</strong><small>When to route traffic through a shared ALB versus a separate ingress controller, why grouping services onto one load balancer is a real saving, and where Gateway API fits now that ingress-nginx is retired.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/06-services-and-cluster-networking.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 06</span><strong>Services &amp; Cluster Networking: How Traffic Finds Your Pods</strong><small>Pods come and go with new IP addresses, so nothing should talk to a pod directly. How Services give a stable name and address, how cluster DNS and kube-proxy route each request, the Service types, and how an Ingress brings traffic in from outside the cluster.</small></a></li>
+            <li><a href="../../learning-paths/kubernetes-operations/14-ingress-architecture-and-cost.html"><span class="related-eyebrow">Kubernetes from zero to production on Amazon EKS · Module 14</span><strong>Dual Ingress Architecture &amp; Its Cost Mechanics</strong><small>When to route traffic through a shared ALB versus a separate ingress controller, why grouping services onto one load balancer is a real saving, and where Gateway API fits now that ingress-nginx is retired.</small></a></li>
           </ul>
         </section>
       </div>

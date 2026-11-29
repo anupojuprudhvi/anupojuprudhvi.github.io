@@ -59,28 +59,23 @@
   padding: 56px 0 80px;
   border-bottom: none;
 }
+/* Hairline entries, like the homepage: a rule above each study, no boxes. */
 .uc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px 48px;
 }
 .uc-card {
-  border: 1px solid var(--border);
-  background: var(--bg-raised);
-  border-radius: 16px;
-  padding: 26px;
+  border-top: 1px solid var(--border);
+  padding: 24px 0 36px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.2s, transform 0.2s ease;
+  gap: 10px;
+  transition: border-color 0.2s var(--ease, ease);
 }
-.uc-card:hover {
-  border-color: var(--line);
-}
-@media (hover: hover) {
-  .uc-card:hover {
-    transform: translateY(-3px);
-  }
+.uc-card:hover,
+.uc-card:focus-within {
+  border-top-color: var(--accent);
 }
 .uc-card[hidden] {
   display: none;
@@ -96,6 +91,9 @@
 }
 .uc-meta span + span {
   color: var(--text-muted);
+}
+.uc-meta span:first-child {
+  flex-basis: 100%;
 }
 
 .uc-card h3 {
@@ -125,9 +123,13 @@
 }
 .uc-stack {
   margin-top: auto;
-  padding-top: 8px;
-  font: var(--font-xs)/1.7 ui-monospace,
-    monospace;
+  padding-top: 6px;
+  font-size: var(--font-xs);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.uc-card p.uc-stack {
+  font-size: var(--font-xs);
   color: var(--text-muted);
 }
 .uc-empty {
@@ -150,7 +152,7 @@
     grid-template-columns: 1fr;
   }
   .uc-card {
-    padding: 22px;
+    padding: 20px 0 28px;
   }
   .uc-list {
     padding: 36px 0 56px;

@@ -49,13 +49,13 @@ const MOTIFS = {
   pipeline: `
     <text class="m-start m-muted" x="4" y="40">git push → main</text>
     <path class="m-line" d="M52 88 H66 M114 88 H128 M176 88 H190" />
-    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text x="28" y="91">COMMIT</text>
-    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text x="90" y="91">PLAN</text>
-    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text x="152" y="91">TEST</text>
-    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text x="214" y="91">DEPLOY</text>
+    <rect class="m-node mp-s1" x="4" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="28" y="91">COMMIT</text>
+    <rect class="m-node mp-s2" x="66" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="90" y="91">PLAN</text>
+    <rect class="m-node mp-s3" x="128" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="152" y="91">TEST</text>
+    <rect class="m-node mp-s4" x="190" y="70" width="48" height="36" rx="4" /><text class="m-tight" x="214" y="91">DEPLOY</text>
     <rect class="m-track" x="4" y="128" width="234" height="3" rx="1.5" />
     <rect class="m-bar" x="4" y="128" width="234" height="3" rx="1.5" />
-    <text class="m-state mp-done" x="214" y="150">✓ LIVE</text>`,
+    <text class="m-state mp-done m-end" x="236" y="150">✓ LIVE</text>`,
 
   replication: `
     <defs><path id="mR" d="M86 85 H154" /></defs>
@@ -91,14 +91,14 @@ const MOTIFS = {
     <path class="m-line" d="M26 50 C 50 50, 50 90, 72 90 M26 90 H72 M26 130 C 50 130, 50 90, 72 90 M156 90 H184" />
     <g class="m-packets">${pk("mQ1", 1.6, -0.2)}${pk("mQ2", 1.3, -0.9)}${pk("mQ3", 1.7, -0.5)}${pk("mQ4", 0.9, -0.3)}${pk("mQ4", 0.9, -0.75)}</g>
     <circle class="m-node" cx="20" cy="50" r="6" /><circle class="m-node" cx="20" cy="90" r="6" /><circle class="m-node" cx="20" cy="130" r="6" />
-    <text x="20" y="160">SOURCES</text>
+    <text class="m-start" x="6" y="160">SOURCES</text>
     <text x="114" y="64">QUEUE</text>
     <rect class="m-node" x="72" y="72" width="84" height="36" rx="4" />
     <rect class="m-cell ms-c1" x="76" y="76" width="12" height="28" rx="2" /><rect class="m-cell ms-c2" x="92" y="76" width="12" height="28" rx="2" />
     <rect class="m-cell ms-c3" x="108" y="76" width="12" height="28" rx="2" /><rect class="m-cell ms-c4" x="124" y="76" width="12" height="28" rx="2" />
     <rect class="m-cell ms-c5" x="140" y="76" width="12" height="28" rx="2" />
     <rect class="m-node m-hub" x="184" y="68" width="48" height="44" rx="5" /><text class="m-hot m-big" x="208" y="96">λ</text>
-    <text x="208" y="130">PROCESS</text>`,
+    <text class="m-end" x="238" y="130">PROCESS</text>`,
 
   monitor: `
     <text class="m-start m-muted" x="8" y="14">p99 latency</text>
@@ -106,8 +106,8 @@ const MOTIFS = {
     <path class="m-grid" d="M6 80 H234 M6 110 H234" />
     <path class="m-slo" d="M6 52 H234" /><text class="m-end m-warn" x="230" y="48">SLO</text>
     <path class="m-trace" pathLength="100" d="M10 110 L30 104 L50 108 L70 100 L90 106 L110 98 L130 104 L150 60 L160 40 L170 70 L190 100 L210 104 L230 102" />
-    <g class="mo-alert"><rect class="m-badge m-badge-warn" x="128" y="150" width="64" height="18" rx="9" /><text class="m-warn" x="160" y="162">ALERT</text></g>
-    <g class="mo-ok"><rect class="m-badge" x="128" y="150" width="64" height="18" rx="9" /><text class="m-hot" x="160" y="162">RESOLVED</text></g>`,
+    <g class="mo-alert"><rect class="m-badge m-badge-warn" x="114" y="150" width="92" height="18" rx="9" /><text class="m-warn" x="160" y="162">ALERT</text></g>
+    <g class="mo-ok"><rect class="m-badge" x="114" y="150" width="92" height="18" rx="9" /><text class="m-hot" x="160" y="162">RESOLVED</text></g>`,
 
   security: `
     <defs><path id="mIn" d="M4 90 H74" /><path id="mOut" d="M166 90 H236" /></defs>
@@ -118,7 +118,7 @@ const MOTIFS = {
     <path class="m-node m-hub m-shackle" d="M108 80 V68 A12 12 0 0 1 132 68 V80" />
     <rect class="m-node m-hub" x="98" y="80" width="44" height="34" rx="4" />
     <circle class="m-keyhole" cx="120" cy="95" r="3.5" />
-    <text class="m-muted" x="40" y="118">PLAINTEXT</text><text class="m-hot" x="200" y="118">ENCRYPTED</text>`,
+    <text class="m-muted m-start" x="4" y="118">PLAINTEXT</text><text class="m-hot m-end" x="236" y="118">ENCRYPTED</text>`,
 };
 
 export const MOTIF_NAMES = Object.keys(MOTIFS);
