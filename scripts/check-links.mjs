@@ -13,9 +13,9 @@ import { join } from "node:path";
 import { SITE } from "./lib/render.mjs";
 
 const ROOT = process.cwd();
-// Hosts that refuse automated requests no matter what (LinkedIn answers 999).
-// A response from them proves nothing either way, so they are listed, not checked.
-const UNCHECKABLE = new Set(["www.linkedin.com", "linkedin.com"]);
+// Hosts that refuse automated requests (LinkedIn answers 999; the others answer 403
+// with a bot challenge). A response proves nothing either way, so they are listed, not checked.
+const UNCHECKABLE = new Set(["www.linkedin.com", "linkedin.com", "web3forms.com", "netflixtechblog.com"]);
 const TIMEOUT_MS = 15000;
 const CONCURRENCY = 6;
 
@@ -37,9 +37,8 @@ for (const file of files) {
   }
 }
 
-// Bot filters disagree: kluniversity.in rejects a link-checker agent but accepts
-// a browser one, while web3forms.com (Cloudflare) does the opposite. A link is
-// only reported once every attempt fails.
+// Bot filters disagree (kluniversity.in rejects a link-checker agent but accepts a
+// browser one), so a link is only reported once every attempt fails.
 const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
 const ATTEMPTS = [
   { method: "HEAD", ua: "portfolio-link-check (+https://anupojuprudhvi.github.io/)" },
