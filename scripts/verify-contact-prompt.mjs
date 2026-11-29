@@ -65,15 +65,21 @@ async function verifyContactSend(browser, base) {
       await page.locator('#askMsgNameNext').click();
       await page.locator('#askMsgEmail').fill('visitor@example.com');
       await page.locator('#askMsgEmailNext').click();
+      const focused = (selector) => page.waitForFunction((s) => document.activeElement.matches(s), selector);
+      await focused('.ask-chip');
       await page.locator('#askInterestChips .ask-chip').first().click();
       await page.locator('#askMsgNote').fill('A question');
       await page.locator('#askMsgNoteNext').click();
-      await page.locator('#askMsgSend').waitFor();
+      await focused('#askMsgSend');
       if (trap) await page.locator('#askBotcheck').evaluate((box) => { box.checked = true; });
       await page.locator('#askMsgSend').click();
       await page.locator('#askMsgBody').getByText(reply).waitFor();
       assert.equal(sent.length, requests);
       if (requests) assert.equal(sent[0].email, 'visitor@example.com');
+      await focused(status === 200 ? '#askMsgClose' : '#askMsgRetry');
+      await page.keyboard.press('Escape');
+      await page.locator('#contact [data-ask-mode="message"]').click();
+      assert(await page.evaluate(() => Boolean(document.activeElement.closest('.ask-panel'))), 'reopening moves focus into the dialog');
     } finally { await context.close(); }
   }
   // A search that found results is not attached to a message.
@@ -88,5 +94,5 @@ async function verifyContactSend(browser, base) {
     await page.locator('#askMsgName').waitFor();
     assert.doesNotMatch(await page.locator('#askMsgBody').textContent(), /No luck|aws/);
   } finally { await context.close(); }
-  console.log('PASS: contact form success, failure, spam trap, and search privacy.');
+  console.log('PASS: contact form success, failure, spam trap, focus, and search privacy.');
 }

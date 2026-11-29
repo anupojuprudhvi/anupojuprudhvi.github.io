@@ -216,6 +216,9 @@
     if (mode === "search") {
       answer(backdrop.querySelector("#askInput").value);
       backdrop.querySelector("#askInput").focus();
+    } else {
+      // A conversation already under way renders nothing new, so move focus into it here.
+      (msgFoot().querySelector("input, textarea, .ask-send, .ask-chip") || backdrop.querySelector(".ask-close")).focus();
     }
     document.addEventListener("keydown", onKeydown, true);
   }
@@ -322,6 +325,8 @@
   function clearMsgFoot() {
     msgFoot().innerHTML = "";
   }
+  // Each step replaces the control that had focus; hand it to the step's main one.
+  const focusStep = () => msgFoot().querySelector(".ask-send, .ask-chip, #askMsgClose")?.focus();
 
   async function startMessage(carryQuery) {
     if (msgStarted) return;
@@ -410,6 +415,7 @@
         <button class="ask-chip" data-v="Something else">Something else</button>
         <button class="ask-chip" data-v="Just saying hi">Just saying hi</button>
       </div>`;
+    focusStep();
     backdrop.querySelectorAll("#askInterestChips .ask-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         msgState.interest = chip.dataset.v;
@@ -472,6 +478,7 @@
       startMessage();
     });
     backdrop.querySelector("#askMsgSend").addEventListener("click", sendMessage);
+    focusStep();
   }
 
   async function sendMessage() {
@@ -485,6 +492,7 @@
       clearMsgFoot();
       msgFoot().innerHTML = `<div class="ask-foot-actions"><span></span><button class="ask-link-btn" id="askMsgClose" type="button">Close</button></div>`;
       backdrop.querySelector("#askMsgClose").addEventListener("click", close);
+      focusStep();
       msgStarted = false;
       msgState.name = "";
       msgState.email = "";
@@ -534,7 +542,9 @@
         clearMsgFoot();
         msgFoot().innerHTML = `<div class="ask-foot-actions"><span></span><button class="ask-send" id="askMsgSend2" type="button">Send →</button></div>`;
         backdrop.querySelector("#askMsgSend2").addEventListener("click", sendMessage);
+        focusStep();
       });
+      focusStep();
     }
   }
 
