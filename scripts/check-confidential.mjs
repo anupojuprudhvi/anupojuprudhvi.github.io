@@ -40,10 +40,14 @@ export function loadTerms({ env = process.env, file = TERMS_FILE } = {}) {
 export function rulesFor(terms) {
   return [
     ...PATTERNS,
-    // Whole-word, case-insensitive: "Acme" matches "ACME's" but not "Acmeville".
+    // Whole-word, case-insensitive: "Acme" matches "ACME's" but not "Acmeville". The words of a
+    // multi-word name may be joined or separated by spaces, "-", "_" or ".".
     ...terms.map((term, i) => ({
       rule: `client name (term #${i + 1} in ${TERMS_FILE})`,
-      regex: new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, "giu"),
+      regex: new RegExp(
+        `(?<![\\p{L}\\p{N}])${term.split(/[\s_.-]+/).filter(Boolean).map(escape).join("[\\s_.-]*")}(?![\\p{L}\\p{N}])`,
+        "giu",
+      ),
     })),
   ];
 }
@@ -79,8 +83,8 @@ function contentOf(mode, file) {
 
 export function main(argv = process.argv.slice(2), env = process.env) {
   const mode = argv[0] ?? "--all";
-  if (!MODES.includes(mode)) {
-    console.error(`Usage: node scripts/check-confidential.mjs [${MODES.join("|")}]`);
+  if (!MODES.includes(mode) && !(mode === "--message" && argv[1])) {
+    console.error(`Usage: node scripts/check-confidential.mjs [${MODES.join("|")}|--message <file>]`);
     return 2;
   }
   const terms = loadTerms({ env });
@@ -92,12 +96,17 @@ export function main(argv = process.argv.slice(2), env = process.env) {
     console.warn("::warning::CONFIDENTIAL_TERMS is not set; scanning for AWS account numbers and keys only.");
   }
   const rules = rulesFor(terms);
-  const files = filesFor(mode).filter((file) => !SKIP.has(file));
+  const files = mode === "--message" ? [] : filesFor(mode).filter((file) => !SKIP.has(file));
   let count = 0;
   const report = (where, { rule, match }) => {
     console.error(`${where}: ${rule}: ${mask(match)}`);
     count++;
   };
+  if (mode === "--message") {
+    // Git drops "#" comment lines from the final message.
+    const text = readFileSync(argv[1], "utf8").replace(/^#.*$/gm, "");
+    for (const finding of scan(text, rules)) report(`commit message:${finding.line}`, finding);
+  }
   for (const file of files) {
     for (const finding of scan(file, rules)) report(`${file} (file path)`, finding);
     const content = contentOf(mode, file);

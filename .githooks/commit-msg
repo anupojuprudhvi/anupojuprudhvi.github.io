@@ -13,4 +13,5 @@ fi
 # trim trailing blank lines left behind
 sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$tmp" > "$msg"
 rm -f "$tmp"
-exit 0
+# Client names must not reach commit messages either (the repository is public).
+exec node scripts/check-confidential.mjs --message "$msg"

@@ -17,6 +17,7 @@ test("client names match whole words in any case, never inside other words", () 
   assert.deepEqual(hits("Migrated ACME's tolling stack for zzt and example corp."), ["ACME", "zzt", "example corp"]);
   assert.deepEqual(hits("Acmeville, ZZTop, and example corporation are fine."), []);
   assert.deepEqual(hits("dev-acme-vpc"), ["acme"]);
+  assert.deepEqual(hits("ExampleCorp example-corp EXAMPLE_CORP"), ["ExampleCorp", "example-corp", "EXAMPLE_CORP"]);
 });
 
 test("AWS account numbers are caught, AWS documentation placeholders are allowed", () => {
