@@ -8,8 +8,14 @@
 #   docker compose run --rm tests   # tests only; exit code is the result
 #   docker compose down             # stop everything
 
+name: anupojuprudhvi-portfolio
+
 services:
   site:
+    labels:
+      project: anupojuprudhvi-portfolio
+      purpose: "Local nginx preview of the site"
+      keep: "false" # rebuilt from source
     build:
       context: .
       target: site
@@ -31,6 +37,10 @@ services:
     restart: unless-stopped
 
   tests:
+    labels:
+      project: anupojuprudhvi-portfolio
+      purpose: "Site test run"
+      keep: "false" # rebuilt from source
     build:
       context: .
       target: test

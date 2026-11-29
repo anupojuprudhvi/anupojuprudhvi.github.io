@@ -29,6 +29,7 @@ RUN node scripts/stage.mjs /public
 
 # ----------------------------------------------------------------- site
 FROM nginxinc/nginx-unprivileged:1.31-alpine AS site
+LABEL project="anupojuprudhvi-portfolio" purpose="Local nginx preview of the site" keep="false"
 COPY --chown=root:root docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build --chown=root:root /public /usr/share/nginx/html
 EXPOSE 8080
@@ -37,6 +38,7 @@ HEALTHCHECK --interval=10s --timeout=3s --retries=5 \
 
 # ----------------------------------------------------------------- test
 FROM mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble AS test
+LABEL project="anupojuprudhvi-portfolio" purpose="Site test run" keep="false"
 WORKDIR /site
 ENV CI=true
 COPY package.json package-lock.json ./
