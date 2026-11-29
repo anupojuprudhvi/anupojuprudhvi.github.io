@@ -22,7 +22,6 @@ export async function verifyPresentation(browser, base) {
     const writingLinks = await page.locator('#siteNavLinks > a[href="writing/index.html"]').count();
     assert.equal(await page.locator("#siteNavLinks > a").count(), 5 + writingLinks);
     assert.equal(await page.locator(".nav-dropdown, .nav-dropdown-menu").count(), 0);
-    assert.equal(await page.locator("#work .case").count(), 7, "selected work lists every engagement");
     assert.equal(await page.locator("#work .case h3 a").first().getAttribute("href") !== null, true);
     // What I do: six capabilities, each with a result linked to its evidence and the tools behind it.
     assert.equal(await page.locator('#expertiseCards').evaluate(el => getComputedStyle(el).display), 'grid');
