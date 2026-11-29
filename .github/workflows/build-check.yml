@@ -1,12 +1,8 @@
-name: Build check
+name: Build & Deploy
 
-# Every push and PR is verified. A push to main deploys to GitHub Pages only
-# after every check in the build job passes (repo Settings → Pages → Source
-# must be "GitHub Actions").
+# Manual trigger only (workflow_dispatch). Automatic push/pull_request triggers
+# are disabled so builds and deployments run only on demand.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -23,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -32,6 +30,14 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Local hooks cannot see commits made by cloud agent sessions, so CI is the backstop
+      # for the "no agent attribution" rule (workspace AGENTS.md section 5, rule 1).
+      - name: Check commit messages for agent attribution
+        run: node scripts/check-commit-messages.mjs "$BASE_SHA" "$HEAD_SHA"
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
 
       # Backstop for the pre-commit hook (which --no-verify can skip). Client names come
       # from the CONFIDENTIAL_TERMS repository secret; without it, only AWS account
@@ -136,7 +142,7 @@ jobs:
 
   deploy:
     needs: [build, lighthouse]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

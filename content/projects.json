@@ -23,8 +23,8 @@
   },
   {
     "id": "partner-engagements",
-    "name": "AWS APN & Migration Engagements",
-    "short": "APN & migration",
+    "name": "Cloud Migration Engagements",
+    "short": "Migration",
     "motif": "migration",
     "customOverview": true
   },
@@ -35,6 +35,13 @@
     "motif": "replication",
     "summary": "Hybrid infrastructure spanning AWS, an on-prem VMware data center, and a private OpenStack cloud: a 21+ node Oracle RAC cluster on AWS, a shared S3-compatible storage layer, and automated mail disaster recovery.",
     "intro": "Three pieces of an enterprise estate that had to work across public cloud, on-premise virtualization, and a private cloud at once — active-active database clustering without native shared storage, one object-storage API for every environment, and a mail platform that recovers in minutes instead of hours."
+  },
+  {
+    "id": "data-platform",
+    "name": "Enterprise Data Lakehouse & Analytics Platform",
+    "short": "Data Lakehouse",
+    "motif": "stream",
+    "customOverview": true
   },
   {
     "id": "independent-products",

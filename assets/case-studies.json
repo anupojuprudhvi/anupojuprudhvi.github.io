@@ -583,8 +583,8 @@
     "nav": "Digital asset platform MAP assess",
     "summary": "An agentless VMware discovery, a third-party IdP-to-Identity Center SAML fix, and a Directional Business Case for an institutional financial platform.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Migration & strategy",
     "stack": [
@@ -613,8 +613,8 @@
     "nav": "Global media MAP assessment",
     "summary": "Inventory profiling and cloud transformation across US and EU data centers, sizing high-capacity media storage, compute, and localized workflows under AWS MAP.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 2,
     "layer": "Migration & strategy",
     "stack": [
@@ -642,8 +642,8 @@
     "nav": "IT monitoring Tanzu to EKS MAP",
     "summary": "An AWS MAP Assess evaluation for a European IT monitoring enterprise, transitioning VMware Tanzu Kubernetes to Amazon EKS with Karpenter and a TCO analysis.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Migration & strategy",
     "stack": [
@@ -674,8 +674,8 @@
     "nav": "Connected IoT cloud migration",
     "summary": "Moving a connected-device platform from on-premise servers to AWS managed services: mapping each old service to its AWS replacement, cost estimates, and a MAP Mobilize roadmap.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Migration & strategy",
     "stack": [
@@ -704,8 +704,8 @@
     "nav": "AdTech SaaS marketplace onboarding",
     "summary": "Getting an AdTech SaaS product listed and sold through a cloud marketplace: the buyer sign-up flow, usage-based billing, and checks after launch.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Applications & integration",
     "stack": [
@@ -727,6 +727,34 @@
     "url": "case-studies/partner-engagements/adtech-saas-marketplace-onboarding.html",
     "problem": "An enterprise AdTech software provider required multi-cloud commercialization channels to allow corporate clients to procure its analytics and audience optimization platform directly against their cloud enterprise discount commitments (such as Google Cloud and AWS Marketplace). The existing platform lacked automated subscription lifecycle endpoints, requiring manual sales engineering intervention to provision accounts and reconcile invoices. Launching on enterprise cloud marketplaces required an automated integration blueprint, webhook subscription receivers, licensing entitlement workflows, and a rigorous post-onboarding operational compliance checklist.",
     "solution": "Authored the Architecture Initiation Blueprint and built the marketplace integration architecture connecting Cloud Marketplace procurement APIs to the SaaS platform's tenant management engine. Designed the automated onboarding workflows, wrote the Product Setup Matrix and Post-Onboarding Verification Checklist, and established automated tests validating procurement webhooks, account activation redirects, and usage metering telemetry."
+  },
+  {
+    "title": "Moving business email from Zoho Mail to Microsoft 365",
+    "nav": "Zoho to Microsoft 365 mail",
+    "summary": "A phased move of a custom business domain to Exchange Online, with history synced before the DNS cutover and a rollback path at every stage.",
+    "project": "partner-engagements",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
+    "minutes": 3,
+    "layer": "Migration & strategy",
+    "stack": [
+      "Microsoft 365",
+      "Exchange Online",
+      "Zoho Mail",
+      "IMAP",
+      "DNS",
+      "SPF/DKIM/DMARC"
+    ],
+    "tags": [
+      "migration",
+      "email",
+      "microsoft-365",
+      "exchange-online",
+      "dns"
+    ],
+    "url": "case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html",
+    "problem": "Changing email providers risks lost history, bounced mail during the DNS change, and contacts, calendars, rules, and files that a mail sync does not carry over.",
+    "solution": "Run the move in six gated phases, sync mail history over IMAP while the old service stays live, cut over DNS only once every mailbox is ready, then run a final delta sync."
   },
   {
     "title": "21-node Oracle RAC cluster on AWS without shared-SAN storage",
@@ -810,6 +838,68 @@
     "url": "case-studies/enterprise-infrastructure/mail-disaster-recovery-automation.html",
     "problem": "Enterprise email ran as a single EC2-hosted instance handling a high volume of daily communications across administrative offices, campuses, and external partners (a real single point of failure. Recovering from an instance impairment meant a manual sequence of reassigning the elastic IP, locating and reattaching the data volume, remounting it, and restarting services by hand, which took four to eight hours end to end. On top of that, missing email-authentication records meant a meaningful share of outbound mail was being flagged as spam before it ever reached recipients.",
     "solution": "A single Bash script that automates the entire failover sequence end to end) instance metadata lookup, elastic IP reassociation, EBS volume attachment with a polling wait loop, filesystem mount (including NVMe device-mapping for newer instance types), and a service restart (plus a tiered S3 backup pipeline and full SPF/DKIM/DMARC DNS hardening."
+  },
+  {
+    "title": "Building a multi-domain Apache Iceberg lakehouse on AWS",
+    "nav": "Multi-domain Iceberg lakehouse",
+    "summary": "Designing an ACID-compliant Medallion lakehouse on AWS with domain-isolated S3 storage, PySpark transformations, and automated audit trails.",
+    "project": "data-platform",
+    "projectName": "Enterprise Data Lakehouse & Analytics Platform",
+    "projectShort": "Data Lakehouse",
+    "minutes": 4,
+    "layer": "Data & storage",
+    "stack": [
+      "Apache Iceberg",
+      "AWS Glue",
+      "PySpark",
+      "Amazon S3",
+      "AWS Step Functions",
+      "Amazon Athena",
+      "Terraform"
+    ],
+    "tags": [
+      "iceberg",
+      "lakehouse",
+      "data-lake",
+      "glue",
+      "pyspark",
+      "s3",
+      "athena",
+      "step-functions"
+    ],
+    "url": "case-studies/data-platform/apache-iceberg-medallion-lakehouse-architecture.html",
+    "problem": "Enterprise operational data across business domains suffered from schema evolution failures, lack of ACID guarantees on S3, and cross-domain blast radius risks.",
+    "solution": "Implement a 4-tier Medallion architecture on Apache Iceberg with per-domain encryption keys, serverless AWS Glue ETL, and Step Functions DAG orchestration."
+  },
+  {
+    "title": "Enterprise FinOps and serverless data lakehouse governance",
+    "nav": "Lakehouse FinOps & governance",
+    "summary": "Reducing lakehouse operating costs through S3 Bucket Keys, VPC Gateway endpoints, Iceberg metadata pruning, and automated compute teardown.",
+    "project": "data-platform",
+    "projectName": "Enterprise Data Lakehouse & Analytics Platform",
+    "projectShort": "Data Lakehouse",
+    "minutes": 4,
+    "layer": "Data & storage",
+    "stack": [
+      "AWS Glue",
+      "Amazon S3",
+      "AWS Step Functions",
+      "Amazon Athena",
+      "AWS KMS",
+      "Terraform"
+    ],
+    "tags": [
+      "finops",
+      "lakehouse",
+      "cost-optimization",
+      "s3-lifecycle",
+      "athena",
+      "kms",
+      "serverless"
+    ],
+    "url": "case-studies/data-platform/serverless-etl-orchestration-and-finops.html",
+    "problem": "Data platform running costs threatened project viability due to 24/7 idle infrastructure, per-request KMS API charges, and uncompressed full-table scans.",
+    "solution": "Deploy a serverless, event-driven architecture with no idle compute, S3 Gateway Endpoints, S3 Bucket Keys, and Athena per-query cost bounds."
   },
   {
     "title": "An AI-assisted HRMS tool: leave, attendance, timesheets, and policy answers in one place",
