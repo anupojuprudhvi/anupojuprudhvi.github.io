@@ -6,7 +6,15 @@
     <description>Enterprise cloud architecture case studies and hands-on learning paths covering governance, resilience, Kubernetes, Terraform, migration, and cost optimization.</description>
     <language>en</language>
     <atom:link href="https://anupojuprudhvi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 28 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Moving business email from Zoho Mail to Microsoft 365</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A phased move of a custom business domain to Exchange Online, with history synced before the DNS cutover and a rollback path at every stage.</description>
+      <category>Migration &amp; strategy</category>
+    </item>
     <item>
       <title>Enterprise FinOps and serverless data lakehouse governance</title>
       <link>https://anupojuprudhvi.github.io/case-studies/data-platform/serverless-etl-orchestration-and-finops.html</link>

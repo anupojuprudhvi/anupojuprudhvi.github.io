@@ -23,8 +23,8 @@
   },
   {
     "id": "partner-engagements",
-    "name": "AWS APN & Migration Engagements",
-    "short": "APN & migration",
+    "name": "Cloud Migration Engagements",
+    "short": "Migration",
     "motif": "migration",
     "customOverview": true
   },

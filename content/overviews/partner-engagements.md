@@ -1,8 +1,8 @@
 ---
 title: Enterprise migration assessments and cloud strategy
-summary: Architectural advisory and migration delivery across AWS Partner Network engagements: agentless discovery, TCO business cases, and target landing zones.
+summary: Migration assessments and delivery, from AWS Partner Network discovery and business cases to a completed move of business email to Microsoft 365.
 role: APN Cloud Migration Architect & Technical Lead
-scope: Enterprise VMware estates, multi-region discovery, AWS Transform business cases, and target architecture design
+scope: Enterprise VMware estates, multi-region discovery, AWS Transform business cases, and target architecture design, and a Microsoft 365 email migration
 ---
 
 ## Problem · Migration scale, legacy constraints, and making the business case to executives
@@ -43,7 +43,7 @@ The primary milestone of the Assess phase is delivering the **Directional Busine
 
 Across multiple client engagements, this structured methodology transformed opaque on-premise infrastructure footprints into concrete, right-sized AWS architectures, surfacing millions in projected infrastructure savings and providing actionable 7Rs roadmaps.
 
-## Case studies · Four APN migration and modernization engagements
+## Case studies · Migration and modernization engagements
 
 <div class="case-study-links">
 {{caseStudyLinks}}

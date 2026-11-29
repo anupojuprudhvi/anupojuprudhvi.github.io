@@ -583,8 +583,8 @@
     "nav": "Digital asset platform MAP assess",
     "summary": "An agentless VMware discovery, a third-party IdP-to-Identity Center SAML fix, and a Directional Business Case for an institutional financial platform.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Migration & strategy",
     "stack": [
@@ -613,8 +613,8 @@
     "nav": "Global media MAP assessment",
     "summary": "Inventory profiling and cloud transformation across US and EU data centers, sizing high-capacity media storage, compute, and localized workflows under AWS MAP.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 2,
     "layer": "Migration & strategy",
     "stack": [
@@ -642,8 +642,8 @@
     "nav": "IT monitoring Tanzu to EKS MAP",
     "summary": "An AWS MAP Assess evaluation for a European IT monitoring enterprise, transitioning VMware Tanzu Kubernetes to Amazon EKS with Karpenter and a TCO analysis.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Migration & strategy",
     "stack": [
@@ -674,8 +674,8 @@
     "nav": "Connected IoT cloud migration",
     "summary": "Moving a connected-device platform from on-premise servers to AWS managed services: mapping each old service to its AWS replacement, cost estimates, and a MAP Mobilize roadmap.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Migration & strategy",
     "stack": [
@@ -704,8 +704,8 @@
     "nav": "AdTech SaaS marketplace onboarding",
     "summary": "Getting an AdTech SaaS product listed and sold through a cloud marketplace: the buyer sign-up flow, usage-based billing, and checks after launch.",
     "project": "partner-engagements",
-    "projectName": "AWS APN & Migration Engagements",
-    "projectShort": "APN & migration",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
     "minutes": 3,
     "layer": "Applications & integration",
     "stack": [
@@ -727,6 +727,34 @@
     "url": "case-studies/partner-engagements/adtech-saas-marketplace-onboarding.html",
     "problem": "An enterprise AdTech software provider required multi-cloud commercialization channels to allow corporate clients to procure its analytics and audience optimization platform directly against their cloud enterprise discount commitments (such as Google Cloud and AWS Marketplace). The existing platform lacked automated subscription lifecycle endpoints, requiring manual sales engineering intervention to provision accounts and reconcile invoices. Launching on enterprise cloud marketplaces required an automated integration blueprint, webhook subscription receivers, licensing entitlement workflows, and a rigorous post-onboarding operational compliance checklist.",
     "solution": "Authored the Architecture Initiation Blueprint and built the marketplace integration architecture connecting Cloud Marketplace procurement APIs to the SaaS platform's tenant management engine. Designed the automated onboarding workflows, wrote the Product Setup Matrix and Post-Onboarding Verification Checklist, and established automated tests validating procurement webhooks, account activation redirects, and usage metering telemetry."
+  },
+  {
+    "title": "Moving business email from Zoho Mail to Microsoft 365",
+    "nav": "Zoho to Microsoft 365 mail",
+    "summary": "A phased move of a custom business domain to Exchange Online, with history synced before the DNS cutover and a rollback path at every stage.",
+    "project": "partner-engagements",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
+    "minutes": 3,
+    "layer": "Migration & strategy",
+    "stack": [
+      "Microsoft 365",
+      "Exchange Online",
+      "Zoho Mail",
+      "IMAP",
+      "DNS",
+      "SPF/DKIM/DMARC"
+    ],
+    "tags": [
+      "migration",
+      "email",
+      "microsoft-365",
+      "exchange-online",
+      "dns"
+    ],
+    "url": "case-studies/partner-engagements/zoho-mail-to-microsoft-365-migration.html",
+    "problem": "Changing email providers risks lost history, bounced mail during the DNS change, and contacts, calendars, rules, and files that a mail sync does not carry over.",
+    "solution": "Run the move in six gated phases, sync mail history over IMAP while the old service stays live, cut over DNS only once every mailbox is ready, then run a final delta sync."
   },
   {
     "title": "21-node Oracle RAC cluster on AWS without shared-SAN storage",
