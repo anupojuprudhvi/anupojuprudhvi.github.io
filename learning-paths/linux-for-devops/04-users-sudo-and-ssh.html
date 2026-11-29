@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Users, sudo &amp; SSH — Prudhvi Raj Anupoju</title>
     <meta name="description" content="Who you are on a Linux system and what you're allowed to do. Users and groups, narrow sudo rules, key-based SSH through a jump host, and changing the SSH…" />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html" />
     <meta property="og:title" content="Users, sudo &amp; SSH — Prudhvi Raj Anupoju" />
     <meta property="og:description" content="Who you are on a Linux system and what you're allowed to do. Users and groups, narrow sudo rules, key-based SSH through a jump host, and changing the SSH…" />
@@ -17,44 +19,18 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Linux for DevOps: from first terminal to on-call troubleshooting","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},{"@type":"ListItem","position":4,"name":"Users, sudo & SSH","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Users, sudo & SSH",
-        "description": "Who you are on a Linux system and what you're allowed to do. Users and groups, narrow sudo rules, key-based SSH through a jump host, and changing the SSH server's settings without locking yourself out. Then fix a key login that the server keeps refusing.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html",
-        "datePublished": "2026-10-01",
-        "dateModified": "2026-10-01",
-        "isPartOf": {"@type":"CreativeWorkSeries","name":"Linux for DevOps: from first terminal to on-call troubleshooting","url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},
-        "position": 4,
-        "keywords": "linux, ssh, sudo, users, groups, bastion, security, basics, Ubuntu 24.04, OpenSSH, sudo, Multipass"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/learning-path.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Linux for DevOps: from first terminal to on-call troubleshooting","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},{"@type":"ListItem","position":4,"name":"Users, sudo & SSH","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users, sudo & SSH","description":"Who you are on a Linux system and what you're allowed to do. Users and groups, narrow sudo rules, key-based SSH through a jump host, and changing the SSH server's settings without locking yourself out. Then fix a key login that the server keeps refusing.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html","image":"https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/04-users-sudo-and-ssh.html","datePublished":"2026-10-01","dateModified":"2026-10-01","isPartOf":{"@type":"CreativeWorkSeries","name":"Linux for DevOps: from first terminal to on-call troubleshooting","url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},"position":4,"keywords":"linux, ssh, sudo, users, groups, bastion, security, basics, Ubuntu 24.04, OpenSSH, sudo, Multipass"}</script>
   </head>
   <body class="deepdive lp-with-sidebar">
     <a class="skip-link" href="#main">Skip to content</a>

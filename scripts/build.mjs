@@ -32,7 +32,7 @@ import { esc } from "./lib/html.mjs";
 import { parseFrontMatter, renderBody, renderArticle } from "./lib/markdown.mjs";
 import { MOTIF_NAMES, LAYER_MOTIF, motifSvg } from "./lib/motifs.mjs";
 import { writingPostPage, writingIndexPage, writingHomeSection, postWords } from "./lib/writing.mjs";
-import { SITE, SITE_META, HEAD_SECURITY, readingMinutes, siteFooter, page, libraryPage, learningPathPage, redirectPage, siteTopNav, latestCaseStudies, learningPathRows, toolboxSection, LAYER_ORDER } from "./lib/render.mjs";
+import { SITE, SITE_META, HEAD_SECURITY, readingMinutes, siteFooter, page, libraryPage, learningPathPage, redirectPage, siteTopNav, latestCaseStudies, learningPathRows, LAYER_ORDER } from "./lib/render.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = join(ROOT, "content/case-studies");
@@ -295,40 +295,22 @@ const selectedWork = projects.map((project, projectIndex) => {
   return template(readFileSync(join(ROOT, `content/engagements/${project.id}.html`), "utf8"), values).trimEnd();
 }).join("\n");
 
-// resolve the latest 3 case studies for the homepage "Latest case studies" strip
-const RECENT_FILE = join(ROOT, "content/recent-case-studies.json");
-let recentDocs = [];
-if (existsSync(RECENT_FILE)) {
-  const recentConfig = JSON.parse(readFileSync(RECENT_FILE, "utf8"));
-  recentDocs = recentConfig
-    .map((cfg) => {
-      const match = docs.find((d) => d.slug === cfg.slug && d.project === cfg.project);
-      if (!match) return null;
-      return {
-        ...match,
-        title: cfg.title || match.nav || match.title,
-        desc: cfg.desc || match.summary,
-        tag: cfg.tag || match.layer || match.projectName,
-        badge: cfg.badge || "Latest",
-        url: match.url,
-      };
-    })
-    .filter(Boolean)
-    .slice(0, 3);
-}
-
-if (recentDocs.length < 3) {
-  const existingSlugs = new Set(recentDocs.map((r) => r.slug));
-  const fallback = docs.filter((d) => !existingSlugs.has(d.slug)).slice(0, 3 - recentDocs.length);
-  recentDocs.push(...fallback.map((d) => ({
-    ...d,
-    title: d.nav || d.title,
-    desc: d.summary,
-    tag: d.layer || d.projectName,
-    badge: "Recent",
-    url: d.url,
-  })));
-}
+// The homepage "Latest case studies" strip: exactly three, each naming a real study,
+// so a typo or a moved page fails the build instead of changing the homepage.
+const RECENT = "content/recent-case-studies.json";
+const recent = JSON.parse(readFileSync(join(ROOT, RECENT), "utf8"));
+if (!Array.isArray(recent) || recent.length !== 3) throw new Error(`${RECENT} must list exactly 3 case studies`);
+const recentDocs = recent.map((cfg) => {
+  const match = docs.find((d) => d.slug === cfg.slug && d.project === cfg.project);
+  if (!match) throw new Error(`${RECENT}: case study "${cfg.project}/${cfg.slug}" not found`);
+  return {
+    ...match,
+    title: cfg.title || match.nav || match.title,
+    desc: cfg.desc || match.summary,
+    tag: cfg.tag || match.layer || match.projectName,
+    badge: cfg.badge || "Latest",
+  };
+});
 
 emit(
   "index.html",
@@ -347,7 +329,6 @@ emit(
     headSecurity: HEAD_SECURITY,
     latestCaseStudies: latestCaseStudies(recentDocs),
     writing: writingHomeSection(posts),
-    toolbox: toolboxSection(toolbox),
   }),
 );
 

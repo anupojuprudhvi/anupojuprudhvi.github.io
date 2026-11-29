@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>The Module Promotion Gate: Scan Before You Wire</title>
     <meta name="description" content="No module reaches an environment until it has been scanned on its own, every finding fixed or justified, and a second person has approved it." />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html" />
     <meta property="og:title" content="The Module Promotion Gate: Scan Before You Wire — Prudhvi Raj Anupoju" />
     <meta property="og:description" content="No module reaches an environment until it has been scanned on its own, every finding fixed or justified, and a second person has approved it." />
@@ -17,44 +19,18 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/learning-paths/terraform.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Terraform for enterprise production","item":"https://anupojuprudhvi.github.io/learning-paths/terraform/index.html"},{"@type":"ListItem","position":4,"name":"The Module Promotion Gate: Scan Before You Wire","item":"https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "The Module Promotion Gate: Scan Before You Wire",
-        "description": "No module reaches an environment until it has been scanned on its own, every finding fixed or justified, and a second person has approved it. Then it is scanned again once wired in. The gate step by step, how CI enforces it, and the whole delivery process end to end.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/learning-paths/terraform.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html",
-        "datePublished": "2026-10-01",
-        "dateModified": "2026-10-01",
-        "isPartOf": {"@type":"CreativeWorkSeries","name":"Terraform for enterprise production","url":"https://anupojuprudhvi.github.io/learning-paths/terraform/index.html"},
-        "position": 11,
-        "keywords": "checkov, promotion-gate, security, governance, ci-cd, capstone, Terraform, Checkov, GitHub Actions, ADRs"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/learning-path.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Terraform for enterprise production","item":"https://anupojuprudhvi.github.io/learning-paths/terraform/index.html"},{"@type":"ListItem","position":4,"name":"The Module Promotion Gate: Scan Before You Wire","item":"https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The Module Promotion Gate: Scan Before You Wire","description":"No module reaches an environment until it has been scanned on its own, every finding fixed or justified, and a second person has approved it. Then it is scanned again once wired in. The gate step by step, how CI enforces it, and the whole delivery process end to end.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html","image":"https://anupojuprudhvi.github.io/assets/og/learning-paths/terraform.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/learning-paths/terraform/11-module-promotion-gate.html","datePublished":"2026-10-01","dateModified":"2026-10-01","isPartOf":{"@type":"CreativeWorkSeries","name":"Terraform for enterprise production","url":"https://anupojuprudhvi.github.io/learning-paths/terraform/index.html"},"position":11,"keywords":"checkov, promotion-gate, security, governance, ci-cd, capstone, Terraform, Checkov, GitHub Actions, ADRs"}</script>
   </head>
   <body class="deepdive lp-with-sidebar">
     <a class="skip-link" href="#main">Skip to content</a>

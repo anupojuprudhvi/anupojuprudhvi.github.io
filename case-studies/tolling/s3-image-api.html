@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>A private image API without a proxy application to operate</title>
     <meta name="description" content="Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint." />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html" />
     <meta property="og:title" content="A private image API without a proxy application to operate" />
     <meta property="og:description" content="Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint." />
@@ -20,40 +22,15 @@
     <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/tolling/s3-image-api.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://anupojuprudhvi.github.io/case-studies/"},{"@type":"ListItem","position":3,"name":"Tolling Infrastructure","item":"https://anupojuprudhvi.github.io/case-studies/tolling/"},{"@type":"ListItem","position":4,"name":"Upload and retrieve images","item":"https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "A private image API without a proxy application to operate",
-        "description": "Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/tolling/s3-image-api.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html",
-        "datePublished": "2026-09-16",
-        "dateModified": "2026-09-16",
-        "keywords": "storage, security, api, networking, dns, cost, API Gateway, Amazon S3, Amazon Route 53, VPC endpoints, AWS IAM, Terraform"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/case-study.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://anupojuprudhvi.github.io/case-studies/"},{"@type":"ListItem","position":3,"name":"Tolling Infrastructure","item":"https://anupojuprudhvi.github.io/case-studies/tolling/"},{"@type":"ListItem","position":4,"name":"Upload and retrieve images","item":"https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A private image API without a proxy application to operate","description":"Removing a load balancer and a Lambda proxy from the image path, leaving API Gateway talking to S3 directly through one shared private endpoint.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html","image":"https://anupojuprudhvi.github.io/assets/og/tolling/s3-image-api.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/case-studies/tolling/s3-image-api.html","datePublished":"2026-09-16","dateModified":"2026-09-16","keywords":"storage, security, api, networking, dns, cost, API Gateway, Amazon S3, Amazon Route 53, VPC endpoints, AWS IAM, Terraform"}</script>
   </head>
   <body class="deepdive">
     <a class="skip-link" href="#main">Skip to content</a>

@@ -10,12 +10,12 @@
  * Each article carries the tags LinkedIn and search engines read for a
  * preview (og:*, BlogPosting JSON-LD) and a share row (shareLinks).
  */
-import { esc, inline, jsonLd } from "./html.mjs";
+import { esc, inline } from "./html.mjs";
 import {
   SITE,
-  HEAD_SECURITY,
-  docTitle,
-  metaDescription,
+  AUTHOR,
+  PUBLISHER,
+  head,
   siteTopNav,
   siteFooter,
   timeTag,
@@ -24,45 +24,7 @@ import {
   relatedLinks,
 } from "./render.mjs";
 
-const AUTHOR = {
-  "@type": "Person",
-  name: "Prudhvi Raj Anupoju",
-  url: `${SITE}/`,
-  sameAs: ["https://www.linkedin.com/in/prudhvi-raj-anupoju/", "https://github.com/anupojuprudhvi"],
-};
-
-/** Shared <head>: one place for the security policy, fonts, and preview tags. */
-function head({ title, summary, canonical, ogImage, up, type = "website", extra = "", ld = [] }) {
-  const description = esc(metaDescription(summary));
-  return `  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    ${HEAD_SECURITY}
-    <title>${esc(docTitle(title))}</title>
-    <meta name="description" content="${description}" />
-    <meta name="author" content="Prudhvi Raj Anupoju" />
-    <link rel="canonical" href="${canonical}" />
-    <meta property="og:type" content="${type}" />
-    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${description}" />
-    <meta property="og:image" content="${SITE}/${ogImage}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="${SITE}/${ogImage}" />${extra}
-    <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="${SITE}/feed.xml" />
-    <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml" />
-    <script src="${up}assets/theme.js"></script>
-    <link rel="preload" href="${up}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="${up}assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="${up}assets/site.css" />
-    <link rel="stylesheet" href="${up}assets/deepdive.css" />
-    <link rel="stylesheet" href="${up}assets/writing.css" />
-    ${ld.map((value) => `<script type="application/ld+json">${typeof value === "string" ? value : jsonLd(value)}</script>`).join("\n    ")}
-  </head>`;
-}
+const CSS = ["site", "deepdive", "writing"];
 
 /** "16 Sep 2026 · 6 min read" (plus the update date when there is one). */
 function postMeta(post) {
@@ -123,7 +85,7 @@ export function writingIndexPage(posts) {
   };
   return `<!doctype html>
 <html lang="en" data-theme="light">
-${head({ title: "Writing", summary, canonical, ogImage: "og-image.png", up, ld: [breadcrumbLd([["Home", `${SITE}/`], ["Writing", canonical]]), list] })}
+${head({ title: "Writing", summary, canonical, up, css: CSS, ld: [breadcrumbLd([["Home", `${SITE}/`], ["Writing", canonical]]), list] })}
   <body class="deepdive post-page">
     <a class="skip-link" href="#main">Skip to content</a>
 ${siteTopNav({ up, active: "writing" })}
@@ -171,7 +133,7 @@ export function writingPostPage(post, { older, newer } = {}) {
     keywords: tags.join(", "),
     wordCount: post.words,
     author: AUTHOR,
-    publisher: { "@type": "Person", name: "Prudhvi Raj Anupoju" },
+    publisher: PUBLISHER,
   };
   const pager = [
     older ? `<a href="${esc(older.slug)}.html">← ${esc(older.title)}</a>` : `<a href="index.html">← All writing</a>`,
@@ -188,7 +150,7 @@ export function writingPostPage(post, { older, newer } = {}) {
   return `<!doctype html>
 <html lang="en" data-theme="light">
 ${head({
-  title: post.title, summary: post.summary, canonical, ogImage: post.ogImage, up, type: "article", extra,
+  title: post.title, summary: post.summary, canonical, ogImage: post.ogImage, up, css: CSS, type: "article", extra,
   ld: [breadcrumbLd([["Home", `${SITE}/`], ["Writing", `${SITE}/writing/`], [post.title, canonical]]), article],
 })}
   <body class="deepdive post-page">

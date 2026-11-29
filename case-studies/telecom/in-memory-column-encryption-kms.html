@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Moving legacy telecom key management to AWS KMS</title>
     <meta name="description" content="Adapting an existing local encryption service to AWS KMS while preserving its application integration and making the key-handling boundaries explicit." />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html" />
     <meta property="og:title" content="Moving legacy telecom key management to AWS KMS" />
     <meta property="og:description" content="Adapting an existing local encryption service to AWS KMS while preserving its application integration and making the key-handling boundaries explicit." />
@@ -20,40 +22,15 @@
     <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/telecom/in-memory-column-encryption-kms.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://anupojuprudhvi.github.io/case-studies/"},{"@type":"ListItem","position":3,"name":"Telecom & Secure Communications","item":"https://anupojuprudhvi.github.io/case-studies/telecom/"},{"@type":"ListItem","position":4,"name":"Key-management migration","item":"https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Moving legacy telecom key management to AWS KMS",
-        "description": "Adapting an existing local encryption service to AWS KMS while preserving its application integration and making the key-handling boundaries explicit.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/telecom/in-memory-column-encryption-kms.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html",
-        "datePublished": "2026-09-17",
-        "dateModified": "2026-09-17",
-        "keywords": "security, encryption, kms, legacy-modernization, key-management, AWS KMS, C, Linux shared memory, systemd, PostgreSQL"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/case-study.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://anupojuprudhvi.github.io/case-studies/"},{"@type":"ListItem","position":3,"name":"Telecom & Secure Communications","item":"https://anupojuprudhvi.github.io/case-studies/telecom/"},{"@type":"ListItem","position":4,"name":"Key-management migration","item":"https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Moving legacy telecom key management to AWS KMS","description":"Adapting an existing local encryption service to AWS KMS while preserving its application integration and making the key-handling boundaries explicit.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html","image":"https://anupojuprudhvi.github.io/assets/og/telecom/in-memory-column-encryption-kms.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/case-studies/telecom/in-memory-column-encryption-kms.html","datePublished":"2026-09-17","dateModified":"2026-09-17","keywords":"security, encryption, kms, legacy-modernization, key-management, AWS KMS, C, Linux shared memory, systemd, PostgreSQL"}</script>
   </head>
   <body class="deepdive">
     <a class="skip-link" href="#main">Skip to content</a>

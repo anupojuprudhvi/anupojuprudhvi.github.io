@@ -199,13 +199,9 @@ test("one source updates pages, project lists, filters, search, and cleanup", ()
     assert.match(run().stderr, /quiz: add an explanation line/);
     fs.unlinkSync(file(testModule));
 
-    // Exercise the optional toolbox renderer even when the homepage omits it.
-    const homeWithoutToolbox = read("content/home.html");
-    fs.writeFileSync(file("content/home.html"), homeWithoutToolbox.replace("</main>", "{{toolbox}}\n</main>"));
-    // Toolbox: every tool links to the library filtered to it, the library
-    // cards carry the matching tool slugs, and a tool with no case study fails.
+    // Toolbox: the library cards carry the matching tool slugs, and a tool with no case study fails.
     succeeds();
-    assert.match(read("index.html"), /<a class="tool-chip" href="case-studies\/index\.html\?tool=terraform">Terraform<span class="sr-only">, <\/span><span class="tool-count">\d+<\/span><span class="sr-only"> case studies<\/span><\/a>/);
+    assert.equal(fs.existsSync(file("learning-paths/migration-journey/99-temporary-module.html")), false);
     assert.match(read("case-studies/index.html"), /data-tools="[^"]*\bterraform\b/);
     const toolboxSource = read("content/toolbox.json");
     const toolboxData = JSON.parse(toolboxSource);
@@ -213,11 +209,17 @@ test("one source updates pages, project lists, filters, search, and cleanup", ()
     fs.writeFileSync(file("content/toolbox.json"), JSON.stringify(toolboxData));
     assert.match(run().stderr, /"A tool no case study lists" matches no case study stack/);
     fs.writeFileSync(file("content/toolbox.json"), toolboxSource);
-    succeeds();
-    assert.equal(fs.existsSync(file("learning-paths/migration-journey/99-temporary-module.html")), false);
 
-    fs.writeFileSync(file("content/home.html"), homeWithoutToolbox);
+    // A featured study that doesn't exist fails the build rather than being swapped for another.
+    const recentSource = read("content/recent-case-studies.json");
+    const recent = JSON.parse(recentSource);
+    fs.writeFileSync(file("content/recent-case-studies.json"), JSON.stringify([{ ...recent[0], slug: "no-such-study" }, ...recent.slice(1)]));
+    assert.match(run().stderr, /no-such-study" not found/);
+    fs.writeFileSync(file("content/recent-case-studies.json"), JSON.stringify(recent.slice(1)));
+    assert.match(run().stderr, /exactly 3 case studies/);
+    fs.writeFileSync(file("content/recent-case-studies.json"), recentSource);
     succeeds();
+
     const homeSource = read("content/home.html");
     fs.writeFileSync(file("content/home.html"), homeSource.replace('rel="canonical"', 'rel="alternate"'));
     assert.match(run().stderr, /expected exactly one canonical URL/);

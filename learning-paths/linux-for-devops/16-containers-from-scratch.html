@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Containers from Scratch: Namespaces, cgroups &amp; Overlay Filesystems</title>
     <meta name="description" content="A container isn't a small virtual machine. It's an ordinary Linux process with a restricted view of the system." />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html" />
     <meta property="og:title" content="Containers from Scratch: Namespaces, cgroups &amp; Overlay Filesystems — Prudhvi Raj Anupoju" />
     <meta property="og:description" content="A container isn't a small virtual machine. It's an ordinary Linux process with a restricted view of the system." />
@@ -17,44 +19,18 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Linux for DevOps: from first terminal to on-call troubleshooting","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},{"@type":"ListItem","position":4,"name":"Containers from Scratch: Namespaces, cgroups & Overlay Filesystems","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Containers from Scratch: Namespaces, cgroups & Overlay Filesystems",
-        "description": "A container isn't a small virtual machine. It's an ordinary Linux process with a restricted view of the system. Build one by hand with namespaces, a cgroup, and an overlay filesystem, then find the same pieces inside a real Docker container, and fix containers that suddenly can't reach the internet.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html",
-        "datePublished": "2026-10-01",
-        "dateModified": "2026-10-01",
-        "isPartOf": {"@type":"CreativeWorkSeries","name":"Linux for DevOps: from first terminal to on-call troubleshooting","url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},
-        "position": 16,
-        "keywords": "linux, containers, namespaces, cgroups, overlayfs, docker, devops, namespaces, unshare, cgroups v2, overlayfs, capabilities, seccomp, Docker"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/learning-path.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Linux for DevOps: from first terminal to on-call troubleshooting","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},{"@type":"ListItem","position":4,"name":"Containers from Scratch: Namespaces, cgroups & Overlay Filesystems","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Containers from Scratch: Namespaces, cgroups & Overlay Filesystems","description":"A container isn't a small virtual machine. It's an ordinary Linux process with a restricted view of the system. Build one by hand with namespaces, a cgroup, and an overlay filesystem, then find the same pieces inside a real Docker container, and fix containers that suddenly can't reach the internet.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html","image":"https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/16-containers-from-scratch.html","datePublished":"2026-10-01","dateModified":"2026-10-01","isPartOf":{"@type":"CreativeWorkSeries","name":"Linux for DevOps: from first terminal to on-call troubleshooting","url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},"position":16,"keywords":"linux, containers, namespaces, cgroups, overlayfs, docker, devops, namespaces, unshare, cgroups v2, overlayfs, capabilities, seccomp, Docker"}</script>
   </head>
   <body class="deepdive lp-with-sidebar">
     <a class="skip-link" href="#main">Skip to content</a>

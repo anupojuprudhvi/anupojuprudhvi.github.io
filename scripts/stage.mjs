@@ -43,7 +43,7 @@ const staged = files(out);
 const missing = [];
 for (const page of staged.filter((f) => f.endsWith(".html"))) {
   const html = readFileSync(page, "utf8");
-  for (const [, ref] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const [, , ref] of html.matchAll(/\s(?:href|src)=(["'])(.+?)\1/g)) {
     if (/^(?:[a-z]+:|#|\/\/)/i.test(ref)) continue;
     const path = decodeURIComponent(ref.split(/[?#]/)[0]);
     if (!path) continue;

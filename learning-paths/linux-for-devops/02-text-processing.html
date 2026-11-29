@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Text Processing: grep, awk, sed, and Friends</title>
     <meta name="description" content="Logs, configs, and command output are all text, so the fastest way to answer questions on a server is to filter, count, and reshape text." />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html" />
     <meta property="og:title" content="Text Processing: grep, awk, sed, and Friends — Prudhvi Raj Anupoju" />
     <meta property="og:description" content="Logs, configs, and command output are all text, so the fastest way to answer questions on a server is to filter, count, and reshape text." />
@@ -17,44 +19,18 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Linux for DevOps: from first terminal to on-call troubleshooting","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},{"@type":"ListItem","position":4,"name":"Text Processing: grep, awk, sed, and Friends","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Text Processing: grep, awk, sed, and Friends",
-        "description": "Logs, configs, and command output are all text, so the fastest way to answer questions on a server is to filter, count, and reshape text. Learn grep, awk, sed, sort, and uniq on a web server log, then find, xargs, and jq.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html",
-        "datePublished": "2026-10-01",
-        "dateModified": "2026-10-01",
-        "isPartOf": {"@type":"CreativeWorkSeries","name":"Linux for DevOps: from first terminal to on-call troubleshooting","url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},
-        "position": 2,
-        "keywords": "linux, grep, awk, sed, logs, text-processing, basics, grep, awk, sed, sort, uniq, find, xargs, jq"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/learning-path.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://anupojuprudhvi.github.io/learning-paths/"},{"@type":"ListItem","position":3,"name":"Linux for DevOps: from first terminal to on-call troubleshooting","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},{"@type":"ListItem","position":4,"name":"Text Processing: grep, awk, sed, and Friends","item":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Text Processing: grep, awk, sed, and Friends","description":"Logs, configs, and command output are all text, so the fastest way to answer questions on a server is to filter, count, and reshape text. Learn grep, awk, sed, sort, and uniq on a web server log, then find, xargs, and jq.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html","image":"https://anupojuprudhvi.github.io/assets/og/learning-paths/linux-for-devops.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/02-text-processing.html","datePublished":"2026-10-01","dateModified":"2026-10-01","isPartOf":{"@type":"CreativeWorkSeries","name":"Linux for DevOps: from first terminal to on-call troubleshooting","url":"https://anupojuprudhvi.github.io/learning-paths/linux-for-devops/index.html"},"position":2,"keywords":"linux, grep, awk, sed, logs, text-processing, basics, grep, awk, sed, sort, uniq, find, xargs, jq"}</script>
   </head>
   <body class="deepdive lp-with-sidebar">
     <a class="skip-link" href="#main">Skip to content</a>

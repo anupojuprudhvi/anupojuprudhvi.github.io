@@ -41,6 +41,48 @@ export function metaDescription(text = "") {
 export const HEAD_SECURITY = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />`;
 
+const AUTHOR_NAME = "Prudhvi Raj Anupoju";
+export const AUTHOR = {
+  "@type": "Person",
+  name: AUTHOR_NAME,
+  url: `${SITE}/`,
+  sameAs: ["https://www.linkedin.com/in/prudhvi-raj-anupoju/", "https://github.com/anupojuprudhvi"],
+};
+export const PUBLISHER = { "@type": "Person", name: AUTHOR_NAME };
+
+/** The <head> of every generated page: one place for the security policy, fonts,
+ *  stylesheets, and preview tags. `ld` is a list of JSON-LD objects (or strings). */
+export function head({ title, ogTitle = title, summary, canonical, ogImage = "og-image.png", up, css, type = "website", extra = "", ld = [] }) {
+  const description = esc(metaDescription(summary));
+  const image = `${SITE}/${ogImage}`;
+  return `  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD_SECURITY}
+    <title>${esc(docTitle(title))}</title>
+    <meta name="description" content="${description}" />
+    <meta name="author" content="${AUTHOR_NAME}" />
+    <link rel="canonical" href="${canonical}" />
+    <meta property="og:type" content="${type}" />
+    <meta property="og:site_name" content="${AUTHOR_NAME}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:title" content="${esc(ogTitle)}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${image}" />${extra}
+    <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="${SITE}/feed.xml" />
+    <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml" />
+    <script src="${up}assets/theme.js"></script>
+    <link rel="preload" href="${up}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="${up}assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    ${css.map((name) => `<link rel="stylesheet" href="${up}assets/${name}.css" />`).join("\n    ")}
+    ${ld.map((value) => `<script type="application/ld+json">${typeof value === "string" ? value : jsonLd(value)}</script>`).join("\n    ")}
+  </head>`;
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "2026-09-16" → <time datetime="2026-09-16">16 Sep 2026</time>; fixed format, never locale-dependent. */
 export function timeTag(iso) {
@@ -134,62 +176,6 @@ export function shareLinks(canonical, { label = "Share", discussion = "" } = {})
           <a href="${esc(discussion)}" target="_blank" rel="noopener noreferrer">Join the discussion<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a>` : ""}
           <span class="share-status" role="status"></span>
         </div>`;
-}
-
-/* ------------------------------------------------------------ Homepage toolbox */
-/**
- * Tools grouped by layer, each with the number of case studies that used it,
- * linking to the case-study library filtered to that tool. Built from
- * content/toolbox.json matched against case-study `stack` lists (build.mjs),
- * so every tool shown has evidence behind it.
- */
-export function toolboxSection(toolbox) {
-  if (!toolbox.length) return "";
-  // Keep the homepage light: each layer shows its most-used tools, the rest
-  // sit behind a native "+N more" toggle (works without JavaScript).
-  const SHOWN_PER_LAYER = 4;
-  const chip = (t) => {
-    const n = t.studies.length;
-    return `<li><a class="tool-chip" href="case-studies/index.html?tool=${esc(t.slug)}">${esc(t.name)}<span class="sr-only">, </span><span class="tool-count">${n}</span><span class="sr-only"> case ${n === 1 ? "study" : "studies"}</span></a></li>`;
-  };
-  const layers = toolbox
-    .map((layer) => {
-      // Most-used first; ties keep the order written in toolbox.json.
-      const tools = layer.tools.map((t, i) => [t, i]).sort((a, b) => b[0].studies.length - a[0].studies.length || a[1] - b[1]).map(([t]) => t);
-      const shown = tools.slice(0, SHOWN_PER_LAYER);
-      const rest = tools.slice(SHOWN_PER_LAYER);
-      return `            <div class="tool-layer">
-              <h3>${esc(layer.name)}</h3>
-              <ul class="tool-list">
-                ${shown.map(chip).join("\n                ")}
-              </ul>${rest.length ? `
-              <details class="tool-more">
-                <summary>+${rest.length} more</summary>
-                <ul class="tool-list">
-                  ${rest.map(chip).join("\n                  ")}
-                </ul>
-              </details>` : ""}
-            </div>`;
-    })
-    .join("\n");
-  return `      <section id="toolbox">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">03 / Toolbox</p>
-              <h2>Every tool here is backed<br />by a case study.</h2>
-            </div>
-            <p>
-              Grouped by where it sits in the stack. The number is how many
-              case studies used it; select a tool to read them.
-            </p>
-          </div>
-          <p class="tool-hint" aria-hidden="true">Swipe for all ${toolbox.length} groups →</p>
-          <div class="toolbox" role="group" aria-label="Toolbox, ${toolbox.length} groups">
-${layers}
-          </div>
-        </div>
-      </section>`;
 }
 
 /* ------------------------------------------------- "Latest case studies" strip */
@@ -361,11 +347,8 @@ export function breadcrumbLd(crumbs) {
   }).replace(/</g, "\\u003c");
 }
 
-/** JSON-LD date fields for an article; each line ends with a comma, so place it before "keywords". */
-function articleDates(d) {
-  if (!d.date) return "";
-  return `\n        "datePublished": "${esc(d.date)}",\n        "dateModified": "${esc(d.updated || d.date)}",`;
-}
+/** JSON-LD date fields for an article. */
+const articleDates = (d) => (d.date ? { datePublished: d.date, dateModified: d.updated || d.date } : {});
 
 /**
  * Cross-links between learning-path modules and case studies, so each page
@@ -393,7 +376,6 @@ export function page(d, bodyHtml, { up, url, prev, next, docs = [], learning = [
   const motifName = isStudy ? motifFor(d) : d.motif || "";
   const canonicalPath = url.replace(/index\.html$/, "");
   const canonical = `${SITE}/${canonicalPath}`;
-  const ogImage = `${SITE}/${d.ogImage || "og-image.png"}`;
   const projectUrl = `${SITE}/case-studies/${d.project}/`;
   const crumbs = [
     ["Home", `${SITE}/`],
@@ -467,59 +449,26 @@ ${enables}
         </aside>`
       : "";
 
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: d.title,
+    description: d.summary || "",
+    author: AUTHOR,
+    publisher: PUBLISHER,
+    url: canonical,
+    image: `${SITE}/${d.ogImage || "og-image.png"}`,
+    mainEntityOfPage: canonical,
+    ...(isStudy ? articleDates(d) : {}),
+    keywords: (d.tags || []).concat(d.stack || []).join(", "),
+  };
+
   return `<!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    ${HEAD_SECURITY}
-    <title>${esc(docTitle(d.title))}</title>
-    <meta name="description" content="${esc(metaDescription(d.summary))}" />
-    <link rel="canonical" href="${canonical}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:title" content="${esc(d.title)}" />
-    <meta property="og:description" content="${esc(metaDescription(d.summary))}" />
-    <meta property="og:image" content="${ogImage}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="${ogImage}" />
-    <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="${SITE}/feed.xml" />
-    <link rel="icon" href="${a("assets/favicon.svg")}" type="image/svg+xml" />
-    <script type="application/ld+json">${breadcrumbLd(crumbs)}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": ${jsonLd(d.title)},
-        "description": ${jsonLd(d.summary || "")},
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "${SITE}/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "${canonical}",
-        "image": "${ogImage}",
-        "mainEntityOfPage": "${canonical}",${isStudy ? articleDates(d) : ""}
-        "keywords": ${jsonLd((d.tags || []).concat(d.stack || []).join(", "))}
-      }
-    </script>
-    <script src="${a("assets/theme.js")}"></script>
-    <link rel="preload" href="${a("assets/fonts/inter-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="${a("assets/site.css")}" />
-    <link rel="stylesheet" href="${a("assets/deepdive.css")}" />
-    <link rel="stylesheet" href="${a("assets/case-study.css")}" />
-    <link rel="stylesheet" href="${a("assets/assistant.css")}" />
-  </head>
+${head({
+  title: d.title, summary: d.summary, canonical, ogImage: d.ogImage || "og-image.png", up, type: "article",
+  css: ["site", "deepdive", "case-study", "assistant"], ld: [breadcrumbLd(crumbs), article],
+})}
   <body class="deepdive">
     <a class="skip-link" href="#main">Skip to content</a>
 ${siteTopNav({ up, active: "case-studies" })}
@@ -632,44 +581,24 @@ export function libraryPage(items, { toolbox = [], toolsByUrl = new Map() } = {}
       text,
     )}${count ? ` <span class="filter-count" aria-hidden="true">${count}</span>` : ""}</button>`;
 
+  const canonical = `${SITE}/case-studies/`;
+  const collection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Case studies — Prudhvi Raj Anupoju",
+    url: canonical,
+    author: { "@type": "Person", name: "Prudhvi Raj Anupoju", url: `${SITE}/` },
+    hasPart: items.map((i) => ({ "@type": "TechArticle", headline: i.title, url: `${SITE}/${i.url}` })),
+  };
+
   return `<!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    ${HEAD_SECURITY}
-    <title>Case studies — Prudhvi Raj Anupoju</title>
-    <meta
-      name="description"
-      content="A searchable collection of cloud architecture case studies — governance, networking, resilience, integration and cost, drawn from enterprise AWS delivery."
-    />
-    <link rel="canonical" href="${SITE}/case-studies/" />
-    <meta property="og:title" content="Case studies — Prudhvi Raj Anupoju" />
-    <meta
-      property="og:description"
-      content="A searchable collection of cloud architecture case studies from enterprise AWS delivery."
-    />
-    <meta property="og:image" content="${SITE}/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="${SITE}/feed.xml" />
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: "Case studies — Prudhvi Raj Anupoju",
-      url: `${SITE}/case-studies/`,
-      author: { "@type": "Person", name: "Prudhvi Raj Anupoju", url: `${SITE}/` },
-      hasPart: items.map((i) => ({ "@type": "TechArticle", headline: i.title, url: `${SITE}/${i.url}` })),
-    }).replace(/</g, "\\u003c")}</script>
-    <script type="application/ld+json">${breadcrumbLd([["Home", `${SITE}/`], ["Case studies", `${SITE}/case-studies/`]])}</script>
-    <script src="../assets/theme.js"></script>
-    <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/site.css" />
-    <link rel="stylesheet" href="../assets/library.css" />
-    <link rel="stylesheet" href="../assets/assistant.css" />
-  </head>
+${head({
+  title: "Case studies",
+  summary: "A searchable collection of cloud architecture case studies — governance, networking, resilience, integration and cost, drawn from enterprise AWS delivery.",
+  canonical, up: "../", css: ["site", "library", "assistant"],
+  ld: [collection, breadcrumbLd([["Home", `${SITE}/`], ["Case studies", canonical]])],
+})}
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 ${siteTopNav({ up: "../", active: "case-studies" })}
@@ -810,11 +739,8 @@ export function learningPathPage(d, bodyHtml, { up, url, prev, next, track, docs
   ];
   // Modules point up to their track; the track overview lists its modules in order.
   const structure = isOverview
-    ? modules.length ? `
-        "hasPart": ${jsonLd(modules.map((m) => ({ "@type": "TechArticle", position: m.module, name: m.title, url: `${SITE}/${m.url}` })))},` : ""
-    : `
-        "isPartOf": ${jsonLd({ "@type": "CreativeWorkSeries", name: track.title, url: trackUrl })},
-        "position": ${Number(d.module)},`;
+    ? modules.length ? { hasPart: modules.map((m) => ({ "@type": "TechArticle", position: m.module, name: m.title, url: `${SITE}/${m.url}` })) } : {}
+    : { isPartOf: { "@type": "CreativeWorkSeries", name: track.title, url: trackUrl }, position: Number(d.module) };
   const seeAlso = related.length
     ? relatedLinks("See it in practice", related.map((doc) => ({ href: a(doc.url), eyebrow: doc.project ? `Case study · ${doc.projectName}` : "Writing", title: doc.nav || doc.title, summary: doc.summary })))
     : "";
@@ -873,58 +799,28 @@ export function learningPathPage(d, bodyHtml, { up, url, prev, next, track, docs
     .filter(Boolean)
     .join("\n            ");
 
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: d.title,
+    description: d.summary || "",
+    author: AUTHOR,
+    publisher: PUBLISHER,
+    url: canonical,
+    image: `${SITE}/${track.ogImage || "og-image.png"}`,
+    mainEntityOfPage: canonical,
+    ...articleDates(d),
+    ...structure,
+    keywords: (d.tags || []).concat(d.stack || []).join(", "),
+  };
+
   return `<!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    ${HEAD_SECURITY}
-    <title>${esc(docTitle(d.title))}</title>
-    <meta name="description" content="${esc(metaDescription(d.summary))}" />
-    <link rel="canonical" href="${canonical}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:title" content="${esc(d.title)} — Prudhvi Raj Anupoju" />
-    <meta property="og:description" content="${esc(metaDescription(d.summary))}" />
-    <meta property="og:image" content="${SITE}/${track.ogImage || "og-image.png"}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="${SITE}/feed.xml" />
-    <link rel="icon" href="${a("assets/favicon.svg")}" type="image/svg+xml" />
-    <script type="application/ld+json">${breadcrumbLd(crumbs)}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": ${jsonLd(d.title)},
-        "description": ${jsonLd(d.summary || "")},
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "${SITE}/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "${canonical}",
-        "image": "${SITE}/${track.ogImage || "og-image.png"}",
-        "mainEntityOfPage": "${canonical}",${articleDates(d)}${structure}
-        "keywords": ${jsonLd((d.tags || []).concat(d.stack || []).join(", "))}
-      }
-    </script>
-    <script src="${a("assets/theme.js")}"></script>
-    <link rel="preload" href="${a("assets/fonts/inter-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="${a("assets/site.css")}" />
-    <link rel="stylesheet" href="${a("assets/deepdive.css")}" />
-    <link rel="stylesheet" href="${a("assets/learning-path.css")}" />
-    <link rel="stylesheet" href="${a("assets/assistant.css")}" />
-  </head>
+${head({
+  title: d.title, ogTitle: `${d.title} — Prudhvi Raj Anupoju`, summary: d.summary, canonical,
+  ogImage: track.ogImage || "og-image.png", up, type: "article",
+  css: ["site", "deepdive", "learning-path", "assistant"], ld: [breadcrumbLd(crumbs), article],
+})}
   <body class="deepdive${withSidebar ? " lp-with-sidebar" : ""}">
     <a class="skip-link" href="#main">Skip to content</a>
 ${siteTopNav({ up, active: "learning-paths" })}

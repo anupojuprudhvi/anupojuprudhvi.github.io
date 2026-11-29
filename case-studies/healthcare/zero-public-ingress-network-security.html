@@ -8,8 +8,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Zero-public-ingress network architecture for HIPAA</title>
     <meta name="description" content="A network design where no compute or database resource has a public IP, engineering access is mutual-TLS VPN only, and the CDN is tuned for clinical apps." />
+    <meta name="author" content="Prudhvi Raj Anupoju" />
     <link rel="canonical" href="https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Prudhvi Raj Anupoju" />
     <meta property="og:url" content="https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html" />
     <meta property="og:title" content="Zero-public-ingress network architecture for HIPAA" />
     <meta property="og:description" content="A network design where no compute or database resource has a public IP, engineering access is mutual-TLS VPN only, and the CDN is tuned for clinical apps." />
@@ -20,40 +22,15 @@
     <meta name="twitter:image" content="https://anupojuprudhvi.github.io/assets/og/healthcare/zero-public-ingress-network-security.jpg" />
     <link rel="alternate" type="application/rss+xml" title="Prudhvi Raj Anupoju — Case Studies &amp; Learning Paths" href="https://anupojuprudhvi.github.io/feed.xml" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://anupojuprudhvi.github.io/case-studies/"},{"@type":"ListItem","position":3,"name":"Healthcare & Cost Architecture","item":"https://anupojuprudhvi.github.io/case-studies/healthcare/"},{"@type":"ListItem","position":4,"name":"Zero-public-ingress security","item":"https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html"}]}</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Zero-public-ingress network architecture for HIPAA",
-        "description": "A network design where no compute or database resource has a public IP, engineering access is mutual-TLS VPN only, and the CDN is tuned for clinical apps.",
-        "author": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju",
-          "url": "https://anupojuprudhvi.github.io/",
-          "sameAs": [
-            "https://www.linkedin.com/in/prudhvi-raj-anupoju/",
-            "https://github.com/anupojuprudhvi"
-          ]
-        },
-        "publisher": {
-          "@type": "Person",
-          "name": "Prudhvi Raj Anupoju"
-        },
-        "url": "https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html",
-        "image": "https://anupojuprudhvi.github.io/assets/og/healthcare/zero-public-ingress-network-security.jpg",
-        "mainEntityOfPage": "https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html",
-        "datePublished": "2026-09-18",
-        "dateModified": "2026-09-18",
-        "keywords": "security, hipaa, networking, vpn, cdn, AWS Client VPN, CloudFront, AWS WAF, AWS KMS"
-      }
-    </script>
     <script src="../../assets/theme.js"></script>
     <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/site.css" />
     <link rel="stylesheet" href="../../assets/deepdive.css" />
     <link rel="stylesheet" href="../../assets/case-study.css" />
     <link rel="stylesheet" href="../../assets/assistant.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anupojuprudhvi.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://anupojuprudhvi.github.io/case-studies/"},{"@type":"ListItem","position":3,"name":"Healthcare & Cost Architecture","item":"https://anupojuprudhvi.github.io/case-studies/healthcare/"},{"@type":"ListItem","position":4,"name":"Zero-public-ingress security","item":"https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Zero-public-ingress network architecture for HIPAA","description":"A network design where no compute or database resource has a public IP, engineering access is mutual-TLS VPN only, and the CDN is tuned for clinical apps.","author":{"@type":"Person","name":"Prudhvi Raj Anupoju","url":"https://anupojuprudhvi.github.io/","sameAs":["https://www.linkedin.com/in/prudhvi-raj-anupoju/","https://github.com/anupojuprudhvi"]},"publisher":{"@type":"Person","name":"Prudhvi Raj Anupoju"},"url":"https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html","image":"https://anupojuprudhvi.github.io/assets/og/healthcare/zero-public-ingress-network-security.jpg","mainEntityOfPage":"https://anupojuprudhvi.github.io/case-studies/healthcare/zero-public-ingress-network-security.html","datePublished":"2026-09-18","dateModified":"2026-09-18","keywords":"security, hipaa, networking, vpn, cdn, AWS Client VPN, CloudFront, AWS WAF, AWS KMS"}</script>
   </head>
   <body class="deepdive">
     <a class="skip-link" href="#main">Skip to content</a>
