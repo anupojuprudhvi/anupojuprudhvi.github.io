@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { loadTerms, mask, rulesFor, scan } from "./check-confidential.mjs";
 
 // Fixtures are assembled at runtime so this file never trips the scanner it tests.
@@ -47,6 +49,37 @@ test("terms load from the ignored file and the environment, skipping comments an
     fs.writeFileSync(file, "# Clients, agencies, and partners\nAcme\n\n  # indented, comment\nZZT\n");
     assert.deepEqual(loadTerms({ env: { CONFIDENTIAL_TERMS: "Example Corp, Acme" }, file }), ["Example Corp", "Acme", "ZZT"]);
     assert.deepEqual(loadTerms({ env: {}, file: path.join(dir, "missing") }), []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("hooks scan whole commit messages and every outgoing commit", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "confidential-"));
+  const script = fileURLToPath(new URL("./check-confidential.mjs", import.meta.url));
+  // An empty global config keeps this throwaway repository away from the machine's identity and hooks.
+  const env = { ...process.env, CONFIDENTIAL_TERMS: "Acme", GIT_CONFIG_GLOBAL: path.join(dir, "gitconfig") };
+  const run = (command, args) => spawnSync(command, args, { cwd: dir, env, encoding: "utf8" });
+  const git = (...args) => {
+    const result = run("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args]);
+    assert.equal(result.status, 0, result.stderr);
+  };
+  const check = (...args) => run(process.execPath, [script, ...args]).status;
+  const push = () => check("--push", "HEAD", "0".repeat(40));
+  try {
+    fs.writeFileSync(env.GIT_CONFIG_GLOBAL, "");
+    fs.writeFileSync(path.join(dir, "message"), "fix: x\n\n#12 Acme rollout\n");
+    assert.equal(check("--message", "message"), 1);
+    git("init", "-q");
+    fs.writeFileSync(path.join(dir, "note.md"), "clean\n");
+    git("add", "note.md");
+    git("commit", "-qm", "add note");
+    assert.equal(push(), 0);
+    fs.writeFileSync(path.join(dir, "note.md"), "for Acme\n");
+    git("commit", "-qam", "edit note");
+    fs.writeFileSync(path.join(dir, "note.md"), "clean\n");
+    git("commit", "-qam", "tidy note");
+    assert.equal(push(), 1, "a name removed by a later commit is still in the history being pushed");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

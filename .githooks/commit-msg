@@ -6,7 +6,7 @@
 msg="$1"
 [ -f "$msg" ] || exit 0
 tmp="$(mktemp)" || exit 0
-grep -v -i -E '^[[:space:]]*co-authored-by:|^[[:space:]]*claude-session:|claude\.ai/code/|generated (with|by) .*(claude|gemini|cline|copilot|cursor|codex|chatgpt|openai|anthropic|ai\b)|noreply@anthropic\.com|🤖' "$msg" > "$tmp"
+grep -v -i -E '^[[:space:]]*co-authored-by:|^[[:space:]]*claude-session:|claude\.ai/code/|generated (with|by) .*(claude|gemini|cline|copilot|cursor|codex|chatgpt|openai|anthropic|\bai\b)|noreply@anthropic\.com|🤖' "$msg" > "$tmp"
 if ! cmp -s "$msg" "$tmp"; then
   echo "commit-msg: removed agent attribution line(s) (workspace rule)." >&2
 fi

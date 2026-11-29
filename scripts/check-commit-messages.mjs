@@ -1,10 +1,10 @@
 // Fails when a commit message carries agent attribution (workspace AGENTS.md section 5, rule 1).
 //
-//   node scripts/check-commit-messages.mjs <base> <head>   commits in base..head (CI)
-//   node scripts/check-commit-messages.mjs                 the latest commit
+//   node scripts/check-commit-messages.mjs <base> <head>   commits in base..head (pre-push hook)
+//   node scripts/check-commit-messages.mjs                 the latest commit (CI)
 //
-// The commit-msg hook strips these lines locally, but cloud agent sessions commit on a
-// remote machine and never run local hooks, so CI is the only place that catches them.
+// The commit-msg hook strips these lines locally. The pre-push hook checks commits that
+// skipped it; commits pushed from a machine without hooks are only seen if they are latest.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
@@ -27,12 +27,17 @@ const exists = (rev) => {
   try { git("cat-file", "-e", `${rev}^{commit}`); return true; } catch { return false; }
 };
 
+/** The commits to check: base..head. A new branch (all-zero base) or a force-push
+ *  (unknown base) means every commit no remote has yet; no base means head alone. */
+export function outgoing(base, head) {
+  const args = !base ? ["-n", "1", head]
+    : !ZERO.test(base) && exists(base) ? [`${base}..${head}`]
+    : [head, "--not", "--remotes"];
+  return git("rev-list", ...args).split("\n").filter(Boolean);
+}
+
 export function checkRange(base, head) {
-  // A new branch (all-zero base) or a force-push (base no longer exists) has no usable
-  // range, so check the head commit alone rather than failing or skipping.
-  const ranged = base && !ZERO.test(base) && exists(base);
-  const revs = (ranged ? git("rev-list", `${base}..${head}`) : git("rev-list", "-n", "1", head)).split("\n").filter(Boolean);
-  return revs.filter((sha) => findAttribution(git("log", "-1", "--format=%B", sha))).map((sha) => sha.slice(0, 10));
+  return outgoing(base, head).filter((sha) => findAttribution(git("log", "-1", "--format=%B", sha))).map((sha) => sha.slice(0, 10));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

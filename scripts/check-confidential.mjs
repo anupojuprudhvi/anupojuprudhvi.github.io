@@ -3,6 +3,8 @@
 //   node scripts/check-confidential.mjs            every tracked and untracked (non-ignored) file
 //   node scripts/check-confidential.mjs --staged   what the next commit contains (pre-commit hook)
 //   node scripts/check-confidential.mjs --changed  everything that differs from HEAD (agent gate)
+//   node scripts/check-confidential.mjs --message <file>        a commit message (commit-msg hook)
+//   node scripts/check-confidential.mjs --push <local> <remote> every outgoing commit (pre-push hook)
 //
 // Client names come from the git-ignored .confidential-terms file (one per line, # comments)
 // or the CONFIDENTIAL_TERMS environment variable (newline or comma separated). They must never
@@ -11,6 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { outgoing } from "./check-commit-messages.mjs";
 
 export const TERMS_FILE = ".confidential-terms";
 const MODES = ["--all", "--staged", "--changed"];
@@ -83,8 +86,9 @@ function contentOf(mode, file) {
 
 export function main(argv = process.argv.slice(2), env = process.env) {
   const mode = argv[0] ?? "--all";
-  if (!MODES.includes(mode) && !(mode === "--message" && argv[1])) {
-    console.error(`Usage: node scripts/check-confidential.mjs [${MODES.join("|")}|--message <file>]`);
+  const valid = MODES.includes(mode) || (mode === "--message" && argv[1]) || (mode === "--push" && argv[1] && argv[2]);
+  if (!valid) {
+    console.error(`Usage: node scripts/check-confidential.mjs [${MODES.join("|")}|--message <file>|--push <local> <remote>]`);
     return 2;
   }
   const terms = loadTerms({ env });
@@ -96,22 +100,31 @@ export function main(argv = process.argv.slice(2), env = process.env) {
     console.warn("::warning::CONFIDENTIAL_TERMS is not set; scanning for AWS account numbers and keys only.");
   }
   const rules = rulesFor(terms);
-  const files = mode === "--message" ? [] : filesFor(mode).filter((file) => !SKIP.has(file));
+  const files = MODES.includes(mode) ? filesFor(mode).filter((file) => !SKIP.has(file)) : [];
+  const commits = mode === "--push" ? outgoing(argv[2], argv[1]) : [];
   let count = 0;
   const report = (where, { rule, match }) => {
     console.error(`${where}: ${rule}: ${mask(match)}`);
     count++;
   };
-  if (mode === "--message") {
-    // Git drops "#" comment lines from the final message.
-    const text = readFileSync(argv[1], "utf8").replace(/^#.*$/gm, "");
-    for (const finding of scan(text, rules)) report(`commit message:${finding.line}`, finding);
-  }
-  for (const file of files) {
-    for (const finding of scan(file, rules)) report(`${file} (file path)`, finding);
-    const content = contentOf(mode, file);
-    if (!content || content.includes(0)) continue; // deleted or binary
-    for (const finding of scan(content.toString("utf8"), rules)) report(`${file}:${finding.line}`, finding);
+  const scanMessage = (where, message) => {
+    for (const finding of scan(message, rules)) report(`${where}:${finding.line}`, finding);
+  };
+  const scanFile = (where, file, content) => {
+    for (const finding of scan(file, rules)) report(`${where} (file path)`, finding);
+    if (!content || content.includes(0)) return; // deleted or binary
+    for (const finding of scan(content.toString("utf8"), rules)) report(`${where}:${finding.line}`, finding);
+  };
+  // The whole message, "#" lines included: `git commit -m` keeps them.
+  if (mode === "--message") scanMessage("commit message", readFileSync(argv[1], "utf8"));
+  for (const file of files) scanFile(file, file, contentOf(mode, file));
+  // Each commit on its own: a name added and removed again would still be published.
+  for (const sha of commits) {
+    const short = sha.slice(0, 10);
+    scanMessage(`${short} commit message`, git("log", "-1", "--format=%B", sha).toString("utf8"));
+    const changed = git("diff-tree", "-r", "-m", "--root", "--no-commit-id", "--name-only", "--diff-filter=ACMR", "-z", sha);
+    for (const file of new Set(changed.toString("utf8").split("\0").filter(Boolean)))
+      if (!SKIP.has(file)) scanFile(`${short}:${file}`, file, git("show", `${sha}:${file}`));
   }
   if (count) {
     console.error(
@@ -120,7 +133,7 @@ export function main(argv = process.argv.slice(2), env = process.env) {
     );
     return 1;
   }
-  console.log(`Confidentiality scan passed: ${files.length} files, ${terms.length} client terms, ${mode.slice(2)}.`);
+  console.log(`Confidentiality scan passed: ${mode === "--push" ? `${commits.length} commits` : `${files.length} files`}, ${terms.length} client terms, ${mode.slice(2)}.`);
   return 0;
 }
 
