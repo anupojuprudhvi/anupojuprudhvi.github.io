@@ -39,7 +39,7 @@
   {
     "id": "data-platform",
     "name": "Enterprise Data Lakehouse & Analytics Platform",
-    "short": "Data Lakehouse",
+    "short": "Data platform",
     "motif": "stream",
     "customOverview": true
   },

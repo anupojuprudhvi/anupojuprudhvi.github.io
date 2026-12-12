@@ -9,41 +9,45 @@
   src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Instrument Serif (SIL Open Font License, assets/fonts/OFL-instrument-serif.txt):
-   the display face for page titles and section headings only. */
+/* Space Grotesk (display) and JetBrains Mono (labels, metrics, dates), both
+   self-hosted variable fonts under the SIL Open Font License
+   (assets/fonts/OFL-space-grotesk.txt, assets/fonts/OFL-jetbrains-mono.txt). */
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Space Grotesk";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
   font-display: swap;
-  src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
 }
-/* One accent (deep teal) on warm neutrals. Every text pair here passes
-   WCAG AA on --bg and --bg-raised; --line meets 3:1 for non-text marks. */
+/* "Signal" palette: midnight ink and warm paper, one signal-orange accent and a
+   status green for live marks. Every text pair here passes WCAG AA on --bg and
+   --bg-raised; --line meets 3:1 for non-text marks. */
 :root {
   color-scheme: light;
-  --bg: #fbfaf7;
+  --bg: #f6f5f1;
   --bg-raised: #ffffff;
-  --bg-sunken: #f4f2ed;
-  --text: #14171a;
-  --text-body: #3d434a;
-  --text-muted: #5a6169;
-  --border: #d9d5cb;
+  --bg-sunken: #edebe4;
+  --text: #0d1117;
+  --text-body: #343a44;
+  --text-muted: #565e6b;
+  --border: #d9d6cc;
   /* Diagram connectors and control boundaries need 3:1 non-text contrast. */
-  --line: #737d80;
-  --accent: #0b5d5e;
-  --accent-bright: #0b5d5e;
-  --accent-soft: #e4eeeb;
+  --line: #7a7f88;
+  --accent: #b93c0d;
+  --accent-bright: #b93c0d;
+  --accent-soft: #fbe7dc;
+  --signal: #ff6b35;
+  --live: #1f9d55;
   --accent2: #8a4b0f;
-  --inverse-bg: #14181d;
-  --inverse-text: #c5cfda;
+  --inverse-bg: #0b0f17;
+  --inverse-text: #c5cbd6;
   --inverse-text-muted: #a8b5c3;
   --inverse-heading: #f1f5f9;
   --text-on-accent-bright: #ffffff;
@@ -56,7 +60,9 @@
   --font-lg: 1.5rem;
   --font-xl: 2rem;
   --font-hero: clamp(2.75rem, 6vw, 5rem);
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-round: 999px;
@@ -65,20 +71,22 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e1012;
-  --bg-raised: #16191c;
-  --bg-sunken: #121417;
-  --text: #f2f3f1;
-  --text-body: #c7cbcf;
-  --text-muted: #9ca3a9;
-  --border: #30353b;
-  --line: #6d7881;
-  --accent: #7fd1c7;
-  --accent-bright: #7fd1c7;
-  --accent-soft: #15302d;
+  --bg: #0b0f17;
+  --bg-raised: #121826;
+  --bg-sunken: #0f141f;
+  --text: #eef1f6;
+  --text-body: #c4cad6;
+  --text-muted: #969fb0;
+  --border: #252d3d;
+  --line: #6b7486;
+  --accent: #ff8a5c;
+  --accent-bright: #ff8a5c;
+  --accent-soft: #2b1a12;
+  --signal: #ff6b35;
+  --live: #3ddc84;
   --accent2: #e6b566;
-  --inverse-bg: #181c21;
-  --text-on-accent-bright: #0d2523;
+  --inverse-bg: #121826;
+  --text-on-accent-bright: #1a0d06;
   --danger: #f0958d;
   --shadow-lift: 0 18px 36px -22px rgb(0 0 0 / 0.7);
 }
@@ -897,7 +905,7 @@ html.js .reveal-in {
 }
 .not-found h1 {
   font-size: var(--font-hero);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   margin: 14px 0 18px;
 }
 .not-found-lede {
@@ -1294,7 +1302,7 @@ section.band {
 .portfolio-home .hero h1 {
   margin: 20px 0 24px;
   font-size: var(--font-hero);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   line-height: 1.04;
   letter-spacing: -0.015em;
   text-transform: none;
@@ -1492,8 +1500,8 @@ body {
 h1,
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-weight: var(--display-weight);
+  letter-spacing: -0.025em;
   line-height: 1.04;
 }
 h1 em,
@@ -1532,8 +1540,8 @@ nav.topnav {
   min-height: 68px;
 }
 .brand {
-  font: 400 1.5rem/1 var(--font-display);
-  letter-spacing: -0.01em;
+  font: var(--display-weight) 1.5rem/1 var(--font-display);
+  letter-spacing: -0.025em;
 }
 .navlinks {
   gap: 28px;
@@ -1623,7 +1631,7 @@ nav.topnav {
   margin: 20px 0 28px;
   font-family: var(--font-display);
   font-size: var(--font-hero);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   line-height: 1.02;
   letter-spacing: -0.02em;
 }
@@ -1686,8 +1694,8 @@ nav.topnav {
 .portfolio-home .stat strong {
   display: block;
   margin: 0 0 8px;
-  font: 400 2.75rem/1 var(--font-display);
-  letter-spacing: -0.01em;
+  font: var(--display-weight) 2.75rem/1 var(--font-display);
+  letter-spacing: -0.025em;
   color: var(--text);
 }
 .portfolio-home .stat a:hover strong {
@@ -1712,8 +1720,8 @@ nav.topnav {
 .portfolio-home .background-grid h2,
 .portfolio-home .closing h2 {
   margin: 12px 0 0;
-  font: 400 clamp(2.125rem, 3.8vw, 3.25rem)/1.06 var(--font-display);
-  letter-spacing: -0.015em;
+  font: var(--display-weight) clamp(2.125rem, 3.8vw, 3.25rem)/1.06 var(--font-display);
+  letter-spacing: -0.025em;
   color: var(--text);
 }
 .portfolio-home .section-head > p {
@@ -1763,7 +1771,7 @@ nav.topnav {
 }
 .capability-proof strong {
   display: block;
-  font: 400 1.875rem/1.1 var(--font-display);
+  font: var(--display-weight) 1.875rem/1.1 var(--font-display);
   color: var(--accent);
 }
 .capability-proof span {
@@ -1993,7 +2001,7 @@ nav.topnav {
   background: linear-gradient(90deg, transparent, var(--bg-sunken) 12%, var(--bg-sunken) 88%, transparent);
 }
 .case-num {
-  font: 400 1.25rem/1 var(--font-display);
+  font: var(--display-weight) 1.25rem/1 var(--font-display);
   color: var(--text-muted);
 }
 .portfolio-home .case h3 {
@@ -2035,7 +2043,7 @@ nav.topnav {
 }
 .portfolio-home .case-result strong {
   display: block;
-  font: 400 1.625rem/1.1 var(--font-display);
+  font: var(--display-weight) 1.625rem/1.1 var(--font-display);
   color: var(--text);
 }
 .portfolio-home .case-result span {
@@ -2081,7 +2089,7 @@ nav.topnav {
   content: "0" counter(habit);
   display: block;
   margin-bottom: 18px;
-  font: italic 400 1.75rem/1 var(--font-display);
+  font: var(--display-weight) 1.75rem/1 var(--font-display);
   color: var(--accent);
 }
 .habits h3 {
@@ -2160,8 +2168,8 @@ nav.topnav {
 }
 .portfolio-home .period {
   margin-bottom: 6px;
-  font: 600 0.75rem/1.5 "Inter", system-ui, sans-serif;
-  letter-spacing: 0.09em;
+  font: 500 0.75rem/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -2234,7 +2242,7 @@ nav.topnav {
   color: var(--text-muted);
 }
 .path-row strong {
-  font: 400 1.625rem/1.2 var(--font-display);
+  font: var(--display-weight) 1.625rem/1.2 var(--font-display);
   color: var(--text);
   transition: color 0.2s var(--ease);
 }
@@ -2269,14 +2277,15 @@ nav.topnav {
 }
 .quote-mark {
   height: 0.55em;
-  font: 400 4rem/1 var(--font-display);
+  font: var(--display-weight) 4rem/1 var(--font-display);
   color: var(--accent);
 }
 .quote blockquote {
   margin: 0 0 28px;
 }
 .quote blockquote p {
-  font: 400 1.5rem/1.32 var(--font-display);
+  font: 400 1.25rem/1.45 var(--font-display);
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 .quote figcaption {
@@ -2331,7 +2340,7 @@ nav.topnav {
   gap: 8px;
 }
 .post-row strong {
-  font: 400 1.625rem/1.2 var(--font-display);
+  font: var(--display-weight) 1.625rem/1.2 var(--font-display);
   color: var(--text);
   transition: color 0.2s var(--ease);
 }
@@ -2424,7 +2433,7 @@ nav.topnav {
   gap: 18px;
 }
 .portfolio-home .contact-actions .email {
-  font: 400 clamp(1.5rem, 2.4vw, 2rem)/1.2 var(--font-display);
+  font: var(--display-weight) clamp(1.5rem, 2.4vw, 2rem)/1.2 var(--font-display);
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
@@ -2658,12 +2667,12 @@ footer {
   color: var(--accent);
 }
 .fde-hub-stats .stat strong {
-  font: 400 2.5rem/1 var(--font-display);
-  letter-spacing: -0.01em;
+  font: var(--display-weight) 2.5rem/1 var(--font-display);
+  letter-spacing: -0.025em;
 }
 .fde-block-head h2 {
-  font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.08 var(--font-display);
-  letter-spacing: -0.015em;
+  font: var(--display-weight) clamp(2rem, 3.4vw, 2.75rem)/1.08 var(--font-display);
+  letter-spacing: -0.025em;
 }
 .fde-built-card,
 .fde-section .cred {
@@ -2691,24 +2700,24 @@ footer {
 
 /* ------------------------------------------------------------- Ink bands */
 /* The contact band at the end of every page, and any section marked
-   .band-ink (How I work on the homepage), sit on a deep ink-teal. They
+   .band-ink (How I work on the homepage), sit on midnight ink. They
    redefine the colour tokens, so everything inside (text, links, buttons,
    panels, dividers) adapts without its own dark-mode rules. Contrast on the
-   band: body text 10.5:1, secondary text 7.3:1, accent 9:1. */
+   band: body text 11:1, secondary text 7:1, accent 7.6:1. */
 .closing,
 .band-ink {
-  --bg: #0f2526;
-  --bg-raised: #15302f;
-  --bg-sunken: #15302f;
-  --text: #f2f5f3;
-  --text-body: #c8d4d2;
-  --text-muted: #9fb3b0;
-  --border: #284243;
-  --line: #6f8987;
-  --accent: #7fd1c7;
-  --accent-bright: #7fd1c7;
-  --accent-soft: #173a38;
-  --text-on-accent-bright: #0d2523;
+  --bg: #0b0f17;
+  --bg-raised: #131a28;
+  --bg-sunken: #131a28;
+  --text: #f3f5f9;
+  --text-body: #c6ccd8;
+  --text-muted: #9aa3b4;
+  --border: #242c3c;
+  --line: #6b7486;
+  --accent: #ff8a5c;
+  --accent-bright: #ff8a5c;
+  --accent-soft: #2b1a12;
+  --text-on-accent-bright: #1a0d06;
   --shadow-lift: 0 18px 36px -22px rgb(0 0 0 / 0.7);
   color-scheme: dark;
   background: var(--bg);
@@ -2716,10 +2725,10 @@ footer {
 }
 /* On the dark theme the band is lifted a little so it still reads as a band. */
 :root[data-theme="dark"] :is(.closing, .band-ink) {
-  --bg: #12211f;
-  --bg-raised: #182b29;
-  --bg-sunken: #182b29;
-  --border: #263b39;
+  --bg: #121826;
+  --bg-raised: #19212f;
+  --bg-sunken: #19212f;
+  --border: #2a3344;
 }
 .portfolio-home main > section.band-ink {
   border-top-color: transparent;
@@ -2737,12 +2746,363 @@ footer {
 .deepdive .closing h2,
 .deepdive main section > .wrap > h2:not(.section-eyebrow) {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: var(--display-weight);
+  letter-spacing: -0.025em;
   line-height: 1.12;
   color: var(--text);
 }
 .deepdive main section > .wrap > h2:not(.section-eyebrow),
 .deepdive .closing h2 {
   font-size: clamp(1.875rem, 3vw, 2.375rem);
+}
+
+/* ===================================================== Signal redesign (2026-12)
+   One layer on top of the editorial base: a grotesk display face, monospace
+   for every label, metric, and date, signal-orange emphasis on midnight and
+   paper, and a hero that reads like a status board. Colours come from the
+   tokens at the top, so the dark theme and the ink bands follow along. */
+
+/* Labels, dates, counts, and tool names share one monospace voice. */
+.eyebrow,
+.index-title,
+.path-eyebrow,
+.period,
+.change-num,
+.recent-card-tag,
+.recent-card-badge,
+.capability-tools a,
+.quote-rel,
+.hero-tag,
+.track-record-head {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.eyebrow,
+.index-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--accent);
+}
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--signal);
+}
+.index-title::before {
+  content: "//" / "";
+  color: var(--accent);
+}
+
+/* Headings: tighter, heavier, no italics. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.035em;
+}
+.portfolio-home .section-head h2,
+.portfolio-home main section h2 {
+  letter-spacing: -0.035em;
+}
+h1 em,
+h2 em {
+  font-style: normal;
+  color: var(--accent);
+  background: linear-gradient(transparent 82%, color-mix(in srgb, var(--signal) 28%, transparent) 82%);
+}
+
+/* Navigation: a square signal mark before the name, a solid ink CTA. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 1.125rem/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.brand::before {
+  content: "PA" / "";
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--text);
+  color: var(--bg);
+  font: 700 0.75rem/1 var(--font-mono);
+  letter-spacing: 0;
+  box-shadow: inset -4px -4px 0 0 var(--signal);
+}
+.navlinks a.nav-cta {
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+}
+.navlinks a.nav-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent-bright);
+}
+.navlinks a.is-current {
+  text-decoration-color: var(--signal);
+}
+
+/* Buttons: squarer, ink by default, signal on hover. */
+.button {
+  border-radius: 10px;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.button::after {
+  content: "→" / "";
+  transition: transform 0.2s var(--ease);
+}
+.button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent-bright);
+}
+.button:hover::after {
+  transform: translateX(3px);
+}
+.closing .button,
+.band-ink .button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent-bright);
+}
+.closing .button:hover,
+.band-ink .button:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.text-link {
+  text-decoration-color: var(--signal);
+}
+
+/* Hero: a faint blueprint grid behind the copy, a live status tag. */
+.portfolio-home .hero {
+  position: relative;
+  isolation: isolate;
+}
+.portfolio-home .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 35%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+.live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--live);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--live);
+  opacity: 0;
+  animation: live-pulse 2.4s var(--ease) infinite;
+}
+@keyframes live-pulse {
+  0% { transform: scale(0.5); opacity: 0.7; }
+  80%, 100% { transform: scale(1.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after { animation: none; }
+}
+.portfolio-home .hero h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.hero-portrait img {
+  border-radius: 18px;
+  box-shadow: 14px 14px 0 0 var(--signal);
+}
+
+/* Track record: the four proof figures as one midnight status panel. */
+.track-record {
+  --bg: #0b0f17;
+  --bg-sunken: #151c2b;
+  --text: #f3f5f9;
+  --text-muted: #9aa3b4;
+  --border: #242c3c;
+  --accent: #ff8a5c;
+  margin-top: 72px;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text-muted);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .track-record {
+  --bg: #121826;
+  --bg-sunken: #19212f;
+  --border: #2a3344;
+  border: 1px solid var(--border);
+}
+.track-record-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.track-record-head > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.portfolio-home .track-record .stats {
+  margin: 0;
+  border: 0;
+}
+.portfolio-home .track-record .stat {
+  border-left-color: var(--border);
+}
+.portfolio-home .track-record .stat a,
+.portfolio-home .track-record .stat:first-child a {
+  padding: 28px;
+}
+.portfolio-home .track-record .stat strong {
+  color: var(--text);
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+.portfolio-home .track-record .stat span {
+  color: var(--text-muted);
+}
+.portfolio-home .track-record .stat a:hover strong {
+  color: var(--accent);
+}
+
+/* Capability cards: metric in signal, tools as monospace tags. */
+.capability-proof strong {
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+.capability-tools a {
+  border-radius: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+.capability-tools a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Latest case studies: a signal edge appears on hover. */
+.recent-card-link {
+  position: relative;
+  border-radius: 14px;
+}
+.recent-card-link::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+  z-index: 1;
+}
+.recent-card-link:hover::before,
+.recent-card-link:focus-visible::before {
+  transform: scaleX(1);
+}
+.recent-card-badge {
+  font-size: 0.6875rem;
+}
+
+/* Recommendations: a solid signal quote mark. */
+.quote-mark {
+  color: var(--signal);
+}
+
+@media (max-width: 720px) {
+  .track-record-head {
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 20px;
+  }
+  .portfolio-home .track-record .stat a,
+  .portfolio-home .track-record .stat:first-child a {
+    padding: 20px;
+  }
+  .hero-portrait img {
+    box-shadow: 8px 8px 0 0 var(--signal);
+  }
+}
+
+/* The grotesk is wider than the old serif, so section headings step down. */
+.portfolio-home .section-head h2,
+.portfolio-home #background h2,
+.portfolio-home .closing h2 {
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+}
+.portfolio-home .hero {
+  border-bottom: 0;
+}
+.portfolio-home .hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+}
+.hero-portrait img {
+  box-shadow: -14px 14px 0 0 var(--signal);
+}
+@media (max-width: 720px) {
+  .hero-portrait img {
+    box-shadow: -8px 8px 0 0 var(--signal);
+  }
+}
+@media (max-width: 520px) {
+  .brand {
+    gap: 8px;
+    font-size: 1rem;
+  }
+  .brand::before {
+    width: 26px;
+    height: 26px;
+    font-size: 0.6875rem;
+  }
+  .portfolio-home .track-record .stat strong {
+    font-size: 1.75rem;
+  }
 }

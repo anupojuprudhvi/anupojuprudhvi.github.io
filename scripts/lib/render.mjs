@@ -77,7 +77,7 @@ export function head({ title, ogTitle = title, summary, canonical, ogImage = "og
     <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml" />
     <script src="${up}assets/theme.js"></script>
     <link rel="preload" href="${up}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="${up}assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="${up}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     ${css.map((name) => `<link rel="stylesheet" href="${up}assets/${name}.css" />`).join("\n    ")}
     ${ld.map((value) => `<script type="application/ld+json">${typeof value === "string" ? value : jsonLd(value)}</script>`).join("\n    ")}
   </head>`;
@@ -606,13 +606,12 @@ ${siteTopNav({ up: "../", active: "case-studies" })}
       <section class="uc-head">
         <div class="wrap">
           <p class="eyebrow">Case study library</p>
-          <h1>Browse the work by industry, capability, or tool.</h1>
+          <h1>Find the work by industry, capability, or tool.</h1>
           <p class="uc-lede">
-            Project case studies from enterprise AWS delivery — each one written
-            up with the context, constraint, approach, and trade-offs. Start with
-            a project overview for the business context and architecture scope, then open
-            the linked technical detail for the architecture depth. Client details
-            are anonymized; the engineering is not.
+            Each case study covers the context, the constraint, the approach, and
+            the trade-offs. Start with a project overview for the big picture, or
+            open any study for the technical depth. Client names are withheld;
+            the engineering is not.
           </p>
           <div class="uc-controls">
             <label class="uc-search">
@@ -774,7 +773,7 @@ export function learningPathPage(d, bodyHtml, { up, url, prev, next, track, docs
         </a>`
       : `<a class="lp-nav-link prev" href="${a(`learning-paths/${track.id}/index.html`)}">
           <span class="lp-nav-label">← Curriculum</span>
-          <span class="lp-nav-title">Track Overview</span>
+          <span class="lp-nav-title">Track overview</span>
         </a>`,
     next
       ? `<a class="lp-nav-link next" href="${a(next.url)}">
@@ -782,8 +781,8 @@ export function learningPathPage(d, bodyHtml, { up, url, prev, next, track, docs
           <span class="lp-nav-title">${esc(next.title)}</span>
         </a>`
       : `<a class="lp-nav-link next" href="${a("learning-paths/index.html")}">
-          <span class="lp-nav-label">Track Complete →</span>
-          <span class="lp-nav-title">All Learning Paths</span>
+          <span class="lp-nav-label">Track complete →</span>
+          <span class="lp-nav-title">All learning paths</span>
         </a>`,
   ]
     .filter(Boolean)

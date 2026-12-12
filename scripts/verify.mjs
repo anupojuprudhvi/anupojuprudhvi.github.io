@@ -183,7 +183,7 @@ try {
     );
     if (file === "index.html") {
       assert.equal(await page.locator("#work .case").count(), projects.length);
-      assert.equal(await page.getByRole("link", {name:"Explore case studies", exact:true}).count(), 1);
+      assert.equal(await page.getByRole("link", {name:"See the case studies", exact:true}).count(), 1);
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
       await page.getByRole("button", { name: "Copy email address" }).click();
       assert.equal(
@@ -246,7 +246,7 @@ try {
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "a saved choice wins over OS changes");
   await Promise.all([
     page.waitForURL(/case-studies/),
-    page.getByRole("link", {name:"Explore case studies", exact:true}).click(),
+    page.getByRole("link", {name:"See the case studies", exact:true}).click(),
   ]);
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.reload();
@@ -391,7 +391,7 @@ try {
   const plain = await nojs.newPage();
   await plain.goto(base);
   assert.equal(await plain.locator("#work .case").count(), projects.length, "every engagement shows without JavaScript");
-  assert.equal(await plain.getByRole("link", {name:"Explore case studies", exact:true}).count(), 1);
+  assert.equal(await plain.getByRole("link", {name:"See the case studies", exact:true}).count(), 1);
   const index = JSON.parse(fs.readFileSync(path.join(root, "assets/case-studies.json"), "utf8"));
   for (const project of new Set(index.map((item) => item.project))) {
     await plain.goto(`${base}/case-studies/${project}/index.html`);

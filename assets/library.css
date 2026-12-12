@@ -16,9 +16,9 @@
   border-bottom: 1px solid var(--border);
 }
 .uc-head h1 {
-  font-size: var(--font-hero);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.04em;
   line-height: 1.02;
   margin: 20px 0 24px;
   max-width: 18ch;

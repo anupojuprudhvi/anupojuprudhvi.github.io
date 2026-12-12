@@ -303,12 +303,15 @@ full width. Below 1024px the navigation collapses behind the Menu button.
 
 Body text is Inter, self-hosted as one variable file in `assets/fonts/`
 (SIL Open Font License, `assets/fonts/OFL.txt`) and preloaded on every page.
-Page titles and section headings use Instrument Serif (regular and italic,
-`assets/fonts/instrument-serif-*.woff2`, SIL Open Font License,
-`assets/fonts/OFL-instrument-serif.txt`). The palette is warm neutrals with one
-teal accent; tokens live at the top of `site.css`. The contact band on every
-page, and homepage sections marked `.band-ink`, sit on a deep ink-teal: the
-"Ink bands" block at the end of `site.css` redefines the tokens inside them.
+Page titles and section headings use Space Grotesk, and labels, metrics, and
+dates use JetBrains Mono (both variable files in `assets/fonts/`, SIL Open Font
+License, `assets/fonts/OFL-space-grotesk.txt` and `OFL-jetbrains-mono.txt`).
+The "Signal" palette is warm paper and midnight ink with one signal-orange
+accent and a status green for live marks; tokens live at the top of
+`site.css`. The contact band on every page, and homepage sections marked
+`.band-ink`, sit on midnight ink: the "Ink bands" block in `site.css` redefines
+the tokens inside them. The "Signal redesign" block at the end of `site.css`
+holds the hero status tag, the track-record panel, and the monospace labels.
 Running text on reading pages is 17px at about 75 characters a line.
 
 Learning-path modules follow one shape: "In this module, you'll learn to",

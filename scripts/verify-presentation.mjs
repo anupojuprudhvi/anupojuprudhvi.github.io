@@ -12,7 +12,7 @@ export async function verifyPresentation(browser, base) {
     assert.equal(await page.locator('.hero-raj, #companionHud, .companion-launcher').count(), 0);
     assert.equal(requests.some(url => /companion\.(js|css)|raj-poses/.test(url)), false);
     assert.equal(await page.locator('#statsRow').isVisible(), true);
-    assert.equal(await page.locator('a[href="#background"]').filter({hasText:'View experience'}).count(), 1);
+    assert.equal(await page.locator('a[href="#background"]').filter({hasText:'Career and credentials'}).count(), 1);
     assert.equal(await page.locator('.role').count(), 3);
     // Skimmers meet "What I do" before the selected work.
     assert.equal(await page.evaluate(() => document.querySelector('.expertise-deck').compareDocumentPosition(document.querySelector('#latestTitle')) & Node.DOCUMENT_POSITION_FOLLOWING), 4);

@@ -709,7 +709,7 @@
     "summary": "Designing an ACID-compliant Medallion lakehouse on AWS with domain-isolated S3 storage, PySpark transformations, and automated audit trails.",
     "project": "data-platform",
     "projectName": "Enterprise Data Lakehouse & Analytics Platform",
-    "projectShort": "Data Lakehouse",
+    "projectShort": "Data platform",
     "minutes": 4,
     "layer": "Data & storage",
     "stack": [
@@ -741,7 +741,7 @@
     "summary": "Reducing lakehouse operating costs through S3 Bucket Keys, VPC Gateway endpoints, Iceberg metadata pruning, and automated compute teardown.",
     "project": "data-platform",
     "projectName": "Enterprise Data Lakehouse & Analytics Platform",
-    "projectShort": "Data Lakehouse",
+    "projectShort": "Data platform",
     "minutes": 4,
     "layer": "Data & storage",
     "stack": [
