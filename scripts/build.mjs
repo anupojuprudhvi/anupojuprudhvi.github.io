@@ -32,7 +32,7 @@ import { esc } from "./lib/html.mjs";
 import { parseFrontMatter, renderBody, renderArticle } from "./lib/markdown.mjs";
 import { MOTIF_NAMES, LAYER_MOTIF, motifSvg } from "./lib/motifs.mjs";
 import { writingPostPage, writingIndexPage, writingHomeSection, postWords } from "./lib/writing.mjs";
-import { SITE, SITE_META, HEAD_SECURITY, readingMinutes, siteFooter, page, libraryPage, learningPathPage, redirectPage, siteTopNav, latestCaseStudies, learningPathRows, LAYER_ORDER } from "./lib/render.mjs";
+import { SITE, SITE_META, HEAD_SECURITY, readingMinutes, siteFooter, page, libraryPage, learningPathPage, redirectPage, siteTopNav, latestCaseStudies, learningPathRows, productCards, LAYER_ORDER } from "./lib/render.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = join(ROOT, "content/case-studies");
@@ -312,6 +312,9 @@ const recentDocs = recent.map((cfg) => {
   };
 });
 
+const productData = JSON.parse(readFileSync(join(ROOT, "content/products.json"), "utf8"));
+const publicProducts = productData.products.filter((p) => p.public !== false);
+
 emit(
   "index.html",
   template(readFileSync(join(ROOT, "content/home.html"), "utf8"), {
@@ -329,6 +332,9 @@ emit(
     headSecurity: HEAD_SECURITY,
     latestCaseStudies: latestCaseStudies(recentDocs),
     writing: writingHomeSection(posts),
+    productCount: publicProducts.length,
+    productCommits: esc(productData.summary.commits),
+    featuredProducts: productCards(productData, { featured: true }),
   }),
 );
 
@@ -353,6 +359,9 @@ if (existsSync(fdeSourcePath)) {
       siteNav: siteTopNav({ up: "../", active: "forward-deployed" }),
       siteFooter: siteFooter({ up: "../" }),
       headSecurity: HEAD_SECURITY,
+      productCount: publicProducts.length,
+      productCommits: esc(productData.summary.commits),
+      productGrid: productCards(productData, { prefix: "../" }),
     }),
   );
   written++;

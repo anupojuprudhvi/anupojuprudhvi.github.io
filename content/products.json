@@ -1,0 +1,201 @@
+{
+  "_note": "Products built end to end, shown on the homepage and the How I work page. Every fact must come from the product's own repository. Set \"public\": false to hide one. \"featured\": true puts it on the homepage. All are Prudhvi's own products (confirmed 2026-12-12); none are sold, so claim no users or customers.",
+  "summary": {
+    "products": 12,
+    "commits": "2,400+",
+    "period": "2026"
+  },
+  "products": [
+    {
+      "id": "cloudpath",
+      "name": "CloudPath",
+      "area": "Cloud migration",
+      "tagline": "AWS migration assessments, from raw discovery data to a client-ready deck.",
+      "detail": "Reads RVTools, Migration Evaluator, and Transform Discovery exports, then sizes and prices every workload against live AWS catalogs, plans migration waves, drafts the landing-zone network and Terraform, and writes the PowerPoint. A second module drafts RFP responses with an AI agent held to written evidence rules.",
+      "fact": "Priced against 243 real RDS instance classes",
+      "stack": [
+        "Node.js",
+        "SQLite",
+        "AWS Pricing",
+        "Terraform"
+      ],
+      "featured": true,
+      "public": true
+    },
+    {
+      "id": "nexuscore",
+      "name": "NexusCore AI",
+      "area": "Identity and access",
+      "tagline": "One place that knows who has access to what, across every SaaS tool.",
+      "detail": "An identity graph of employees, departments, and SaaS accounts, with joiner, mover, and leaver access changes run as durable workflows. Split into API, AI, web, worker, infrastructure, and manifest services, deployable to Amazon EKS.",
+      "fact": "Six services, Temporal workflows, EKS deployment",
+      "stack": [
+        "Python",
+        "Temporal",
+        "PostgreSQL",
+        "Amazon EKS"
+      ],
+      "featured": true,
+      "public": true
+    },
+    {
+      "id": "tracewell",
+      "name": "Tracewell",
+      "area": "Delivery tracking",
+      "tagline": "Ticketing, sprints, releases, and evidence for software and IT teams.",
+      "detail": "Follows work through the whole delivery life cycle: requests, bugs, incidents, sprints with burndown, releases, and change control, with an optional AWS plan builder and cost estimate. A Go server with plain browser assets, on a JSON file or PostgreSQL.",
+      "fact": "900+ commits since September 2026",
+      "stack": [
+        "Go",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "featured": true,
+      "public": true
+    },
+    {
+      "id": "ledgerflow",
+      "name": "LedgerFlow GST",
+      "area": "Tax compliance",
+      "tagline": "GST input-tax-credit checks for companies with several entities and ERPs.",
+      "detail": "Ingests purchase registers and government feeds, reconciles them three ways against operational proof, and produces an audit-grade settlement. Each tenant is isolated down to PostgreSQL row-level security, with role-based access for analysts and approvers.",
+      "fact": "Tenant isolation tested at the database row level",
+      "stack": [
+        "FastAPI",
+        "Next.js",
+        "PostgreSQL RLS",
+        "Redis"
+      ],
+      "featured": true,
+      "public": true
+    },
+    {
+      "id": "renewsure",
+      "name": "RenewSure",
+      "area": "Workflow automation",
+      "tagline": "Renewal reminders that escalate until someone acts.",
+      "detail": "Starts 90 days out and gets more frequent, reaching more senior people, until a renewal is approved, marked in progress, or extended. Microservices with an outbox for reliable email, an immutable audit log, and optional SSO.",
+      "fact": "Runs on one VM for about $12 to $25 a month",
+      "stack": [
+        "FastAPI",
+        "Celery",
+        "PostgreSQL",
+        "Terraform"
+      ],
+      "featured": true,
+      "public": true
+    },
+    {
+      "id": "archmap",
+      "name": "ArchMap",
+      "area": "Architecture tooling",
+      "tagline": "Interactive architecture diagrams from code or Terraform, fully offline.",
+      "detail": "Turns a JSON description, a code repository, or a Terraform folder into a single-file interactive diagram with pan and zoom, path tracing, guided story mode, and SVG, PNG, or video export. No external calls of any kind.",
+      "fact": "Draws a first diagram from .tf files with no credentials",
+      "stack": [
+        "Node.js",
+        "SVG",
+        "Terraform parsing"
+      ],
+      "featured": true,
+      "public": true
+    },
+    {
+      "id": "team-hub",
+      "name": "Team Workload Hub",
+      "area": "Team operations",
+      "tagline": "Who is available, what they are working on, and what is billable, by month.",
+      "detail": "Reads the workbooks engineers already fill in, so nothing is typed twice, and shows availability, billable work, and trends, with a scheduled weekly report.",
+      "fact": "29 automated sign-in and access checks",
+      "stack": [
+        "FastAPI",
+        "React",
+        "SQLite",
+        "pandas"
+      ],
+      "featured": false,
+      "public": true
+    },
+    {
+      "id": "billcraft",
+      "name": "BillCraft",
+      "area": "Retail",
+      "tagline": "Shop billing that the owner configures, synced across web and phone.",
+      "detail": "A point-of-sale and invoicing app with business presets, a configurable tax engine, custom fields, thermal and A4 receipts with UPI QR codes, and staff roles, sharing one API between the web app and the mobile app.",
+      "fact": "Web and mobile share one backend",
+      "stack": [
+        "Next.js",
+        "Expo",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "featured": false,
+      "public": true
+    },
+    {
+      "id": "paisapal",
+      "name": "PaisaPal",
+      "area": "Personal finance",
+      "tagline": "An offline-first weekly budget app for Android.",
+      "detail": "Weekly budgets, expense categories with per-vehicle fuel tracking, Excel reports with charts generated on the phone, and full backup and restore. All data stays on the device.",
+      "fact": "500+ commits; no cloud database",
+      "stack": [
+        "React",
+        "Capacitor",
+        "IndexedDB",
+        "Android"
+      ],
+      "featured": false,
+      "public": true
+    },
+    {
+      "id": "alumni",
+      "name": "Alumni network",
+      "area": "Community",
+      "tagline": "A verified alumni network for colleges: directory, events, jobs, and mentoring.",
+      "detail": "A mobile app and API with a verified directory, feed, events, jobs, mentorship, messaging, and fundraising, configurable per college, with CI that builds installable Android and store bundles.",
+      "fact": "One codebase, configured per college",
+      "stack": [
+        "Expo",
+        "Fastify",
+        "Drizzle",
+        "PostgreSQL"
+      ],
+      "featured": false,
+      "public": true
+    },
+    {
+      "id": "pdf-optimizer",
+      "name": "PDF Optimizer",
+      "area": "Document processing",
+      "tagline": "PDF compression to an exact size, hardened and self-hosted.",
+      "detail": "Compression and conversion engines with exact size targeting and batch mode, taken from a serverless deployment that did not run to a self-audited WebAssembly engine on a self-hosted stack.",
+      "fact": "First load 1.47 MB to 106 KB (~93%)",
+      "stack": [
+        "Node.js",
+        "WebAssembly",
+        "Supabase",
+        "Stripe"
+      ],
+      "caseStudy": "case-studies/independent-products/solo-saas-hardening-ai-agentic-engineering.html",
+      "featured": false,
+      "public": true
+    },
+    {
+      "id": "hrms",
+      "name": "HRMS assistant",
+      "area": "Workforce",
+      "tagline": "Leave, attendance, timesheets, and policy answers in one place.",
+      "detail": "Leave, attendance, shifts, timesheets, the org chart, assets, and policy documents in one tool. The assistant handles everyday requests in plain language and answers policy questions by quoting the company's own handbook, with the page.",
+      "fact": "Each company's data kept separate and tested",
+      "stack": [
+        "FastAPI",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "caseStudy": "case-studies/independent-products/ai-assisted-hrms-tool.html",
+      "featured": false,
+      "public": true
+    }
+  ]
+}

@@ -908,3 +908,30 @@ export function redirectPage({ title, to, canonical }) {
 </html>
 `;
 }
+
+/* ------------------------------------------------------- Products built */
+/**
+ * Cards for content/products.json: products built end to end. `featured`
+ * limits the list to the homepage picks; `prefix` fixes links by page depth.
+ */
+export function productCards(data, { featured = false, prefix = "" } = {}) {
+  const items = (data.products || []).filter((p) => p.public !== false && (!featured || p.featured));
+  for (const p of items) {
+    for (const key of ["id", "name", "area", "tagline", "fact"]) {
+      if (!p[key]) throw new Error(`products.json ${p.id || "?"}: missing ${key}`);
+    }
+  }
+  return items
+    .map(
+      (p) => `            <li class="product-card" id="product-${esc(p.id)}">
+              <p class="product-area">${esc(p.area)}</p>
+              <h3>${esc(p.name)}</h3>
+              <p class="product-tagline">${esc(p.tagline)}</p>${!featured && p.detail ? `
+              <p class="product-detail">${esc(p.detail)}</p>` : ""}
+              <p class="product-fact">${esc(p.fact)}</p>
+              <ul class="product-stack" aria-label="Built with">${(p.stack || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${p.caseStudy ? `
+              <a class="text-link" href="${prefix}${esc(p.caseStudy)}">Read the case study <span aria-hidden="true">→</span></a>` : ""}
+            </li>`,
+    )
+    .join("\n");
+}
