@@ -1,5 +1,5 @@
 {
-  "_note": "Products built end to end, shown on the homepage and the How I work page. Every fact must come from the product's own repository. Set \"public\": false to hide one. \"featured\": true puts it on the homepage. All are Prudhvi's own products (confirmed 2026-12-12); none are sold, so claim no users or customers.",
+  "_note": "Products built end to end, shown on the homepage and the Forward-deployed page. Every fact must come from the product's own repository. Set \"public\": false to hide one. \"featured\": true puts it on the homepage. All are Prudhvi's own products (confirmed 2026-12-12); none are sold, so claim no users or customers.",
   "summary": {
     "products": 12,
     "commits": "2,400+",

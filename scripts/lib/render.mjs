@@ -106,7 +106,7 @@ export function siteFooter({ up = "", home = false } = {}) {
           <a href="${a("case-studies/index.html")}">Case studies</a>${SITE_META.writing ? `
           <a href="${a("writing/index.html")}">Writing</a>` : ""}
           <a href="${a("learning-paths/index.html")}">Learning paths</a>
-          <a href="${a("forward-deployed/index.html")}">How I work</a>
+          <a href="${a("forward-deployed/index.html")}">Forward-deployed</a>
           <a href="${page}#background">Experience</a>
           <a href="${page}#contact">Contact</a>
         </nav>
@@ -146,7 +146,7 @@ export function siteTopNav({
           <a href="${a("case-studies/index.html")}"${current("case-studies")}>Case studies</a>${SITE_META.writing ? `
           <a href="${a("writing/index.html")}"${current("writing")}>Writing</a>` : ""}
           <a href="${a("learning-paths/index.html")}"${current("learning-paths")}>Learning paths</a>
-          <a href="${a("forward-deployed/index.html")}"${current("forward-deployed")}>How I work</a>
+          <a href="${a("forward-deployed/index.html")}"${current("forward-deployed")}>Forward-deployed</a>
           <a href="${page}#background">Experience</a>
           <a href="${page}#contact" class="nav-cta">Contact</a>
         </div>

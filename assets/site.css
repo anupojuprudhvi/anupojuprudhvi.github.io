@@ -3201,3 +3201,11 @@ h2 em {
 @media (max-width: 640px) {
   .product-grid { grid-template-columns: 1fr; }
 }
+
+/* Keep each nav label on one line; tighten the gaps before the menu collapses. */
+.navlinks a {
+  white-space: nowrap;
+}
+@media (max-width: 1280px) {
+  .navlinks { gap: 18px; font-size: 0.875rem; }
+}
