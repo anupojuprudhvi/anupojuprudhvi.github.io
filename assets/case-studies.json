@@ -593,6 +593,70 @@
     "solution": "Designed the target cloud architecture and wrote the Service Mapping Matrix translating monolithic components to AWS managed equivalents: migrating self-hosted MQTT to AWS IoT Core, background processing to Amazon EKS on AWS Graviton, telemetry streaming to Amazon Kinesis, and operational persistence to Amazon Aurora and Amazon DynamoDB. Built the 3-year capacity cost models, authored the MAP Assessment Final Report, and established the technical governance and cadence framework for the Mobilize phase."
   },
   {
+    "title": "Consumer app · Supabase and Vercel to AWS, MAP assessment",
+    "nav": "Consumer app MAP assess",
+    "summary": "An AWS MAP assessment for a consumer mobile and web app running on a backend-as-a-service and a front-end host. The work produced a go or no-go view, a lean target architecture with the risks marked, and an honest answer to whether moving was worth it.",
+    "project": "partner-engagements",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
+    "minutes": 3,
+    "layer": "Migration & strategy",
+    "stack": [
+      "AWS Amplify",
+      "Amazon Cognito",
+      "API Gateway",
+      "AWS Lambda",
+      "Amazon RDS for PostgreSQL",
+      "Amazon S3",
+      "Amazon SQS",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "tags": [
+      "migration",
+      "map-assess",
+      "serverless",
+      "supabase",
+      "cognito",
+      "well-architected",
+      "architecture-options"
+    ],
+    "url": "case-studies/partner-engagements/consumer-app-supabase-to-aws-map-assessment.html",
+    "problem": "A consumer app with a mobile client and a web client ran on a backend-as-a-service for sign-in, data, files, and functions, with a separate host for the web app. The team wanted to know whether moving to AWS made sense, and if so which parts to move. Staying where they were was a valid answer. The design also had to stay small and mostly billed by use, because the product is early.",
+    "solution": "Ran a structured assessment, not a migration. Took an inventory of the apps, functions, data rules, and sign-in methods, compared several target designs, and developed one lean, managed option in depth. Every claim in the design was marked as a fact, an assumption, or something that must be proven by a technical test before anyone relies on it."
+  },
+  {
+    "title": "Document AI SaaS · Azure to AWS, MAP assessment",
+    "nav": "Document AI SaaS MAP assess",
+    "summary": "An AWS MAP assessment for an early document question-and-answer product running as a single-tenant MVP on another cloud. The work compared two AWS designs for indexing and search, set out how customers are kept apart, and kept every unproven claim labelled.",
+    "project": "partner-engagements",
+    "projectName": "Cloud Migration Engagements",
+    "projectShort": "Migration",
+    "minutes": 3,
+    "layer": "Migration & strategy",
+    "stack": [
+      "AWS Amplify",
+      "Amazon Cognito",
+      "Amazon ECS Fargate",
+      "Amazon Bedrock Knowledge Bases",
+      "Amazon Aurora PostgreSQL",
+      "pgvector",
+      "Amazon S3"
+    ],
+    "tags": [
+      "migration",
+      "map-assess",
+      "rag",
+      "multi-tenant",
+      "bedrock",
+      "aurora",
+      "tenant-isolation"
+    ],
+    "url": "case-studies/partner-engagements/saas-document-ai-aws-map-assessment.html",
+    "problem": "A young software company had a working MVP that lets organizations upload documents, ask cited questions against them, and draft new documents from templates. It ran on a basic setup on another cloud and called an outside AI provider. The question was whether to move it to a multi-tenant software-as-a-service platform on AWS, and how, without committing before the facts were in.",
+    "solution": "Ran an assessment, not a migration. Documented how the current retrieval pipeline works, then designed two AWS options that share the same front end, sign-in, and Python application logic and differ only in how documents are indexed and searched. Compared them on the work the company would own, search quality, consistency, customer separation, citations, and recovery."
+  },
+  {
     "title": "Enterprise AdTech SaaS · Cloud marketplace onboarding",
     "nav": "AdTech SaaS marketplace onboarding",
     "summary": "Getting an AdTech SaaS product listed and sold through a cloud marketplace: the buyer sign-up flow, usage-based billing, and checks after launch.",
@@ -818,5 +882,173 @@
     "url": "case-studies/independent-products/solo-saas-hardening-ai-agentic-engineering.html",
     "problem": "A solo-built PDF compression and conversion product first deployed to Vercel's serverless platform, but the architecture it was first deployed with was built around assumptions serverless doesn't support: a native-binary PDF rendering library that can't load its system dependencies in a Lambda-style runtime, a worker file `pdf.js` needs that the deployment bundler couldn't trace and include, and a file-based SQLite database on a filesystem that's read-only and wiped between invocations. On top of that, the app includes Stripe checkout for buying credits and had never had a dedicated security pass.",
     "solution": "A systematic, documented engineering pass (one person, working through a formalized AI-agent-assisted workflow) that replaced the native-binary rendering stack with a pure WebAssembly engine, moved the data to Postgres, ran a full security audit that found and fixed nine real findings including a critical payment-integrity bug, and cut the app's first-load payload by roughly 93%. The product then left Vercel entirely for a self-hosted Supabase stack and a Docker deployment, so any user data stays on infrastructure I control."
+  },
+  {
+    "title": "CloudPath: turning raw VMware discovery exports into an AWS migration business case",
+    "nav": "CloudPath assessment platform",
+    "summary": "A migration-assessment platform I built alone. It reads discovery exports, classifies every server with fixed rules, prices it against live AWS catalogs, and produces the report, wave plan, Terraform, and executive deck, with no AI guessing in the numbers.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Migration & strategy",
+    "stack": [
+      "Node.js",
+      "SQLite",
+      "Terraform",
+      "AWS Pricing",
+      "AWS MAP"
+    ],
+    "tags": [
+      "migration",
+      "map-assessment",
+      "tco",
+      "terraform",
+      "deterministic",
+      "ai-assisted-engineering"
+    ],
+    "url": "case-studies/independent-products/cloudpath-migration-assessment-platform.html",
+    "problem": "A migration assessment starts from a spreadsheet export of someone else's data centre. It has to be read, cleaned, classified, priced, and turned into a plan, and each of those steps is usually manual, slow, and hard to audit. If the export is incomplete, every number built on it is quietly wrong.",
+    "solution": "CloudPath reads RVTools, Migration Evaluator, and Transform Discovery exports directly. Every server is classified by a fixed, readable rule set, sized and priced against live AWS price catalogs, and rolled up into a TCO, a migration wave plan, a target network design, modular Terraform, and a client-ready PowerPoint deck. The same file always produces the same result."
+  },
+  {
+    "title": "NexusCore AI: one source of truth for who has access to what",
+    "nav": "NexusCore identity platform",
+    "summary": "A multi-service identity and access platform I built alone. It keeps a graph of every employee and their SaaS accounts, runs joiner, mover, and leaver changes as durable workflows, and deploys to Amazon EKS through GitOps.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Platform & delivery",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Temporal",
+      "PostgreSQL",
+      "Amazon EKS",
+      "Terraform",
+      "ArgoCD"
+    ],
+    "tags": [
+      "identity",
+      "access",
+      "workflows",
+      "gitops",
+      "eks",
+      "ai-assisted-engineering"
+    ],
+    "url": "case-studies/independent-products/nexuscore-identity-lifecycle-platform.html",
+    "problem": "In most companies nobody can say for certain who has access to what. People join, move teams, and leave, and each change has to reach every SaaS tool. Done by hand it is slow, easy to forget, and leaves accounts open after someone has left.",
+    "solution": "NexusCore keeps an identity graph of employees, departments, and their SaaS accounts. Joiner, mover, and leaver changes run as durable Temporal workflows, so a step that fails is retried and the history is recorded. The platform is split into separate services and repositories and deployed to Amazon EKS with Terraform and GitOps."
+  },
+  {
+    "title": "Tracewell: ticketing and delivery tracking that keeps its evidence",
+    "nav": "Tracewell delivery tracking",
+    "summary": "A ticketing, planning, and delivery-tracking product I built alone in Go. Work moves from request to release with sprints, change control, delivery evidence, and an audit trail, and the product plan says plainly what is built and what is still planned.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Product engineering",
+    "stack": [
+      "Go",
+      "PostgreSQL",
+      "Docker",
+      "Playwright"
+    ],
+    "tags": [
+      "ticketing",
+      "delivery",
+      "sprints",
+      "rbac",
+      "ai-assisted-engineering"
+    ],
+    "url": "case-studies/independent-products/tracewell-delivery-tracking-platform.html",
+    "problem": "Delivery work is tracked in one tool, the code in another, and the proof that something shipped in a third. When someone asks what changed, who approved it, and what was deployed, the answer takes a search through all three.",
+    "solution": "Tracewell follows work through the whole delivery life cycle: requests, bugs, incidents, sprints with burndown, releases, and change control. Tickets link to the repositories, pull requests, pipelines, and deployments that prove the work was done. It is not tied to cloud work, though it ships optional AWS planning templates."
+  },
+  {
+    "title": "LedgerFlow GST: proving every rupee of input tax credit before it is claimed",
+    "nav": "LedgerFlow GST reconciliation",
+    "summary": "An input-tax-credit reconciliation platform I built alone. It ingests purchase registers and government return data, reconciles them, and keeps each tenant's data isolated down to the database row. Matching against proof of receipt is the next phase.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Applications & integration",
+    "stack": [
+      "FastAPI",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "tags": [
+      "gst",
+      "reconciliation",
+      "multi-tenant",
+      "rbac",
+      "ai-assisted-engineering"
+    ],
+    "url": "case-studies/independent-products/ledgerflow-gst-itc-reconciliation.html",
+    "problem": "A company can reduce its tax by the credit on what it buys, but only if each invoice is eligible, was actually received, was reported by the supplier, and is claimed on time. In a large organisation the evidence sits in six to ten different systems, and the rules are strict and invoice-level.",
+    "solution": "LedgerFlow ingests purchase registers and the government return data, reconciles them in several passes, and records a decision for each invoice. The design extends this to a three-way match against operational proof such as goods receipts, and builds a claim only from verified entries. Each tenant's data is separated at every layer."
+  },
+  {
+    "title": "Renewal reminder system: nobody finds out a contract expired by surprise",
+    "nav": "Renewal reminder system",
+    "summary": "A renewal tracking and escalation system I designed alone. Renewal dates drive reminders that grow louder as the date nears, and the escalation ladder is data a business user can edit. The specification is a draft awaiting sign-off, and the case study says so.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Applications & integration",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "Docker",
+      "Terraform",
+      "Ansible"
+    ],
+    "tags": [
+      "renewals",
+      "reminders",
+      "escalation",
+      "architecture-decisions",
+      "cost-aware-design"
+    ],
+    "url": "case-studies/independent-products/renewal-reminder-system.html",
+    "problem": "Renewals, licences, and agreements live in spreadsheets and inboxes. The person who knows about a date is often not the person who must act, and the first reminder arrives when it is already too late.",
+    "solution": "A renewal record carries an owner, a backup, and a date. A scheduler sends reminders at stages from 90 days out to expiry, and each stage widens the audience from the owner to the manager to the department head. The stages are rows in a table, not code."
+  },
+  {
+    "title": "ArchMap: architecture diagrams that are generated, not drawn",
+    "nav": "ArchMap diagrams",
+    "summary": "A tool I built alone that turns a small JSON description, or Terraform code, into a clean architecture diagram in one HTML file. It runs on your own computer, makes no AWS calls, and refuses to draw a diagram it cannot justify.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 2,
+    "layer": "Product engineering",
+    "stack": [
+      "JavaScript",
+      "Node.js",
+      "Terraform",
+      "HTML",
+      "SVG"
+    ],
+    "tags": [
+      "architecture-diagrams",
+      "terraform",
+      "documentation",
+      "deterministic-tooling"
+    ],
+    "url": "case-studies/independent-products/archmap-architecture-diagrams.html",
+    "problem": "Architecture diagrams are drawn by hand, drift from the real system within weeks, and look different for every author. Tools that guess the system from a scan can produce a confident picture that is wrong.",
+    "solution": "ArchMap takes a JSON description of the system, or Terraform code with no credentials, and draws it the same way every time. It supports eleven diagram types and writes one self-contained HTML file. If the description is incomplete or contradictory, it stops and says why."
   }
 ]

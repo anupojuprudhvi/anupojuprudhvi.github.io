@@ -6,7 +6,71 @@
     <description>Enterprise cloud architecture case studies and hands-on learning paths covering governance, resilience, Kubernetes, Terraform, migration, and cost optimization.</description>
     <language>en</language>
     <atom:link href="https://anupojuprudhvi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Consumer app · Supabase and Vercel to AWS, MAP assessment</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/partner-engagements/consumer-app-supabase-to-aws-map-assessment.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/partner-engagements/consumer-app-supabase-to-aws-map-assessment.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>An AWS MAP assessment for a consumer mobile and web app running on a backend-as-a-service and a front-end host. The work produced a go or no-go view, a lean target architecture with the risks marked, and an honest answer to whether moving was worth it.</description>
+      <category>Migration &amp; strategy</category>
+    </item>
+    <item>
+      <title>Document AI SaaS · Azure to AWS, MAP assessment</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/partner-engagements/saas-document-ai-aws-map-assessment.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/partner-engagements/saas-document-ai-aws-map-assessment.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>An AWS MAP assessment for an early document question-and-answer product running as a single-tenant MVP on another cloud. The work compared two AWS designs for indexing and search, set out how customers are kept apart, and kept every unproven claim labelled.</description>
+      <category>Migration &amp; strategy</category>
+    </item>
+    <item>
+      <title>CloudPath: turning raw VMware discovery exports into an AWS migration business case</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/cloudpath-migration-assessment-platform.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/cloudpath-migration-assessment-platform.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A migration-assessment platform I built alone. It reads discovery exports, classifies every server with fixed rules, prices it against live AWS catalogs, and produces the report, wave plan, Terraform, and executive deck, with no AI guessing in the numbers.</description>
+      <category>Migration &amp; strategy</category>
+    </item>
+    <item>
+      <title>NexusCore AI: one source of truth for who has access to what</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/nexuscore-identity-lifecycle-platform.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/nexuscore-identity-lifecycle-platform.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A multi-service identity and access platform I built alone. It keeps a graph of every employee and their SaaS accounts, runs joiner, mover, and leaver changes as durable workflows, and deploys to Amazon EKS through GitOps.</description>
+      <category>Platform &amp; delivery</category>
+    </item>
+    <item>
+      <title>Tracewell: ticketing and delivery tracking that keeps its evidence</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/tracewell-delivery-tracking-platform.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/tracewell-delivery-tracking-platform.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A ticketing, planning, and delivery-tracking product I built alone in Go. Work moves from request to release with sprints, change control, delivery evidence, and an audit trail, and the product plan says plainly what is built and what is still planned.</description>
+      <category>Product engineering</category>
+    </item>
+    <item>
+      <title>LedgerFlow GST: proving every rupee of input tax credit before it is claimed</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/ledgerflow-gst-itc-reconciliation.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/ledgerflow-gst-itc-reconciliation.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>An input-tax-credit reconciliation platform I built alone. It ingests purchase registers and government return data, reconciles them, and keeps each tenant's data isolated down to the database row. Matching against proof of receipt is the next phase.</description>
+      <category>Applications &amp; integration</category>
+    </item>
+    <item>
+      <title>Renewal reminder system: nobody finds out a contract expired by surprise</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/renewal-reminder-system.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/renewal-reminder-system.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A renewal tracking and escalation system I designed alone. Renewal dates drive reminders that grow louder as the date nears, and the escalation ladder is data a business user can edit. The specification is a draft awaiting sign-off, and the case study says so.</description>
+      <category>Applications &amp; integration</category>
+    </item>
+    <item>
+      <title>ArchMap: architecture diagrams that are generated, not drawn</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/archmap-architecture-diagrams.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/archmap-architecture-diagrams.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A tool I built alone that turns a small JSON description, or Terraform code, into a clean architecture diagram in one HTML file. It runs on your own computer, makes no AWS calls, and refuses to draw a diagram it cannot justify.</description>
+      <category>Product engineering</category>
+    </item>
     <item>
       <title>Moving business email from Zoho Mail to Microsoft 365 without losing mail</title>
       <link>https://anupojuprudhvi.github.io/writing/zoho-mail-to-microsoft-365-migration.html</link>

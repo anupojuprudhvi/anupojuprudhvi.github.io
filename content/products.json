@@ -20,7 +20,8 @@
         "Terraform"
       ],
       "featured": true,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/cloudpath-migration-assessment-platform.html"
     },
     {
       "id": "nexuscore",
@@ -36,7 +37,8 @@
         "Amazon EKS"
       ],
       "featured": true,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/nexuscore-identity-lifecycle-platform.html"
     },
     {
       "id": "tracewell",
@@ -51,7 +53,8 @@
         "Docker"
       ],
       "featured": true,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/tracewell-delivery-tracking-platform.html"
     },
     {
       "id": "ledgerflow",
@@ -67,7 +70,8 @@
         "Redis"
       ],
       "featured": true,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/ledgerflow-gst-itc-reconciliation.html"
     },
     {
       "id": "renewal-reminders",
@@ -83,7 +87,8 @@
         "Terraform"
       ],
       "featured": true,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/renewal-reminder-system.html"
     },
     {
       "id": "archmap",
@@ -98,7 +103,8 @@
         "Terraform parsing"
       ],
       "featured": true,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/archmap-architecture-diagrams.html"
     },
     {
       "id": "team-hub",

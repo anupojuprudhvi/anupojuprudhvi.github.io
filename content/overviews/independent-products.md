@@ -1,5 +1,5 @@
 ---
-title: Two products I built and run myself, with AI as a closely supervised helper
+title: Personal products I built alone, with AI as a closely supervised helper
 summary: A simple HR management tool with a plain-language assistant, and a PDF product taken from a broken serverless deployment to an audited, self-hosted app, both built under a strict, written way of working with AI coding tools.
 role: Solo Product Builder
 scope: HR modules, cited policy search, keeping each company's data separate, WebAssembly, security review, and automated CI/CD checks
@@ -9,9 +9,9 @@ scope: HR modules, cited policy search, keeping each company's data separate, We
 
 Products built by one person tend to collect shortcuts that break once real users arrive. A solo engineer has to move quickly without letting security, test coverage, or careful root-cause work slip, and AI coding tools make it easy to move quickly and easy to let those things slip.
 
-## Solution · Two products, one set of standards
+## Solution · Many products, one set of standards
 
-This section covers two products, both built with AI coding tools working under clear rules:
+This section covers personal, non-commercial products, built with AI coding tools working under clear rules. Each has its own case study. Two are summarised here:
 
 1. **An AI-assisted HRMS tool:** one place for leave, attendance, shifts, timesheets, the org chart, assets, and policy documents. A built-in assistant takes plain-language requests and answers policy questions by quoting the company's own documents, with the page. It runs on Next.js, FastAPI, and PostgreSQL.
 2. **Solo product hardening:** a PDF processing product I took from a serverless deployment that didn't work to a self-audited WebAssembly engine about 93% lighter, with verified payment handling, then moved it off Vercel to a self-hosted setup. I built it alone, following a written working protocol.
