@@ -70,8 +70,8 @@
       "public": true
     },
     {
-      "id": "renewsure",
-      "name": "RenewSure",
+      "id": "renewal-reminders",
+      "name": "Renewal reminder system",
       "area": "Workflow automation",
       "tagline": "Renewal reminders that escalate until someone acts.",
       "detail": "Starts 90 days out and gets more frequent, reaching more senior people, until a renewal is approved, marked in progress, or extended. Microservices with an outbox for reliable email, an immutable audit log, and optional SSO.",
