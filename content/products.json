@@ -120,7 +120,8 @@
         "pandas"
       ],
       "featured": false,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/team-workload-hub.html"
     },
     {
       "id": "billcraft",
@@ -136,7 +137,8 @@
         "Prisma"
       ],
       "featured": false,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/billcraft-shop-billing-pos.html"
     },
     {
       "id": "paisapal",
@@ -152,7 +154,8 @@
         "Android"
       ],
       "featured": false,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/paisapal-offline-money-app.html"
     },
     {
       "id": "alumni",
@@ -168,7 +171,8 @@
         "PostgreSQL"
       ],
       "featured": false,
-      "public": true
+      "public": true,
+      "caseStudy": "case-studies/independent-products/alumni-network-platform.html"
     },
     {
       "id": "pdf-optimizer",

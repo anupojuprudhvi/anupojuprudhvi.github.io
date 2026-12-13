@@ -1050,5 +1050,123 @@
     "url": "case-studies/independent-products/archmap-architecture-diagrams.html",
     "problem": "Architecture diagrams are drawn by hand, drift from the real system within weeks, and look different for every author. Tools that guess the system from a scan can produce a confident picture that is wrong.",
     "solution": "ArchMap takes a JSON description of the system, or Terraform code with no credentials, and draws it the same way every time. It supports eleven diagram types and writes one self-contained HTML file. If the description is incomplete or contradictory, it stops and says why."
+  },
+  {
+    "title": "Team Workload Hub: a capacity view built from the spreadsheets people already fill in",
+    "nav": "Team Workload Hub",
+    "summary": "A capacity and utilisation dashboard I built alone. It reads the Excel and CSV workbooks engineers already keep, so nothing is typed twice, and shows who is available, what is billable, and what needs attention for any month.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Product engineering",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite",
+      "React",
+      "Vite",
+      "Recharts",
+      "Docker Compose"
+    ],
+    "tags": [
+      "capacity-planning",
+      "utilisation",
+      "dashboards",
+      "excel-import",
+      "rbac"
+    ],
+    "url": "case-studies/independent-products/team-workload-hub.html",
+    "problem": "Managers ask who is free next month and what is billable, and the answer sits in a dozen personal spreadsheets. Building the picture by hand is slow, goes stale, and the numbers rarely add up.",
+    "solution": "The hub imports the workbooks the team already fills in, by upload or by pasting from Excel, and turns them into one live view per month. It shows availability, bookings against capacity, billable share, and a list of what needs attention."
+  },
+  {
+    "title": "BillCraft: billing that the shop owner shapes, on web and phone",
+    "nav": "BillCraft billing",
+    "summary": "A configurable shop billing and point-of-sale app I built alone. The owner sets the tax rules, custom fields, and receipt layout, and the web app and the phone app stay in sync through one API and one database.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 3,
+    "layer": "Applications & integration",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Expo",
+      "React Native",
+      "Docker Compose"
+    ],
+    "tags": [
+      "billing",
+      "pos",
+      "multi-tenant",
+      "row-level-security",
+      "mobile",
+      "pwa"
+    ],
+    "url": "case-studies/independent-products/billcraft-shop-billing-pos.html",
+    "problem": "Small shops need billing that fits how they trade: different tax rules, their own item and customer fields, and receipts for different printers. Off-the-shelf tools force the shop to fit the tool, and a phone app and a desktop app often disagree about the stock and the dues.",
+    "solution": "BillCraft lets the owner choose a business preset and then customise the tax engine, custom fields, and invoice layout. Billing, invoices, and stock sit behind one REST API and one PostgreSQL database that the web app and the phone app share."
+  },
+  {
+    "title": "PaisaPal: a money app that works offline and shares without a server",
+    "nav": "PaisaPal money app",
+    "summary": "A personal-finance Android app I built alone. It keeps all data on the phone, plans spending by week, and lets a family share changes through a small file with no account and no server.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 2,
+    "layer": "Product engineering",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Capacitor",
+      "IndexedDB",
+      "Dexie",
+      "Vitest",
+      "Android"
+    ],
+    "tags": [
+      "offline-first",
+      "privacy",
+      "personal-finance",
+      "sync",
+      "mobile"
+    ],
+    "url": "case-studies/independent-products/paisapal-offline-money-app.html",
+    "problem": "Most money apps need an account and a cloud, and they read more of your phone than they should. A family that wants to track shared spending has to hand its data to a service, or fall back to a spreadsheet.",
+    "solution": "PaisaPal stores everything on the device and works without a network. Budgets, categories, wallets, goals, and reports all run locally. To share with family, a person exports a small change file, and the others review and accept it, with no server in between."
+  },
+  {
+    "title": "Alumni network: a verified directory, built to be configured for each institution",
+    "nav": "Alumni network",
+    "summary": "A mobile app and API for an institution's alumni community, built alone. Membership is verified by moderators, privacy is opt-in, and each institution can switch features on or off without code changes.",
+    "project": "independent-products",
+    "projectName": "Independent Products & AI-Assisted Engineering",
+    "projectShort": "Independent products",
+    "minutes": 2,
+    "layer": "Product engineering",
+    "stack": [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Fastify",
+      "Drizzle",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "tags": [
+      "mobile",
+      "api",
+      "verification",
+      "privacy",
+      "multi-institution"
+    ],
+    "url": "case-studies/independent-products/alumni-network-platform.html",
+    "problem": "Alumni networks live in chat groups and spreadsheets. There is no trusted way to know who is a real alumnus, contact details leak, and each institution wants a different set of features.",
+    "solution": "A mobile app and an API give members a verified directory, a feed, events, jobs, mentorship, and messaging. Moderators approve new members, privacy is opt-in, and the set of features is controlled per institution."
   }
 ]

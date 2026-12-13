@@ -8,6 +8,22 @@
     <atom:link href="https://anupojuprudhvi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>Assessing a move to AWS when staying put is a valid answer</title>
+      <link>https://anupojuprudhvi.github.io/writing/assessing-a-move-to-aws-when-staying-is-valid.html</link>
+      <guid>https://anupojuprudhvi.github.io/writing/assessing-a-move-to-aws-when-staying-is-valid.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A migration assessment should help a team decide, not sell the move. Marking every claim as a fact, an assumption, or something to prove keeps the recommendation honest.</description>
+      <category>Writing</category>
+    </item>
+    <item>
+      <title>Managed or self-managed indexing for a document question-and-answer product</title>
+      <link>https://anupojuprudhvi.github.io/writing/managed-or-self-managed-indexing-for-a-rag-product.html</link>
+      <guid>https://anupojuprudhvi.github.io/writing/managed-or-self-managed-indexing-for-a-rag-product.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Two AWS designs for the same product differed in one decision: who splits, embeds, and indexes the documents. Holding everything else constant made the trade-off easy to see.</description>
+      <category>Writing</category>
+    </item>
+    <item>
       <title>Consumer app · Supabase and Vercel to AWS, MAP assessment</title>
       <link>https://anupojuprudhvi.github.io/case-studies/partner-engagements/consumer-app-supabase-to-aws-map-assessment.html</link>
       <guid>https://anupojuprudhvi.github.io/case-studies/partner-engagements/consumer-app-supabase-to-aws-map-assessment.html</guid>
@@ -69,6 +85,38 @@
       <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/archmap-architecture-diagrams.html</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
       <description>A tool I built alone that turns a small JSON description, or Terraform code, into a clean architecture diagram in one HTML file. It runs on your own computer, makes no AWS calls, and refuses to draw a diagram it cannot justify.</description>
+      <category>Product engineering</category>
+    </item>
+    <item>
+      <title>Team Workload Hub: a capacity view built from the spreadsheets people already fill in</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/team-workload-hub.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/team-workload-hub.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A capacity and utilisation dashboard I built alone. It reads the Excel and CSV workbooks engineers already keep, so nothing is typed twice, and shows who is available, what is billable, and what needs attention for any month.</description>
+      <category>Product engineering</category>
+    </item>
+    <item>
+      <title>BillCraft: billing that the shop owner shapes, on web and phone</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/billcraft-shop-billing-pos.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/billcraft-shop-billing-pos.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A configurable shop billing and point-of-sale app I built alone. The owner sets the tax rules, custom fields, and receipt layout, and the web app and the phone app stay in sync through one API and one database.</description>
+      <category>Applications &amp; integration</category>
+    </item>
+    <item>
+      <title>PaisaPal: a money app that works offline and shares without a server</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/paisapal-offline-money-app.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/paisapal-offline-money-app.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A personal-finance Android app I built alone. It keeps all data on the phone, plans spending by week, and lets a family share changes through a small file with no account and no server.</description>
+      <category>Product engineering</category>
+    </item>
+    <item>
+      <title>Alumni network: a verified directory, built to be configured for each institution</title>
+      <link>https://anupojuprudhvi.github.io/case-studies/independent-products/alumni-network-platform.html</link>
+      <guid>https://anupojuprudhvi.github.io/case-studies/independent-products/alumni-network-platform.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A mobile app and API for an institution's alumni community, built alone. Membership is verified by moderators, privacy is opt-in, and each institution can switch features on or off without code changes.</description>
       <category>Product engineering</category>
     </item>
     <item>

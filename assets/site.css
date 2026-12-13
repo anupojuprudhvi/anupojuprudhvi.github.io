@@ -3235,3 +3235,9 @@ h2 em {
   .portfolio-home .capability-tools { display: none; }
   .portfolio-home .quote-list > li:nth-child(3) { display: none; }
 }
+
+/* Phones: the approach band and the credentials list collapse to save scrolling. */
+@media (max-width: 600px) {
+  .portfolio-home .band-ink .habits { display: none; }
+  .portfolio-home .credentials-block { display: none; }
+}
