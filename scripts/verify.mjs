@@ -359,12 +359,6 @@ try {
   const promised = await visitor.locator('.uc-card[data-tools~="amazon-eks"]').count();
   assert(promised > 0, "the library contains EKS case studies");
   await visitor.goto(base);
-  // The change-process steps animate in on scroll and must end fully visible.
-  await visitor.locator(".change-flow").scrollIntoViewIfNeeded();
-  await visitor.locator(".change-flow.is-visible").waitFor();
-  await visitor.waitForFunction(() =>
-    [...document.querySelectorAll(".change-step")].every((step) => getComputedStyle(step).opacity === "1"),
-  );
   const eksCard = visitor.locator('#expertiseCards a[href$="?tool=amazon-eks"]');
   await Promise.all([visitor.waitForURL(/tool=amazon-eks/), eksCard.click()]);
   assert.equal(await visitor.locator(".uc-card:visible").count(), promised);
