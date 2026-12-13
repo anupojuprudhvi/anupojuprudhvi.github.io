@@ -5,6 +5,7 @@ updated: 2026-12-13
 nav: Tracewell delivery tracking
 summary: A ticketing, planning, and delivery-tracking product I built alone in Go. Work moves from request to release with sprints, change control, delivery evidence, and an audit trail, and the product plan says plainly what is built and what is still planned.
 project: independent-products
+motif: monitor
 layer: Product engineering
 order: 22
 stack: [Go, PostgreSQL, Docker, Playwright]
@@ -46,6 +47,20 @@ scaffold: false
 | Workflows | Administrator-defined statuses, types, transitions, and custom fields with version review and recovery |
 
 ## Architecture · A plain server and plain assets
+
+```flow
+title: Work to evidence
+Request | ticket
+Plan | sprint, baseline
+Change | approval
+Release | deploy record
+Evidence | linked proof
+Request -> Plan
+Plan -> Change
+Change -> Release
+Release -> Evidence
+* Evidence
+```
 
 ### Implementation notes
 

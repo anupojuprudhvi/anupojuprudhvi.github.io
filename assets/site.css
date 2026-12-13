@@ -3216,36 +3216,22 @@ h2 em {
 .area-index[open] > summary { margin-bottom: 1rem; }
 
 /* Wide screens: use the space. The page grows with the window, the blueprint
-   grid runs the full width of the hero, and the side margins carry a quiet
-   ruler so they read as part of the design. */
+   grid runs the full width of the hero. */
 @media (min-width: 1700px) {
   :root { --maxw: 1560px; }
   .portfolio-home .hero::before {
     -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 25%, transparent 80%);
     mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 25%, transparent 80%);
   }
-  .portfolio-home { position: relative; }
-  .portfolio-home::before,
-  .portfolio-home::after {
-    content: "" / "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    width: clamp(28px, calc((100vw - var(--maxw)) / 2 - 56px), 120px);
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      repeating-linear-gradient(to bottom, color-mix(in srgb, var(--text) 16%, transparent) 0 1px, transparent 1px 12px),
-      repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent-fill, #ff6b35) 55%, transparent) 0 1px, transparent 1px 96px);
-    background-size: 10px 100%, 22px 100%;
-    background-repeat: repeat-y;
-    opacity: .7;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  }
-  .portfolio-home::before { left: 28px; background-position: left top, left top; }
-  .portfolio-home::after { right: 28px; background-position: right top, right top; }
 }
 @media (min-width: 2200px) {
   :root { --maxw: 1800px; }
+}
+
+.portfolio-home .section-head > p:has(> .text-link:only-child) { justify-self: end; text-align: right; max-width: none; }
+
+/* Phones: keep the homepage short. Tool tags and the third quote stay on desktop. */
+@media (max-width: 600px) {
+  .portfolio-home .capability-tools { display: none; }
+  .portfolio-home .quote-list > li:nth-child(3) { display: none; }
 }

@@ -5,6 +5,7 @@ updated: 2026-12-13
 nav: NexusCore identity platform
 summary: A multi-service identity and access platform I built alone. It keeps a graph of every employee and their SaaS accounts, runs joiner, mover, and leaver changes as durable workflows, and deploys to Amazon EKS through GitOps.
 project: independent-products
+motif: security
 layer: Platform & delivery
 order: 21
 stack: [Python, FastAPI, Temporal, PostgreSQL, Amazon EKS, Terraform, ArgoCD]

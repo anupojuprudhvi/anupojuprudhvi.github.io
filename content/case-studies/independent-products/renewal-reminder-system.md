@@ -5,6 +5,7 @@ updated: 2026-12-13
 nav: Renewal reminder system
 summary: A renewal tracking and escalation system I designed alone. Renewal dates drive reminders that grow louder as the date nears, and the escalation ladder is data a business user can edit. The specification is a draft awaiting sign-off, and the case study says so.
 project: independent-products
+motif: monitor
 layer: Applications & integration
 order: 24
 stack: [Python, FastAPI, React, PostgreSQL, Redis, Celery, Docker, Terraform, Ansible]

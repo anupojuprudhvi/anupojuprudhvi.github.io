@@ -5,6 +5,7 @@ updated: 2026-12-13
 nav: ArchMap diagrams
 summary: A tool I built alone that turns a small JSON description, or Terraform code, into a clean architecture diagram in one HTML file. It runs on your own computer, makes no AWS calls, and refuses to draw a diagram it cannot justify.
 project: independent-products
+motif: network
 layer: Product engineering
 order: 25
 stack: [JavaScript, Node.js, Terraform, HTML, SVG]
